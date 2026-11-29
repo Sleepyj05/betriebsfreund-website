@@ -29,8 +29,8 @@ const alle = preise.pakete;
           <div data-gruender hidden={!gruenderAktivBeimBau}>
             <p class="etikett">{g.etikett}</p>
             <p class="alt"><span class="sr-only">Statt </span><s>{p.regulaer}<span aria-hidden="true">*</span></s><span class="sr-only"> regulär</span></p>
-            <p class="gross"><span class="betrag" data-angebot>{p.gruender}</span> <span class="pro">im Dezember</span></p>
-            <p class="danach"><span aria-hidden="true">*</span> Ab Januar <strong data-regulaer-preis>{p.regulaer}</strong> {preise.zusatz}</p>
+            <p class="gross"><span class="betrag" data-angebot>{p.gruender}</span> <span class="pro">im Dezember {p.bezug}</span></p>
+            <p class="danach"><span aria-hidden="true">*</span> Ab Januar <strong data-regulaer-preis>{p.regulaer}</strong> {p.bezug} · {preise.zusatz}</p>
           </div>
           <div data-regulaer-block hidden={gruenderAktivBeimBau}>
             <p class="gross"><span class="betrag" data-regulaer-gross>{p.regulaer}</span> <span class="pro">pro Monat</span></p>

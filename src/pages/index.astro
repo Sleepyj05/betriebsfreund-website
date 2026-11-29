@@ -264,7 +264,7 @@ const tage = ["Mo", "Di", "Mi", "Do", "Fr"];
       <div class="p-regler reveal">
         <label for="p-ma">Wie viele Mitarbeiter hat Ihr Betrieb? <output id="p-o">{preise.regler.standard}</output></label>
         <input id="p-ma" type="range" min={preise.regler.min} max={preise.regler.max} value={preise.regler.standard} />
-        <small>Basis: 5 € pro Mitarbeiter und Monat. Kleine Betriebe zahlen wenig.</small>
+        <small>Basis: 5 € pro Mitarbeiter und Monat. Im Angebot: 5,55 € bei 10 Mitarbeitern.</small>
       </div>
       <div class="preise">
         {preise.pakete.map((p) => (

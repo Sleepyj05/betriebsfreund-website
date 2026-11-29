@@ -71,7 +71,8 @@ export const preise = {
       untertitel: "Der Dienstplan für Ihren Betrieb",
       gruender: "5,55 €",
       regulaer: "50 €",
-      modell: { grund: 0, proMitarbeiter: 5, angebotFaktor: 5.55 / 49 }, // Basis regulär: 5 € je Mitarbeiter. Angebot: wie bisher ca. 11 % davon [BITTE PRÜFEN]
+      bezug: "bei 10 Mitarbeitern",
+      modell: { grund: 0, proMitarbeiter: 5, angebotFaktor: 5.55 / 50 }, // Basis regulär: 5 € je Mitarbeiter. Angebot: genau 5,55 € bei 10 Mitarbeitern (11,1 % vom Normalpreis)
       neukunde: { betrag: "59 €", ab: "2027-02-01T00:00:00+01:00", aktiv: false },
       hervorgehoben: false,
       leistungen: [
@@ -88,6 +89,7 @@ export const preise = {
       untertitel: "Dienstplan und Hilfe, damit der Betrieb leichter läuft",
       gruender: "11,11 €",
       regulaer: "89 €",
+      bezug: "bei 10 Mitarbeitern",
       modell: { grund: 39, proMitarbeiter: 5, angebotFaktor: 11.11 / 89 },
       neukunde: { betrag: "", ab: "", aktiv: false },
       hervorgehoben: true,
