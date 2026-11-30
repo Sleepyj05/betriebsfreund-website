@@ -199,7 +199,7 @@ const tage = ["Mo", "Di", "Mi", "Do", "Fr"];
   <section class="sektion band-dunkel" id="rechner" aria-labelledby="r-t">
     <div class="wrap">
       <span class="kicker reveal">Der Preis von Chaos</span>
-      <h2 id="r-t" class="reveal">Sie verballern jeden Monat Geld <span class="grad">mit Zettelwirtschaft.</span></h2>
+      <h2 id="r-t" class="reveal">Zettelwirtschaft kostet Sie <span class="grad">jeden Monat bares Geld.</span></h2>
       <p class="lead reveal" style="margin-top:16px">Anrufe um 6 Uhr, Umplanen, Nachfragen: Das ist bezahlte Zeit ohne einen Cent Umsatz. Stellen Sie Ihren Betrieb ein und sehen Sie die Zahl.</p>
       <div class="rechner reveal">
         <div class="regler">
@@ -208,7 +208,7 @@ const tage = ["Mo", "Di", "Mi", "Do", "Fr"];
           <div><label for="r-sa">Stundensatz in € <output id="o-sa">{String(std.stundensatz).replace(".", ",")}</output></label><input id="r-sa" type="range" min={std.mindestlohn} max="60" step="0.1" value={std.stundensatz} /></div>
         </div>
         <div class="ergebnis">
-          <span class="e-kopf">Das verballern Sie jeden Monat:</span>
+          <span class="e-kopf">So viel kostet Sie das jeden Monat:</span>
           <b id="e-eur" class="e-rot"><mark>0 €</mark></b>
           <span class="e-jahr">Das sind <b id="e-jahr">0 €</b> im Jahr und <b id="e-std">0 Std.</b> pro Monat, die Sie lieber für Ihre Gäste hätten.</span>
           <span class="e-vergleich">Schichtklar Basis für <span id="e-n">10</span> Mitarbeiter: <b id="e-preis">49 €</b> im Monat.</span>
