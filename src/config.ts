@@ -13,14 +13,14 @@ export const marke = {
   slogan: "Der Freund Ihres Betriebs. Dienstplan, KI und Optimierung aus Köln.",
 };
 
-/** PRODUKT: die Dienstplan-App. Heißt weiter "Schichtklar" (steht so auf dem Flyer). */
+/** PRODUKT: die Dienstplan-App. Ein Name für alles: Betriebsfreund (wie auf Flyer, Visitenkarte und in der App). */
 export const produkt = {
-  name: "Schichtklar",
+  name: "Betriebsfreund",
   /** Titel-Tag der Startseite */
   titel: "Betriebsfreund Köln | Dienstplan, KI und Optimierung für Betriebe",
   /** Beschreibung für Google und Link-Vorschauen (max. 155 Zeichen) */
   beschreibung:
-    "Betriebsfreund aus Köln: Dienstplan-App Schichtklar, KI im Alltag und einfachere Abläufe für Gastro, Handel und Dienstleister. Persönlich, verständlich.",
+    "Betriebsfreund aus Köln: die mitarbeiterfreundliche Dienstplan-App, KI im Alltag und einfachere Abläufe für Gastro, Handel und Dienstleister. Persönlich, verständlich.",
 };
 
 export const seite = {
