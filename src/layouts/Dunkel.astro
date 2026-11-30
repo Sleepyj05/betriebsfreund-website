@@ -1,5 +1,6 @@
 ---
 import WaIcon from "../components/WaIcon.astro";
+import Assistent from "../components/Assistent.astro";
 // Dunkles Grundgerüst für die neue Startseite: SEO, selbst gehostete Schrift, Animationen (Motion + Lenis).
 import "@fontsource-variable/inter/wght.css";
 import interLatin from "@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url";
@@ -53,6 +54,7 @@ const kanonisch = new URL(Astro.url.pathname, seite.url).href;
         </nav>
       </div>
     </footer>
+    <Assistent />
     <div class="leiste-unten">
       <a class="btn" href={whatsappHref} rel="noopener"><WaIcon />WhatsApp</a>
       <a class="btn leer" style="background:var(--bg2)" href={telHref}>Anrufen</a>
