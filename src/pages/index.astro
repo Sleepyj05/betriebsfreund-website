@@ -200,7 +200,15 @@ const tage = ["Mo", "Di", "Mi", "Do", "Fr"];
     <div class="wrap">
       <span class="kicker reveal">Der Preis von Chaos</span>
       <h2 id="r-t" class="reveal">Zettelwirtschaft kostet Sie <span class="grad">jeden Monat bares Geld.</span></h2>
-      <p class="lead reveal" style="margin-top:16px">Anrufe um 6 Uhr, Umplanen, Nachfragen: Das ist bezahlte Zeit ohne einen Cent Umsatz. Stellen Sie Ihren Betrieb ein und sehen Sie die Zahl.</p>
+      <div class="chaos reveal">
+        <ul class="chaos-liste" aria-label="Typische Zeitfresser">
+          <li><span class="chaos-ico" aria-hidden="true">☎</span>Anrufe um 6&nbsp;Uhr</li>
+          <li><span class="chaos-ico" aria-hidden="true">⟲</span>Umplanen</li>
+          <li><span class="chaos-ico" aria-hidden="true">?</span>Nachfragen</li>
+        </ul>
+        <p class="chaos-satz">Das ist <strong>bezahlte Arbeitszeit</strong> mit <span class="chaos-rot">null&nbsp;Euro Umsatz.</span></p>
+        <p class="chaos-cta">Stellen Sie Ihren Betrieb ein und sehen Sie <strong>Ihre Zahl</strong> <span aria-hidden="true">↓</span></p>
+      </div>
       <div class="rechner reveal">
         <div class="regler">
           <div><label for="r-ma">Mitarbeiter <output id="o-ma">{std.standardMitarbeiter}</output></label><input id="r-ma" type="range" min="3" max="50" value={std.standardMitarbeiter} /></div>
