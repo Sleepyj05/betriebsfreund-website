@@ -1,17 +1,71 @@
 ---
 import Recht from "../layouts/Recht.astro";
+import { kontakt, marke, preise } from "../config";
+const stand = "30. November 2026";
+const anbieter = `${kontakt.vorname} Odman, ${marke.name} (Einzelunternehmen), ${kontakt.anschrift}`;
 ---
-<Recht titel="Allgemeine Geschäftsbedingungen">
-  <p>Diese Seite ist ein Platzhalter. Die AGB müssen von Ihnen bzw. einer rechtskundigen Stelle erstellt werden. Es sind keine verbindlichen Bedingungen hinterlegt.</p>
+<Recht titel="Allgemeine Geschäftsbedingungen" fertig beschreibung="AGB für die Nutzung der Dienstplan-App Betriebsfreund durch Unternehmen.">
+  <h2>§ 1 Geltungsbereich und Vertragspartner</h2>
+  <p>(1) Diese Allgemeinen Geschäftsbedingungen (AGB) gelten für alle Verträge über die Nutzung der Dienstplan-App „{marke.name}“ (im Folgenden „App“) zwischen {anbieter}, E-Mail {kontakt.email}, Telefon {kontakt.telefon} (im Folgenden „Anbieter“) und dem Kunden.</p>
+  <p>(2) Das Angebot richtet sich <strong>ausschließlich an Unternehmer</strong> im Sinne von § 14 BGB, also an Betriebe, Selbstständige und juristische Personen, die den Vertrag für ihre gewerbliche oder selbstständige berufliche Tätigkeit schließen. Verträge mit Verbrauchern werden nicht geschlossen.</p>
+  <p>(3) Abweichende Bedingungen des Kunden gelten nur, wenn der Anbieter ihnen ausdrücklich in Textform zustimmt.</p>
 
-  <h2>Gliederungsvorschlag</h2>
-  <ul>
-    <li><span class="ph">[1. Geltungsbereich und Vertragspartner]</span></li>
-    <li><span class="ph">[2. Leistungsbeschreibung der Dienstplan-App]</span></li>
-    <li><span class="ph">[3. Preise, Gründerpreis, Zahlungsbedingungen, Steuerhinweis]</span></li>
-    <li><span class="ph">[4. Laufzeit und Kündigung (monatlich kündbar, keine Mindestlaufzeit – bitte bestätigen)]</span></li>
-    <li><span class="ph">[5. Verfügbarkeit, Wartung, Haftung]</span></li>
-    <li><span class="ph">[6. Datenschutz und Auftragsverarbeitung]</span></li>
-    <li><span class="ph">[7. Schlussbestimmungen]</span></li>
-  </ul>
+  <h2>§ 2 Vertragsschluss</h2>
+  <p>(1) Die Darstellung der App und der Preise auf der Website ist kein verbindliches Angebot, sondern eine Einladung, eine Anfrage zu stellen (per Formular, Telefon, WhatsApp oder E-Mail).</p>
+  <p>(2) Der Vertrag kommt zustande, wenn der Anbieter die Anfrage in Textform (zum Beispiel per E-Mail oder WhatsApp) bestätigt oder den Zugang zur App für den Kunden freischaltet.</p>
+
+  <h2>§ 3 Leistungen</h2>
+  <p>(1) Der Anbieter stellt dem Kunden die App für die Dauer des Vertrags als Software im Browser zur Verfügung (Software as a Service). Eine Installation ist nicht nötig. Der Leistungsumfang ergibt sich aus der Beschreibung des gewählten Pakets (Basis oder Plus) auf der Website zum Zeitpunkt des Vertragsschlusses.</p>
+  <p>(2) Im Preis enthalten ist die einmalige persönliche Einrichtung: Anlegen des Betriebs, der Schichten und Bereiche sowie die Einladung der Mitarbeiter, soweit der Kunde die nötigen Angaben liefert.</p>
+  <p>(3) Beim Paket Plus erbringt der Anbieter zusätzlich die dort beschriebenen Beratungs- und Unterstützungsleistungen. Diese sind Dienstleistungen; ein bestimmter wirtschaftlicher Erfolg ist nicht geschuldet.</p>
+  <p>(4) Der Anbieter darf die App weiterentwickeln und ändern, soweit die vereinbarten Kernfunktionen (Dienstplan, Abwesenheiten, Anträge) erhalten bleiben und die Änderung für den Kunden zumutbar ist.</p>
+  <p>(5) Der Anbieter darf zur Leistungserbringung Unterauftragnehmer einsetzen (insbesondere Hosting). Welche das sind, steht im <a href="/av-vertrag">Auftragsverarbeitungsvertrag</a>.</p>
+
+  <h2>§ 4 Verfügbarkeit und Wartung</h2>
+  <p>(1) Der Anbieter bemüht sich um eine möglichst unterbrechungsfreie Verfügbarkeit der App. Eine bestimmte Verfügbarkeit ist nicht zugesichert.</p>
+  <p>(2) Geplante Wartungsarbeiten kündigt der Anbieter nach Möglichkeit vorher an und legt sie in nutzungsarme Zeiten. Ausfälle, die auf Störungen des Internets, der Hosting-Anbieter oder auf höhere Gewalt zurückgehen und nicht vom Anbieter zu vertreten sind, gelten nicht als Pflichtverletzung.</p>
+  <p>(3) Der Kunde stellt sicher, dass er wichtige Pläne bei Bedarf zusätzlich exportiert oder ausdruckt (zum Beispiel als PDF).</p>
+
+  <h2>§ 5 Pflichten des Kunden</h2>
+  <p>(1) Der Kunde hält seine Zugangsdaten und die seiner Mitarbeiter geheim und informiert den Anbieter unverzüglich, wenn er einen Missbrauch vermutet.</p>
+  <p>(2) Der Kunde ist für die Inhalte verantwortlich, die er und seine Mitarbeiter in die App eingeben, und für die rechtmäßige Verarbeitung der Daten seiner Beschäftigten (er ist Verantwortlicher im Sinne der DSGVO). Er informiert seine Beschäftigten über die Nutzung der App und beteiligt, soweit vorhanden, den Betriebsrat.</p>
+  <p>(3) <strong>Arbeitsrecht:</strong> Die App weist auf mögliche Verstöße gegen Arbeitszeitregeln hin (zum Beispiel Ruhezeiten, Pausen, Höchstarbeitszeit, Minijob-Grenze) und kann Schichten automatisch vorschlagen. Diese Hinweise und Vorschläge sind eine Hilfe und keine Rechtsberatung. Die Verantwortung für den Dienstplan und die Einhaltung des Arbeitszeitgesetzes und anderer Vorschriften bleibt beim Kunden.</p>
+  <p>(4) Der Kunde nutzt die App nicht missbräuchlich, insbesondere nicht für rechtswidrige Inhalte, nicht für Angriffe auf die Systeme und nicht über das übliche Maß hinaus automatisiert.</p>
+
+  <h2>§ 6 Preise und Zahlung</h2>
+  <p>(1) Es gelten die Preise des gewählten Pakets laut Website zum Zeitpunkt des Vertragsschlusses. Die Preise richten sich nach der Zahl der Mitarbeiter, die in der App aktiv sind. Ändert sich die Zahl, gilt ab dem folgenden Monat der dazu passende Preis.</p>
+  <p>(2) <strong>Angebotspreis:</strong> Für Verträge, die bis zum {preise.gruender.kurzDatum}2026 geschlossen werden, gilt der auf der Website ausgewiesene Angebotspreis für alle Monate bis einschließlich Dezember 2026. Ab Januar 2027 gilt der reguläre Preis. Der Anbieter erinnert den Kunden rechtzeitig vorher daran; der Kunde kann bis zum Ende des Angebotszeitraums ohne Kosten kündigen.</p>
+  <p>(3) Der Anbieter ist Kleinunternehmer im Sinne von § 19 UStG. Es wird keine Umsatzsteuer berechnet und ausgewiesen.</p>
+  <p>(4) Die Vergütung wird monatlich im Voraus fällig und per Rechnung abgerechnet. Rechnungen werden per E-Mail versandt und sind innerhalb von 14 Tagen ohne Abzug zu zahlen.</p>
+  <p>(5) Ist der Kunde mit mehr als einem Monatsbetrag in Verzug, darf der Anbieter den Zugang nach vorheriger Ankündigung in Textform und einer Frist von 14 Tagen sperren, bis die offenen Beträge bezahlt sind. Die Daten bleiben während der Sperre erhalten.</p>
+  <p>(6) Preisänderungen für bestehende Verträge kündigt der Anbieter mindestens 6 Wochen vorher in Textform an. Der Kunde kann zum Zeitpunkt der Änderung kündigen; darauf weist der Anbieter in der Ankündigung hin.</p>
+
+  <h2>§ 7 Laufzeit und Kündigung</h2>
+  <p>(1) Der Vertrag läuft auf unbestimmte Zeit. Es gibt <strong>keine Mindestlaufzeit</strong>.</p>
+  <p>(2) Beide Seiten können den Vertrag jederzeit zum Ende eines Kalendermonats kündigen. Die Kündigung muss in Textform erfolgen (E-Mail oder WhatsApp genügt).</p>
+  <p>(3) Das Recht zur außerordentlichen Kündigung aus wichtigem Grund bleibt unberührt.</p>
+
+  <h2>§ 8 Daten bei Vertragsende</h2>
+  <p>(1) Der Kunde kann seine Daten (Pläne, Teamdaten, Zeiten) bis zum Vertragsende selbst als Tabelle exportieren. Auf Wunsch unterstützt ihn der Anbieter dabei.</p>
+  <p>(2) Nach Vertragsende sperrt der Anbieter den Zugang und löscht die Daten des Kunden innerhalb von 30 Tagen, soweit keine gesetzliche Pflicht zur Aufbewahrung besteht. Einzelheiten regelt der Auftragsverarbeitungsvertrag.</p>
+
+  <h2>§ 9 Datenschutz und Auftragsverarbeitung</h2>
+  <p>(1) Soweit der Anbieter personenbezogene Daten der Beschäftigten des Kunden verarbeitet, tut er das im Auftrag des Kunden. Die Parteien schließen dazu den <a href="/av-vertrag">Auftragsverarbeitungsvertrag</a> nach Art. 28 DSGVO, der Bestandteil dieses Vertrags ist.</p>
+  <p>(2) Die optionale Funktion „KI-Vorschlag“ übermittelt zur Planung nur Kürzel, Schichtzeiten und Regeln an einen KI-Anbieter, keine Namen. Der Kunde entscheidet, ob er die Funktion nutzt, und prüft jeden Vorschlag vor der Veröffentlichung.</p>
+
+  <h2>§ 10 Haftung</h2>
+  <p>(1) Der Anbieter haftet unbeschränkt bei Vorsatz und grober Fahrlässigkeit, bei Verletzung von Leben, Körper oder Gesundheit, nach dem Produkthaftungsgesetz und im Umfang einer übernommenen Garantie.</p>
+  <p>(2) Bei leichter Fahrlässigkeit haftet der Anbieter nur, wenn er eine wesentliche Vertragspflicht verletzt (eine Pflicht, deren Erfüllung die ordnungsgemäße Durchführung des Vertrags erst möglich macht und auf deren Einhaltung der Kunde regelmäßig vertrauen darf). Die Haftung ist dann auf den vertragstypischen, vorhersehbaren Schaden begrenzt, höchstens auf die Summe der Vergütung der letzten 12 Monate vor dem Schadensereignis.</p>
+  <p>(3) Die verschuldensunabhängige Haftung für Mängel, die bereits bei Vertragsschluss vorhanden waren (§ 536a Abs. 1 Alt. 1 BGB), ist ausgeschlossen.</p>
+  <p>(4) Für den Verlust von Daten haftet der Anbieter nur in der Höhe, die bei regelmäßiger Sicherung durch den Kunden entstanden wäre (§ 4 Abs. 3).</p>
+
+  <h2>§ 11 Änderungen dieser AGB</h2>
+  <p>Der Anbieter kann diese AGB mit Wirkung für die Zukunft ändern, wenn dafür ein sachlicher Grund besteht (zum Beispiel neue Gesetze oder neue Funktionen). Er teilt die Änderungen mindestens 6 Wochen vorher in Textform mit. Widerspricht der Kunde nicht bis zum Inkrafttreten, gelten die neuen AGB. Auf das Widerspruchsrecht und diese Folge weist der Anbieter in der Mitteilung hin. Widerspricht der Kunde, können beide Seiten zum Zeitpunkt des Inkrafttretens kündigen.</p>
+
+  <h2>§ 12 Schlussbestimmungen</h2>
+  <p>(1) Es gilt das Recht der Bundesrepublik Deutschland unter Ausschluss des UN-Kaufrechts.</p>
+  <p>(2) Ist der Kunde Kaufmann, eine juristische Person des öffentlichen Rechts oder ein öffentlich-rechtliches Sondervermögen, ist Gerichtsstand Köln.</p>
+  <p>(3) Sollte eine Bestimmung unwirksam sein, bleibt der Vertrag im Übrigen wirksam. An die Stelle der unwirksamen Bestimmung tritt die gesetzliche Regelung.</p>
+
+  <p style="margin-top:40px"><small>Stand: {stand}</small></p>
 </Recht>

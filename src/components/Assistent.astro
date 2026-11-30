@@ -240,16 +240,13 @@ const daten = {
       if (a && a.getAttribute("href")?.includes("#")) schliessen(false);
     });
 
-    // ---------- Kleiner Hinweis nach einer Weile (einmal pro Besuch) ----------
+    // ---------- Kleiner Hinweis nach einer Weile (einmal pro Seitenaufruf, nichts wird im Browser gespeichert) ----------
     let teaserTimer = 0;
     function teaserWeg() {
       clearTimeout(teaserTimer);
       teaser.hidden = true;
-      try { sessionStorage.setItem("bot-teaser", "1"); } catch { /* egal */ }
     }
-    let gesehen = false;
-    try { gesehen = sessionStorage.getItem("bot-teaser") === "1"; } catch { /* egal */ }
-    if (!gesehen) teaserTimer = window.setTimeout(() => { if (fenster.hidden) teaser.hidden = false; }, 12000);
+    teaserTimer = window.setTimeout(() => { if (fenster.hidden && !begonnen) teaser.hidden = false; }, 12000);
     $("bot-teaser-oeffnen").addEventListener("click", oeffnen);
     $("bot-teaser-zu").addEventListener("click", teaserWeg);
   }

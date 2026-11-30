@@ -3,7 +3,7 @@
 Alles an einem Ort. Haken setzen, wenn erledigt. Danach neu bauen lassen (Änderung speichern, committen, pushen; Netlify macht den Rest).
 
 ## 1. Ordner „AUSFUELLEN“ (einfach Dateien ablegen / Text ändern)
-- [ ] `av-vertrag/` – Ihren geprüften AV-Vertrag als PDF
+- [x] `av-vertrag/` – AV-Vertrag als PDF (Entwurf vom 30.11.2026, prüfen lassen)
 
 ## 2. Datei `src/config.ts` (Telefon, Preise, Texte)
 - [ ] `kontakt.telefon` – echte Telefonnummer 
@@ -18,8 +18,8 @@ Alles an einem Ort. Haken setzen, wenn erledigt. Danach neu bauen lassen (Änder
 
 ## 3. Rechtsseiten (`src/pages/`)
 - [ ] `impressum.astro` – Name, Anschrift, Steuerangaben
-- [ ] `datenschutz.astro` – von Anwalt/Datenschutzbeauftragtem prüfen lassen
-- [ ] `agb.astro` – AGB schreiben lassen
+- [x] `datenschutz.astro` – ausgefüllt (Stand 30.11.2026), prüfen lassen
+- [x] `agb.astro` – AGB für Unternehmer geschrieben (Stand 30.11.2026), prüfen lassen
 Gelbe Felder mit „[…]“ sind Platzhalter. Erst wenn alles ausgefüllt ist, die Seite öffentlich machen.
 
 ## 4. Mit [PRÜFEN] markierte Antworten in `src/components/Faq.astro`
