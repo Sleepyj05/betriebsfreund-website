@@ -302,7 +302,7 @@ const tage = ["Mo", "Di", "Mi", "Do", "Fr"];
         <a class="btn reveal" data-magnet href={whatsappHref} rel="noopener"><WaIcon />WhatsApp schreiben</a>
         <a class="btn leer reveal" href={telHref}>{kontakt.telefon}</a>
         <a class="btn leer reveal" href={mailHref}>{kontakt.email}</a>
-        {demoLink.startsWith("http") && <a class="btn leer reveal" href={demoLink}>Live-Demo öffnen</a>}
+        {demoLink.startsWith("http") && <a class="btn leer reveal" href={demoLink} target="_blank" rel="noopener">Echte App testen</a>}
       </div>
       <form class="formular reveal" id="anfrage-form" name="demo-anfrage" method="POST" action="/danke" data-netlify="true" netlify-honeypot="bot-field">
         <input type="hidden" name="form-name" value="demo-anfrage" />

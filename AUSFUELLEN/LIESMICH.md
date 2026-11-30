@@ -10,7 +10,7 @@ Alles an einem Ort. Haken setzen, wenn erledigt. Danach neu bauen lassen (Änder
 - [ ] `kontakt.whatsapp` – WhatsApp-Nummer nur Ziffern, z. B. 491701234567
 - [ ] `kontakt.email` – echte E-Mail-Adresse
 - [ ] `kontakt.anschrift` – echte Anschrift
-- [ ] `demoUrl` – Adresse des Demo-Modus der App (sonst führt der Knopf zum Formular)
+- [x] `demoUrl` – Adresse des Demo-Modus der App (sonst führt der Knopf zum Formular)
 - [ ] `preise.maxMitarbeiter` – Obergrenze oder leer lassen (`null`)
 - [ ] `preise.pakete[1].leistungen` – Was genau steckt im Paket **Plus**? Nur eintragen, was Sie halten können
 - [ ] `weitereLeistungen` – Was bieten Sie neben dem Dienstplan wirklich an (KI, Optimierung)? Drei Karten
