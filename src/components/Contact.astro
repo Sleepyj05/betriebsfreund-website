@@ -17,11 +17,11 @@ import { kontakt, telHref, whatsappHref, mailHref, demoLink, demoLinkExtern } fr
 
         <div class="feld">
           <label for="f-name">Ihr Name</label>
-          <input id="f-name" name="name" type="text" required autocomplete="name" />
+          <input id="f-name" name="name" type="text" required maxlength="80" autocomplete="name" />
         </div>
         <div class="feld">
           <label for="f-betrieb">Ihr Betrieb</label>
-          <input id="f-betrieb" name="betrieb" type="text" required autocomplete="organization" />
+          <input id="f-betrieb" name="betrieb" type="text" required maxlength="120" autocomplete="organization" />
         </div>
         <div class="feld">
           <label for="f-paket">Welches Paket interessiert Sie?</label>
@@ -71,11 +71,11 @@ import { kontakt, telHref, whatsappHref, mailHref, demoLink, demoLinkExtern } fr
         </div>
         <div class="feld">
           <label for="f-tel">Telefon</label>
-          <input id="f-tel" name="telefon" type="tel" required autocomplete="tel" inputmode="tel" />
+          <input id="f-tel" name="telefon" type="tel" required maxlength="30" pattern="[0-9 +()/-]{6,30}" autocomplete="tel" inputmode="tel" />
         </div>
         <div class="feld">
           <label for="f-mail">E-Mail <span class="opt">(optional)</span></label>
-          <input id="f-mail" name="email" type="email" autocomplete="email" />
+          <input id="f-mail" name="email" type="email" maxlength="120" autocomplete="email" />
         </div>
         <label class="check">
           <input type="checkbox" name="datenschutz" required />
