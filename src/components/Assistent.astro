@@ -1,0 +1,355 @@
+---
+// Geführter Assistent unten rechts (unser Logo als Knopf).
+// Antwortet nur mit festen Texten aus der Seite (FAQ, Preise, Funktionen). Keine KI, keine Anfragen an fremde Server,
+// nichts wird gespeichert oder gesendet. Am Ende führt jeder Weg zu Demo, WhatsApp, Anruf oder E-Mail.
+import { fragen } from "../fragen";
+import { kontakt, preise, telHref, whatsappHref, mailHref, demoLink } from "../config";
+
+const basis = preise.pakete[0], plus = preise.pakete[1];
+const daten = {
+  vorname: kontakt.vorname,
+  frist: kontakt.antwortFrist,
+  bis: preise.gruender.bis,
+  kurzDatum: preise.gruender.kurzDatum,
+  standard: preise.regler.standard,
+  pakete: preise.pakete.map((p) => ({ id: p.id, name: p.name, grund: p.modell.grund, pro: p.modell.proMitarbeiter, faktor: p.modell.angebotFaktor })),
+  themen: [
+    { id: "kann", f: "Was kann die App?", a: [
+      "Kurz gesagt: Ihr Dienstplan ist immer aktuell am Handy, ohne Zettel und ohne Foto im Chat.",
+      "• Krankmeldung mit einem Tipp, danach sehen Sie sofort, wer einspringen kann\n• Urlaub und Schichttausch beantragen, Sie geben mit einem Tipp frei\n• Jeder sieht seinen Resturlaub und seine Stunden selbst\n• KI füllt offene Schichten vor, Sie prüfen und veröffentlichen\n• Warnungen bei Ruhezeit, Pausen und Minijob-Grenze",
+    ], links: [{ t: "Demo ausprobieren", h: "#demo" }, { t: "Alle Funktionen", h: "#usp" }] },
+    { id: "preis", f: "Was kostet das?", a: [] as string[], preis: true },
+    ...fragen.filter((x) => x.id !== "danach").map((x) => ({ id: x.id, f: x.f, a: [x.a] })),
+    { id: "unterschied", f: "Basis oder Plus?", a: [
+      `${basis.name}: der Dienstplan mit allen Funktionen und persönlicher Einrichtung.`,
+      `${plus.name}: alles aus Basis und dazu meine laufende Hilfe, zum Beispiel ein wöchentliches Gespräch und Unterstützung beim Einsatz von KI im Alltag.`,
+    ], links: [{ t: "Pakete vergleichen", h: "#preise" }] },
+    { id: "sprechen", f: `Ich möchte mit ${kontakt.vorname} sprechen`, a: [
+      `Gern. ${kontakt.vorname} meldet sich ${kontakt.antwortFrist}. Am schnellsten geht es per WhatsApp oder Anruf.`,
+    ], kontakt: true },
+  ],
+};
+---
+<div class="bot" id="bot" data-bot={JSON.stringify(daten)}>
+  <p class="bot-teaser" id="bot-teaser" hidden>
+    <button type="button" class="bot-teaser-text" id="bot-teaser-oeffnen">Fragen zum Dienstplan? <b>Ich antworte sofort.</b></button>
+    <button type="button" class="bot-teaser-zu" id="bot-teaser-zu" aria-label="Hinweis schließen">×</button>
+  </p>
+
+  <section class="bot-fenster" id="bot-fenster" role="dialog" aria-modal="false" aria-labelledby="bot-titel" hidden>
+    <header class="bot-kopf">
+      <span class="bot-avatar" aria-hidden="true"><svg viewBox="0 0 100 100" focusable="false"><circle cx="50" cy="50" r="50" fill="#1E4D40"/><g fill="#fff"><rect x="29" y="24" width="14" height="52"/><rect x="29" y="24" width="42" height="23" rx="11.5"/><rect x="29" y="52" width="46" height="24" rx="12"/></g><circle cx="21" cy="72" r="5.5" fill="#A8D5BA"/></svg></span>
+      <div class="bot-kopf-text">
+        <h2 id="bot-titel">Betriebsfreund-Assistent</h2>
+        <p>Antwortet sofort · {kontakt.vorname} persönlich</p>
+      </div>
+      <button type="button" class="bot-zu" id="bot-zu" aria-label="Assistent schließen">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+      </button>
+    </header>
+    <div class="bot-verlauf" id="bot-verlauf" aria-live="polite" aria-relevant="additions"></div>
+    <footer class="bot-fuss">
+      <a class="bot-aktion bot-haupt" href={demoLink} data-schliesst>Demo anfragen</a>
+      <a class="bot-aktion" href={whatsappHref} rel="noopener" target="_blank">WhatsApp</a>
+      <a class="bot-aktion" href={telHref}>Anrufen</a>
+      <a class="bot-aktion bot-mail" href={mailHref} aria-label={`E-Mail an ${kontakt.email}`} title="E-Mail"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 7l8 6 8-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></a>
+    </footer>
+  </section>
+
+  <button type="button" class="bot-knopf" id="bot-knopf" aria-expanded="false" aria-controls="bot-fenster" aria-label="Assistent öffnen: Fragen zu Betriebsfreund">
+    <svg class="bot-logo" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><circle cx="50" cy="50" r="50" fill="#1E4D40"/><g fill="#fff"><rect x="29" y="24" width="14" height="52"/><rect x="29" y="24" width="42" height="23" rx="11.5"/><rect x="29" y="52" width="46" height="24" rx="12"/></g><circle cx="21" cy="72" r="5.5" fill="#A8D5BA"/></svg>
+    <svg class="bot-x" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+    <span class="bot-blase" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M4 5h16v10H9l-5 4z" fill="currentColor"/></svg></span>
+  </button>
+</div>
+
+<script>
+  type Link = { t: string; h: string };
+  type Thema = { id: string; f: string; a: string[]; links?: Link[]; preis?: boolean; kontakt?: boolean };
+  type Paket = { id: string; name: string; grund: number; pro: number; faktor: number };
+  type Daten = { vorname: string; frist: string; bis: string; kurzDatum: string; standard: number; pakete: Paket[]; themen: Thema[] };
+
+  const wurzel = document.getElementById("bot");
+  if (wurzel) {
+    const D = JSON.parse(wurzel.dataset.bot || "{}") as Daten;
+    const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
+    const knopf = $<HTMLButtonElement>("bot-knopf"), fenster = $("bot-fenster"), verlauf = $("bot-verlauf");
+    let wahl: HTMLElement | null = null;
+    const teaser = $("bot-teaser");
+    const reduziert = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const gefragt = new Set<string>();
+    let begonnen = false;
+
+    const eurGanz = (n: number) => Math.round(n).toLocaleString("de-DE") + " €";
+    const eurFein = (n: number) => n.toLocaleString("de-DE", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " €";
+    const angebot = () => Date.now() < Date.parse(D.bis);
+
+    const el = (tag: string, cls?: string, text?: string) => {
+      const e = document.createElement(tag);
+      if (cls) e.className = cls;
+      if (text != null) e.textContent = text;
+      return e;
+    };
+    const nachUnten = () => { verlauf.scrollTop = verlauf.scrollHeight; };
+
+    let anker: HTMLElement | null = null;
+    function nutzer(text: string) {
+      wahl?.remove(); wahl = null;
+      anker = el("p", "bot-msg bot-ich", text);
+      verlauf.append(anker);
+      nachUnten();
+    }
+    /** Nach einer Antwort: deren Anfang zeigen statt ganz nach unten zu springen */
+    const zurFrage = () => { if (anker) verlauf.scrollTop = Math.max(0, anker.offsetTop - 12); };
+
+    /** Bot-Nachrichten nacheinander, mit kurzem "tippt"-Hinweis */
+    async function bot(teile: (string | HTMLElement)[]) {
+      for (const t of teile) {
+        if (!reduziert) {
+          const tippt = el("p", "bot-msg bot-er bot-tippt");
+          tippt.setAttribute("aria-hidden", "true");
+          tippt.append(el("i"), el("i"), el("i"));
+          verlauf.append(tippt); nachUnten();
+          await new Promise((r) => setTimeout(r, Math.min(900, 380 + (typeof t === "string" ? t.length * 4 : 200))));
+          tippt.remove();
+        }
+        const m = typeof t === "string" ? el("p", "bot-msg bot-er", t) : t;
+        verlauf.append(m);
+        if (anker && m.offsetTop + m.offsetHeight - anker.offsetTop > verlauf.clientHeight - 24) zurFrage(); else nachUnten();
+      }
+    }
+
+    function linkZeile(links: Link[]) {
+      const z = el("div", "bot-msg bot-er bot-links");
+      for (const l of links) {
+        const a = el("a", "bot-link", l.t + " →") as HTMLAnchorElement;
+        a.href = l.h; a.dataset.schliesst = "";
+        z.append(a);
+      }
+      return z;
+    }
+
+    function preisKarte(n: number) {
+      const k = el("div", "bot-msg bot-er bot-preis");
+      const kopf = el("p", "bot-preis-kopf");
+      kopf.append("Bei ", el("b", "", `${n} Mitarbeitern`), " im Monat:");
+      k.append(kopf);
+      for (const p of D.pakete) {
+        const reg = p.grund + p.pro * n;
+        const z = el("p", "bot-preis-zeile");
+        z.append(el("span", "bot-preis-name", p.name));
+        if (angebot()) {
+          z.append(el("s", "bot-preis-alt", eurGanz(reg)), el("b", "bot-preis-neu", eurFein(reg * p.faktor)));
+        } else {
+          z.append(el("b", "bot-preis-neu", eurGanz(reg)));
+        }
+        k.append(z);
+      }
+      k.append(el("p", "bot-preis-hinweis", angebot()
+        ? `Angebotspreis bis ${D.kurzDatum}, danach regulär. Monatlich kündbar, keine Mindestlaufzeit.`
+        : "Monatlich kündbar, keine Mindestlaufzeit."));
+      return k;
+    }
+
+    function preisWahl() {
+      const g = el("div", "bot-msg bot-er bot-zahlen");
+      g.append(el("span", "bot-zahlen-text", "Andere Größe:"));
+      for (const n of [5, 10, 20, 30]) {
+        const b = el("button", "bot-zahl", String(n)) as HTMLButtonElement;
+        b.type = "button";
+        b.setAttribute("aria-label", `Preis für ${n} Mitarbeiter`);
+        b.addEventListener("click", async () => {
+          nutzer(`${n} Mitarbeiter`);
+          await bot([preisKarte(n)]);
+          zeigeWahl();
+        });
+        g.append(b);
+      }
+      return g;
+    }
+
+    function zeigeWahl() {
+      wahl?.remove();
+      wahl = el("div", "bot-wahl");
+      wahl.setAttribute("role", "group");
+      wahl.setAttribute("aria-label", "Fragen zur Auswahl");
+      if (gefragt.size) wahl.append(el("p", "bot-wahl-titel", "Noch etwas?"));
+      const offen = D.themen.filter((t) => !gefragt.has(t.id));
+      const liste = offen.length ? offen : D.themen;
+      for (const t of liste) {
+        const b = el("button", "bot-chip", t.f) as HTMLButtonElement;
+        b.type = "button";
+        if (t.kontakt) b.classList.add("bot-chip-kontakt");
+        b.addEventListener("click", () => frage(t));
+        wahl.append(b);
+      }
+      verlauf.append(wahl);
+      if (!anker || wahl.offsetTop + wahl.offsetHeight - anker.offsetTop <= verlauf.clientHeight - 24) nachUnten();
+    }
+
+    async function frage(t: Thema) {
+      gefragt.add(t.id);
+      nutzer(t.f);
+      const teile: (string | HTMLElement)[] = [...t.a];
+      if (t.preis) {
+        teile.push(angebot()
+          ? `Basis kostet regulär 5 € pro Mitarbeiter und Monat. Bis ${D.kurzDatum} gilt ein Angebotspreis:`
+          : "Basis kostet 5 € pro Mitarbeiter und Monat.");
+        teile.push(preisKarte(D.standard), preisWahl());
+        teile.push(linkZeile([{ t: "Preisrechner öffnen", h: "#preise" }]));
+      }
+      if (t.links) teile.push(linkZeile(t.links));
+      if (t.kontakt) teile.push("Unten finden Sie WhatsApp, Anruf und E-Mail. Oder Sie fragen direkt eine Demo an.");
+      await bot(teile);
+      zeigeWahl();
+    }
+
+    async function beginnen() {
+      if (begonnen) return;
+      begonnen = true;
+      await bot([
+        "Hallo! Ich bin der Assistent von Betriebsfreund.",
+        `Wählen Sie eine Frage. Für alles andere ist ${D.vorname} persönlich da.`,
+      ]);
+      zeigeWahl();
+    }
+
+    // ---------- Öffnen, Schließen, Tastatur ----------
+    function oeffnen() {
+      fenster.hidden = false;
+      wurzel!.classList.add("offen");
+      knopf.setAttribute("aria-expanded", "true");
+      knopf.setAttribute("aria-label", "Assistent schließen");
+      teaserWeg();
+      void beginnen();
+      requestAnimationFrame(() => ($("bot-zu") as HTMLButtonElement).focus());
+    }
+    function schliessen(fokus = true) {
+      fenster.hidden = true;
+      wurzel!.classList.remove("offen");
+      knopf.setAttribute("aria-expanded", "false");
+      knopf.setAttribute("aria-label", "Assistent öffnen: Fragen zu Betriebsfreund");
+      if (fokus) knopf.focus();
+    }
+    knopf.addEventListener("click", () => (fenster.hidden ? oeffnen() : schliessen()));
+    $("bot-zu").addEventListener("click", () => schliessen());
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !fenster.hidden) schliessen(); });
+    // Links innerhalb der Seite schließen das Fenster, damit man den Abschnitt sieht
+    fenster.addEventListener("click", (e) => {
+      const a = (e.target as HTMLElement).closest("a[data-schliesst]") as HTMLAnchorElement | null;
+      if (a && a.getAttribute("href")?.includes("#")) schliessen(false);
+    });
+
+    // ---------- Kleiner Hinweis nach einer Weile (einmal pro Besuch) ----------
+    let teaserTimer = 0;
+    function teaserWeg() {
+      clearTimeout(teaserTimer);
+      teaser.hidden = true;
+      try { sessionStorage.setItem("bot-teaser", "1"); } catch { /* egal */ }
+    }
+    let gesehen = false;
+    try { gesehen = sessionStorage.getItem("bot-teaser") === "1"; } catch { /* egal */ }
+    if (!gesehen) teaserTimer = window.setTimeout(() => { if (fenster.hidden) teaser.hidden = false; }, 12000);
+    $("bot-teaser-oeffnen").addEventListener("click", oeffnen);
+    $("bot-teaser-zu").addEventListener("click", teaserWeg);
+  }
+</script>
+
+<style is:global>
+  .bot { --bot-abstand: 20px; position: fixed; right: var(--bot-abstand); bottom: var(--bot-abstand); z-index: 70; display: flex; flex-direction: column; align-items: flex-end; gap: 12px; font-family: var(--schrift); }
+  @media (max-width: 859px) {
+    .bot { --bot-abstand: 14px; bottom: 76px; transition: bottom .25s; }
+    body:has(.leiste-unten.weg) .bot { bottom: 14px; }
+  }
+
+  /* Knopf = unser Logo */
+  .bot-knopf { position: relative; width: 62px; height: 62px; border-radius: 50%; border: 0; padding: 0; cursor: pointer; background: var(--gruen); color: #fff;
+    box-shadow: 0 14px 34px -10px rgba(30,77,64,.65), 0 0 0 4px rgba(255,255,255,.9); transition: transform .2s ease, box-shadow .2s; }
+  .bot-knopf:hover { transform: translateY(-2px) scale(1.04); box-shadow: 0 18px 40px -10px rgba(30,77,64,.7), 0 0 0 4px #fff; }
+  .bot-knopf::before { content: ""; position: absolute; inset: -4px; border-radius: 50%; border: 2px solid var(--mint); opacity: 0; animation: bot-puls 3.2s ease-out 2s 3; }
+  .bot-logo { width: 100%; height: 100%; display: block; transition: transform .25s, opacity .2s; }
+  .bot-x { position: absolute; inset: 0; margin: auto; width: 26px; height: 26px; opacity: 0; transform: rotate(-90deg); transition: transform .25s, opacity .2s; }
+  .bot-blase { position: absolute; right: -3px; top: -3px; width: 24px; height: 24px; border-radius: 50%; background: var(--mint); color: var(--gruen); display: grid; place-items: center; box-shadow: 0 0 0 3px #fff; transition: transform .2s; }
+  .bot-blase svg { width: 13px; height: 13px; }
+  .bot.offen .bot-logo { opacity: 0; transform: scale(.6); }
+  .bot.offen .bot-x { opacity: 1; transform: none; }
+  .bot.offen .bot-blase { transform: scale(0); }
+  @keyframes bot-puls { 0% { opacity: .9; transform: scale(1); } 100% { opacity: 0; transform: scale(1.45); } }
+
+  /* Hinweis-Blase */
+  .bot-teaser { margin: 0; display: flex; align-items: flex-start; gap: 4px; max-width: 250px; background: var(--karte); color: var(--text); border: 1px solid var(--linie);
+    border-radius: 18px 18px 4px 18px; padding: 10px 8px 10px 14px; box-shadow: 0 16px 40px -16px rgba(23,55,47,.45); animation: bot-rein .35s ease-out; }
+  .bot-teaser[hidden] { display: none; }
+  .bot-teaser-text { all: unset; cursor: pointer; font-size: .92rem; line-height: 1.35; }
+  .bot-teaser-text b { color: var(--gruen); }
+  .bot-teaser-zu { border: 0; background: none; color: var(--leise); font-size: 1.2rem; line-height: 1; cursor: pointer; padding: 0 4px; border-radius: 6px; }
+
+  /* Fenster */
+  .bot-fenster { width: min(380px, calc(100vw - 28px)); height: min(600px, calc(100vh - 130px)); height: min(600px, calc(100dvh - 130px)); display: flex; flex-direction: column;
+    background: var(--bg); border: 1px solid var(--linie); border-radius: 22px; overflow: hidden; box-shadow: 0 30px 80px -24px rgba(23,55,47,.55); transform-origin: 100% 100%; animation: bot-rein .28s cubic-bezier(.2,.9,.3,1.2); }
+  .bot-fenster[hidden] { display: none; }
+  @keyframes bot-rein { from { opacity: 0; transform: translateY(10px) scale(.96); } to { opacity: 1; transform: none; } }
+  @media (max-width: 859px) { .bot-fenster { height: min(620px, calc(100dvh - 104px)); } }
+
+  .bot-kopf { display: flex; align-items: center; gap: 12px; padding: 14px 14px 14px 16px; background: var(--gruen); color: #fff; }
+  .bot-avatar { width: 40px; height: 40px; flex: none; border-radius: 50%; box-shadow: 0 0 0 2px rgba(168,213,186,.7); }
+  .bot-avatar svg { width: 100%; height: 100%; display: block; }
+  .bot-kopf-text { flex: 1; min-width: 0; }
+  .bot-kopf h2 { font-size: 1rem; letter-spacing: -.01em; font-weight: 750; line-height: 1.2; }
+  .bot-kopf p { font-size: .8rem; opacity: .82; margin-top: 2px; }
+  .bot-zu { width: 36px; height: 36px; flex: none; display: grid; place-items: center; border: 0; border-radius: 10px; background: rgba(255,255,255,.12); color: #fff; cursor: pointer; }
+  .bot-zu:hover { background: rgba(255,255,255,.22); }
+  .bot-zu svg { width: 18px; height: 18px; }
+
+  .bot-verlauf { position: relative; flex: 1; overflow-y: auto; overscroll-behavior: contain; padding: 16px 14px 8px; display: flex; flex-direction: column; gap: 8px; scroll-behavior: smooth; }
+  .bot-msg { margin: 0; max-width: 88%; padding: 10px 13px; border-radius: 16px; font-size: .93rem; line-height: 1.45; white-space: pre-line; animation: bot-msg .25s ease-out; }
+  @keyframes bot-msg { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+  .bot-er { align-self: flex-start; background: var(--karte); border: 1px solid var(--linie); border-bottom-left-radius: 5px; }
+  .bot-ich { align-self: flex-end; background: var(--gruen); color: #fff; border-bottom-right-radius: 5px; }
+  .bot-tippt { display: flex; gap: 4px; padding: 13px 14px; }
+  .bot-tippt i { width: 7px; height: 7px; border-radius: 50%; background: var(--leise); opacity: .4; animation: bot-tipp 1s infinite; }
+  .bot-tippt i:nth-child(2) { animation-delay: .15s; } .bot-tippt i:nth-child(3) { animation-delay: .3s; }
+  @keyframes bot-tipp { 0%, 60%, 100% { opacity: .3; transform: none; } 30% { opacity: .9; transform: translateY(-3px); } }
+
+  .bot-links { display: flex; flex-wrap: wrap; gap: 6px; background: none; border: 0; padding: 0; }
+  .bot-link { font-size: .86rem; font-weight: 650; color: var(--gruen); text-decoration: none; background: var(--tint); border: 1px solid var(--linie); padding: 7px 11px; border-radius: 999px; }
+  .bot-link:hover { background: rgba(168,213,186,.45); }
+
+  .bot-preis { width: 88%; padding: 12px 14px; }
+  .bot-preis-kopf { font-size: .88rem; color: var(--leise); margin-bottom: 6px; }
+  .bot-preis-kopf b { color: var(--text); }
+  .bot-preis-zeile { display: flex; align-items: baseline; gap: 8px; padding: 6px 0; border-top: 1px dashed var(--linie); }
+  .bot-preis-name { font-weight: 700; flex: 1; }
+  .bot-preis-alt { color: var(--leise); font-size: .86rem; }
+  .bot-preis-neu { font-size: 1.15rem; color: var(--mint2); font-variant-numeric: tabular-nums; }
+  .bot-preis-hinweis { font-size: .78rem; color: var(--leise); margin-top: 6px; }
+  .bot-zahlen { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; background: none; border: 0; padding: 0; }
+  .bot-zahlen-text { font-size: .82rem; color: var(--leise); margin-right: 2px; }
+  .bot-zahl { min-width: 40px; min-height: 34px; border-radius: 999px; border: 1px solid var(--linie); background: var(--karte); color: var(--text); font: inherit; font-weight: 650; font-size: .88rem; cursor: pointer; }
+  .bot-zahl:hover { border-color: var(--mint2); color: var(--mint2); }
+
+  .bot-wahl { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; margin-top: 6px; padding-bottom: 4px; }
+  .bot-wahl-titel { width: 100%; text-align: right; font-size: .78rem; color: var(--leise); margin: 2px 2px 0; }
+  .bot-chip { font: inherit; font-size: .86rem; font-weight: 600; text-align: left; line-height: 1.3; color: var(--gruen); background: var(--karte); border: 1.5px solid rgba(46,139,94,.45);
+    padding: 8px 12px; border-radius: 999px; cursor: pointer; animation: bot-msg .25s ease-out both; transition: background .15s, color .15s, border-color .15s; }
+  .bot-chip:hover { background: var(--gruen); color: #fff; border-color: var(--gruen); }
+  .bot-chip-kontakt { background: var(--mint); border-color: var(--mint); }
+
+  .bot-fuss { display: grid; grid-template-columns: 1.5fr 1fr 1fr 44px; gap: 6px; padding: 10px 12px 12px; border-top: 1px solid var(--linie); background: var(--bg2); }
+  .bot-aktion { display: grid; place-items: center; min-height: 40px; padding: 0 6px; border-radius: 12px; text-decoration: none; font-size: .82rem; font-weight: 700; color: var(--gruen); background: var(--karte); border: 1px solid var(--linie); text-align: center; white-space: nowrap; }
+  .bot-mail svg { width: 20px; height: 20px; }
+  .bot-aktion:hover { border-color: var(--mint2); }
+  .bot-haupt { background: var(--gruen); color: #fff; border-color: var(--gruen); }
+  .bot-haupt:hover { background: #163a30; }
+  @media (max-width: 340px) { .bot-fuss { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 859px) {
+    body:has(.bot.offen) .bot { bottom: 14px; }
+    body:has(.bot.offen) .leiste-unten { opacity: 0; pointer-events: none; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .bot-knopf::before, .bot-fenster, .bot-msg, .bot-chip, .bot-teaser, .bot-tippt i { animation: none !important; }
+    .bot-verlauf { scroll-behavior: auto; }
+  }
+  @media print { .bot { display: none; } }
+</style>
