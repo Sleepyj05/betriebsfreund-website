@@ -466,3 +466,7 @@ tr.offenzeile th { color: var(--warn); }
 .chaos-cta span { display: inline-block; margin-left: 4px; animation: chaos-pfeil 1.6s ease-in-out infinite; color: #A8D5BA; }
 @keyframes chaos-pfeil { 50% { transform: translateY(4px); } }
 @media (prefers-reduced-motion: reduce) { .chaos-cta span { animation: none; } }
+
+/* Cookiebot: Einstellungs-Symbol unten links; am Handy über dem festen Kontaktbalken */
+#CookiebotWidget { left: 16px !important; right: auto !important; bottom: 16px !important; }
+@media (max-width: 859px) { #CookiebotWidget { bottom: calc(var(--leiste-h, 88px) + 8px) !important; } }

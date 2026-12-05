@@ -27,13 +27,17 @@ for (const f of dateien) {
   }
 }
 
+// Cookiebot (Einwilligungsbanner): nur diese Adressen zusätzlich erlaubt
+const COOKIEBOT_SKRIPT = "https://consent.cookiebot.com https://consentcdn.cookiebot.com";
+const COOKIEBOT_BILD = "https://imgsct.cookiebot.com https://consent.cookiebot.com https://consentcdn.cookiebot.com";
+
 const csp = [
   "default-src 'self'",
-  `script-src 'self' ${[...hashes].sort().join(" ")}`.trim(),
+  `script-src 'self' ${[...hashes].sort().join(" ")} ${COOKIEBOT_SKRIPT}`.trim(),
   "style-src 'self' 'unsafe-inline'",
-  "img-src 'self' data:",
+  `img-src 'self' data: ${COOKIEBOT_BILD}`,
   "font-src 'self'",
-  "connect-src 'self'",
+  `connect-src 'self' ${COOKIEBOT_SKRIPT}`,
   "form-action 'self'",
   "frame-ancestors 'none'",
   "base-uri 'self'",
