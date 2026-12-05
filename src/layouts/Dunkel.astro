@@ -111,7 +111,8 @@ const kanonisch = new URL(Astro.url.pathname, seite.url).href;
             const x = (e.clientX - r.left - r.width / 2) * 0.25, y = (e.clientY - r.top - r.height / 2) * 0.35;
             b.style.transform = `translate(${x}px, ${y}px)`;
           });
-          b.addEventListener("pointerleave", () => { b.style.transform = ""; });
+          // Einblend-Knöpfe zurück auf „sichtbar“ setzen, sonst springen sie in den Startzustand (34 px tiefer) und überlappen den nächsten Knopf
+          b.addEventListener("pointerleave", () => { b.style.transform = b.classList.contains("reveal") ? "translate(0px, 0px)" : ""; });
         });
 
         // Handy kippt mit der Maus
