@@ -47,7 +47,7 @@ export const kontakt = {
 };
 
 /** Link zum Demo-Modus der App. Leer lassen, solange es ihn nicht gibt → Button führt dann zum Formular. */
-export const demoUrl = "https://dienstplan-planer.netlify.app"; // echte App: dort "Demo ausprobieren" legt ein Beispiel-Restaurant an
+export const demoUrl = ""; // bewusst leer: kein öffentlicher Link zur echten App auf der Website (Demo nur auf Anfrage)
 
 export const preise = {
   /** Aktion für ALLE Pakete. Nach "bis" blendet sich das Angebot automatisch aus (echter Countdown, kein Neustart). */
