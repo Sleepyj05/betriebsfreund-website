@@ -17,10 +17,10 @@ export const marke = {
 export const produkt = {
   name: "Betriebsfreund",
   /** Titel-Tag der Startseite */
-  titel: "Betriebsfreund Köln | Dienstplan, KI und Optimierung für Betriebe",
+  titel: "Dienstplan-App Köln: Dienstplan erstellen | Betriebsfreund",
   /** Beschreibung für Google und Link-Vorschauen (max. 155 Zeichen) */
   beschreibung:
-    "Betriebsfreund aus Köln: die mitarbeiterfreundliche Dienstplan-App, KI im Alltag und einfachere Abläufe für Gastro, Handel und Dienstleister. Persönlich, verständlich.",
+    "Dienstplan-App aus Köln für Gastro, Handel und Friseure: Schichtplan erstellen, Krankmeldung, Schichttausch, Urlaub. Monatlich kündbar.",
 };
 
 export const seite = {

@@ -5,6 +5,7 @@ import { Picture } from "astro:assets";
 import person from "../assets/person.png";
 import Dunkel from "../layouts/Dunkel.astro";
 import { fragen } from "../fragen";
+import { ziele } from "../ziele";
 import Hintergrund from "../components/Hintergrund.astro";
 import DemoApp from "../components/DemoApp.astro";
 import kalenderStift from "../assets/fotos/kalender-stift.jpg";
@@ -19,7 +20,7 @@ const ersparnisEuro = Math.round(stundenBeispiel * kennzahlen.ersparnisAnteil * 
 
 const schema = [
   { "@context": "https://schema.org", "@type": "SoftwareApplication", name: produkt.name, applicationCategory: "BusinessApplication", operatingSystem: "Web", inLanguage: "de",
-    description: "Dienstplan-App für Betriebe mit Schichten: Krankmeldung, Schichttausch, Urlaub und automatische Regelprüfung.",
+    description: "Dienstplan-App und Schichtplan-Software für Betriebe mit Schichten: Plan erstellen, Krankmeldung, Schichttausch, Urlaub und Regelwarnungen.",
     offers: preise.pakete.map((p) => ({ "@type": "Offer", name: p.name, price: p.regulaer.replace(/[^\d,]/g, "").replace(",", "."), priceCurrency: "EUR" })),
     provider: { "@type": "Organization", name: marke.name } },
   { "@context": "https://schema.org", "@type": ["Organization", "LocalBusiness"], name: marke.name, url: seite.url, telephone: kontakt.telefon, email: kontakt.email,
@@ -39,13 +40,13 @@ const tage = ["Mo", "Di", "Mi", "Do", "Fr"];
     <div class="orb a"></div><div class="orb b"></div><div class="orb c"></div><div class="gitter"></div>
     <div class="wrap">
       <div>
-        <span class="kicker">{produkt.name} · der mitarbeiterfreundliche Dienstplan</span>
+        <span class="kicker">{produkt.name} · Dienstplan-App für Betriebe in Köln</span>
         <h1 id="h1">
           <span class="w"><span>Mia</span></span>
           <span class="w"><span>ist</span></span>
           <span class="w"><span class="grad">krank.</span></span>
         </h1>
-        <p class="lead" style="font-weight:700;color:var(--text);font-size:clamp(1.3rem,3.4vw,1.9rem);line-height:1.25">Die App findet Ersatz.<br /><span class="grad">Sie tippen nur auf „Freigeben“.</span></p>
+        <p class="lead" style="font-weight:700;color:var(--text);font-size:clamp(1.3rem,3.4vw,1.9rem);line-height:1.25">Die Dienstplan-App findet Ersatz.<br /><span class="grad">Sie tippen nur auf „Freigeben“.</span></p>
         <div class="knoepfe">
           <a class="btn" data-magnet href="#demo">Selbst ausprobieren →</a>
           <a class="btn leer" data-magnet href="#kontakt">Demo anfragen</a>
@@ -165,7 +166,7 @@ const tage = ["Mo", "Di", "Mi", "Do", "Fr"];
     <span class="deko d2" aria-hidden="true"></span>
     <div class="wrap">
       <span class="kicker reveal">So starten Sie</span>
-      <h2 id="st-t" class="reveal">Morgen schon <span class="grad">ohne Chaos.</span></h2>
+      <h2 id="st-t" class="reveal">Dienstplan erstellen: morgen schon <span class="grad">ohne Chaos.</span></h2>
       <div class="st-wrap">
         <div class="st-linie" aria-hidden="true"><i id="st-fill"></i></div>
         <ol class="st">
@@ -280,6 +281,17 @@ const tage = ["Mo", "Di", "Mi", "Do", "Fr"];
         ))}
       </div>
       <p class="fussnote reveal">{preise.zusatz}. {steuerHinweis[preise.steuer]}</p>
+    </div>
+  </section>
+
+  <section class="sektion" id="branchen" aria-labelledby="br-t">
+    <div class="wrap">
+      <span class="kicker reveal">Für Ihre Branche</span>
+      <h2 id="br-t" class="reveal">Dienstplan für Gastro, Friseur <span class="grad">und Handel in Köln.</span></h2>
+      <div class="mehr" style="margin-top:36px">
+        {ziele.map((z) => <a class="karte reveal" href={`/${z.slug}`} style="text-decoration:none;color:inherit"><h3>{z.h1}</h3><p>{z.kicker}. Mehr dazu →</p></a>)}
+        <a class="karte reveal" href="/dienstplan-erstellen" style="text-decoration:none;color:inherit"><h3>Dienstplan erstellen</h3><p>Ratgeber: Ablauf, Regeln nach Arbeitszeitgesetz, typische Fehler. Mehr dazu →</p></a>
+      </div>
     </div>
   </section>
 

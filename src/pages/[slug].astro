@@ -1,0 +1,11 @@
+---
+// Erzeugt die Branchenseiten aus src/ziele.ts (z. B. /dienstplan-gastronomie-koeln).
+import Ziel from "../layouts/Ziel.astro";
+import { ziele } from "../ziele";
+
+export function getStaticPaths() {
+  return ziele.map((z) => ({ params: { slug: z.slug }, props: { z } }));
+}
+const { z } = Astro.props;
+---
+<Ziel z={z} />

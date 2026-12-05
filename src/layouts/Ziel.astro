@@ -1,0 +1,85 @@
+---
+// Vorlage für Branchenseiten (SEO). Texte kommen aus src/ziele.ts.
+import Dunkel from "./Dunkel.astro";
+import WaIcon from "../components/WaIcon.astro";
+import type { Ziel } from "../ziele";
+import { ziele } from "../ziele";
+import { marke, seite, kontakt, whatsappHref, telHref } from "../config";
+
+interface Props { z: Ziel }
+const { z } = Astro.props;
+const url = new URL(`/${z.slug}`, seite.url).href;
+const schema = [
+  { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [
+    { "@type": "ListItem", position: 1, name: marke.name, item: seite.url },
+    { "@type": "ListItem", position: 2, name: z.brotkrumen, item: url },
+  ] },
+  { "@context": "https://schema.org", "@type": "WebPage", name: z.titel, url, description: z.beschreibung, inLanguage: "de", isPartOf: { "@type": "WebSite", name: marke.name, url: seite.url } },
+  { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: z.fragen.map((x) => ({ "@type": "Question", name: x.f, acceptedAnswer: { "@type": "Answer", text: x.a } })) },
+];
+const andere = ziele.filter((x) => x.slug !== z.slug);
+---
+<Dunkel titel={z.titel} beschreibung={z.beschreibung}>
+  <section class="hero" aria-labelledby="h1">
+    <div class="orb a"></div><div class="orb b"></div><div class="gitter"></div>
+    <div class="wrap">
+      <div>
+        <span class="kicker">{z.kicker}</span>
+        <h1 id="h1" style="font-size:clamp(2.3rem,6.4vw,4.2rem)">{z.h1}</h1>
+        <p class="lead">{z.lead}</p>
+        <div class="knoepfe">
+          <a class="btn" data-magnet href="/#kontakt">Demo anfragen</a>
+          <a class="btn leer" data-magnet href="/#preise">Preise ansehen</a>
+        </div>
+        <p class="hinweis">Monatlich kündbar · Ich richte alles für Sie ein · Aus Köln</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sektion" aria-labelledby="pl-t">
+    <div class="wrap">
+      <span class="kicker reveal">Kennen Sie das?</span>
+      <h2 id="pl-t" class="reveal">Typische Probleme. <span class="grad">Einfache Lösungen.</span></h2>
+      <div class="paare">
+        {z.paare.map((x) => (
+          <article class="paar reveal" data-r="s"><p class="problem">„{x.p}“</p><span class="pfeil" aria-hidden="true">↓</span><p class="loesung">{x.l}</p></article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="sektion" aria-labelledby="fk-t">
+    <div class="wrap">
+      <span class="kicker reveal">Funktionen</span>
+      <h2 id="fk-t" class="reveal">{z.kartenTitel}</h2>
+      <div class="mehr" style="margin-top:36px">
+        {z.karten.map((k) => <article class="karte reveal"><h3>{k.t}</h3><p>{k.x}</p></article>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="sektion" aria-labelledby="f-t">
+    <div class="wrap">
+      <span class="kicker reveal">Fragen</span>
+      <h2 id="f-t" class="reveal">Kurz <span class="grad">beantwortet.</span></h2>
+      <div class="faq">
+        {z.fragen.map((x) => <details class="reveal"><summary>{x.f}</summary><p>{x.a}</p></details>)}
+      </div>
+      <p class="fussnote">Mehr: <a href="/dienstplan-erstellen">Dienstplan erstellen: Regeln, Ablauf, Fehler</a>{andere.map((o) => <> · <a href={`/${o.slug}`}>{o.brotkrumen}</a></>)}</p>
+    </div>
+  </section>
+
+  <section class="sektion band-dunkel" id="kontakt" aria-labelledby="k-t">
+    <div class="wrap kontakt">
+      <div class="direkt">
+        <span class="kicker reveal">Kontakt</span>
+        <h2 id="k-t" class="reveal">Lassen Sie uns <span class="grad">sprechen.</span></h2>
+        <p class="lead reveal">Ich rufe Sie {kontakt.antwortFrist} zurück.</p>
+        <a class="btn reveal" data-magnet href={whatsappHref} rel="noopener"><WaIcon />WhatsApp schreiben</a>
+        <a class="btn leer reveal" href={telHref}>{kontakt.telefon}</a>
+        <a class="btn leer reveal" href="/#kontakt">Rückruf per Formular anfordern</a>
+      </div>
+    </div>
+  </section>
+  <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+</Dunkel>

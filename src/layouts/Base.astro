@@ -18,7 +18,8 @@ interface Props {
   ohneLeiste?: boolean;
 }
 const { titel = produkt.titel, beschreibung = produkt.beschreibung, noindex = false, ohneLeiste = false } = Astro.props;
-const kanonisch = new URL(Astro.url.pathname, seite.url).href;
+const sauber = Astro.url.pathname.replace(/index\.html$/, "").replace(/\.html$/, "") || "/"; // Netlify liefert ohne .html aus
+const kanonisch = new URL(sauber, seite.url).href;
 ---
 <!doctype html>
 <html lang={seite.sprache}>
