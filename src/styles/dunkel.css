@@ -526,3 +526,21 @@ tr.offenzeile th { color: var(--warn); }
 .dm-neu { display: flex; flex-wrap: wrap; gap: 10px; align-items: end; }
 .dm-neu label { display: grid; gap: 4px; font-size: .84rem; font-weight: 600; color: var(--leise); }
 .dm-neu select, .dm-neu input { min-height: 40px; padding: 0 10px; border-radius: 12px; border: 1px solid var(--linie); background: #fff; color: var(--text); font: inherit; min-width: 0; }
+
+/* Startseite kürzer: Funktionen-Kurzfassung, Unterseite */
+.funk-mini { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 28px; }
+.funk-mini .karte { min-height: 0; padding: 18px 16px; display: grid; gap: 8px; align-content: start; }
+.funk-mini h4 { margin: 0; font-size: 1rem; line-height: 1.25; }
+.funk-mini .symbol { font-size: 1.5rem; }
+@media (min-width: 760px) { .funk-mini { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; } .funk-mini .karte { padding: 24px; } .funk-mini h4 { font-size: 1.15rem; } }
+.hero.kurz { min-height: 0; padding-top: 130px; padding-bottom: 40px; }
+
+/* Seite /app */
+.app-grid { display: grid; gap: 28px; grid-template-columns: minmax(0, 1fr); align-items: start; }
+.app-qr { background: #fff; border: 1px solid var(--linie); border-radius: var(--radius); padding: 24px; display: grid; gap: 14px; justify-items: center; text-align: center; }
+.app-qr .qr { width: min(240px, 100%); height: auto; }
+.app-qr p { margin: 0; color: var(--leise); }
+.app-schritte { display: grid; gap: 16px; }
+.app-schritte .karte { min-height: 0; padding: 22px; } .app-schritte h3 { margin: 0 0 8px; font-size: 1.2rem; }
+.app-schritte ol { margin: 0; padding-left: 22px; display: grid; gap: 6px; line-height: 1.5; }
+@media (min-width: 860px) { .app-grid { grid-template-columns: 300px minmax(0, 1fr); gap: 40px; } .app-qr { position: sticky; top: 110px; } }

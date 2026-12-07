@@ -147,28 +147,21 @@ const tage = ["Mo", "Di", "Mi", "Do", "Fr"];
     </div>
   </section>
 
-  <section class="sektion" id="usp" aria-labelledby="usp-t">
+  <section class="sektion" id="funktionen" aria-labelledby="usp-t">
     <span class="deko d1" aria-hidden="true"></span>
     <div class="wrap">
       <span class="kicker reveal">Unser Unterschied</span>
       <h2 id="usp-t" class="reveal">Ein Dienstplan, den Ihre Mitarbeiter <span class="grad">gern benutzen.</span></h2>
-      <p class="lead reveal" style="margin-top:16px">Wer sich verstanden fühlt, meldet sich früher, tauscht fairer und bleibt länger. Darum ist unser Dienstplan zuerst für Ihre Mitarbeiter gebaut, und dadurch einfacher für Sie.</p>
-      <h3 class="usp-ueber reveal">Für Mitarbeiter</h3>
-      <div class="usp">
-        <article class="karte reveal" data-r="s"><span class="symbol" aria-hidden="true">📱</span><h4>Plan sofort am Handy</h4><p>Nächste Schicht, Wochenplan und Stunden auf einen Blick. Kein Foto im Chat.</p></article>
-        <article class="karte reveal" data-r="s"><span class="symbol" aria-hidden="true">🏖️</span><h4>Urlaub im Blick</h4><p>Antrag in wenigen Tippern. Anspruch, genommen, beantragt und Rest sieht jeder selbst.</p></article>
-        <article class="karte reveal" data-r="s"><span class="symbol" aria-hidden="true">🤒</span><h4>Krank melden ohne Rechtfertigung</h4><p>Ein Tipp, keine Diagnose, kein Freitext. Danach der Hinweis zur AU und die Aufforderung, zusätzlich anzurufen, mit der Nummer der zuständigen Person.</p></article>
-        <article class="karte reveal" data-r="s"><span class="symbol" aria-hidden="true">📊</span><h4>Eigene Krankheitstage</h4><p>Jeder sieht für sich, wie viele Krankheitstage es dieses Jahr waren. Nur für ihn selbst.</p></article>
-        <article class="karte reveal" data-r="s"><span class="symbol" aria-hidden="true">🔁</span><h4>Fairer Schichttausch</h4><p>Tausch mit passenden, freien Kollegen. Die App warnt bei zu wenig Ruhezeit.</p></article>
-        <article class="karte reveal" data-r="s"><span class="symbol" aria-hidden="true">🔒</span><h4>Privatsphäre</h4><p>Kollegen sehen bei Krank oder Urlaub nur „nicht verfügbar“. Nummern nur mit Einwilligung, jederzeit widerrufbar.</p></article>
+      <p class="lead reveal" style="margin-top:16px">Zuerst für Ihre Mitarbeiter gebaut, und dadurch einfacher für Sie.</p>
+      <div class="funk-mini">
+        <article class="karte reveal" data-r="s"><span class="symbol" aria-hidden="true">📱</span><h4>Plan sofort am Handy</h4></article>
+        <article class="karte reveal" data-r="s"><span class="symbol" aria-hidden="true">🤒</span><h4>Krank melden mit einem Tipp</h4></article>
+        <article class="karte reveal" data-r="s"><span class="symbol" aria-hidden="true">🔁</span><h4>Fairer Schichttausch</h4></article>
+        <article class="karte reveal" data-r="s"><span class="symbol" aria-hidden="true">✨</span><h4>KI schlägt Schichten vor</h4></article>
+        <article class="karte reveal" data-r="s"><span class="symbol" aria-hidden="true">✅</span><h4>Anfragen mit einem Tipp</h4></article>
+        <article class="karte reveal" data-r="s"><span class="symbol" aria-hidden="true">⚖️</span><h4>Regelprüfung und Lohn-Export</h4></article>
       </div>
-      <h3 class="usp-ueber reveal">Für Sie als Chef</h3>
-      <div class="usp usp4">
-        <article class="karte reveal" data-r="s"><span class="symbol" aria-hidden="true">✅</span><h4>Anfragen mit einem Tipp</h4><p>Tausch und Urlaub genehmigen oder ablehnen. Alle Beteiligten werden informiert.</p></article>
-        <article class="karte reveal" data-r="s"><span class="symbol" aria-hidden="true">🩺</span><h4>Krankheitsausfälle sortiert</h4><p>Nach Dringlichkeit, mit AU-Status, Verlauf und Telefonnummer zum Anrufen.</p></article>
-        <article class="karte reveal" data-r="s"><span class="symbol" aria-hidden="true">✨</span><h4>KI schlägt Schichten vor</h4><p>Offene Schichten werden mit passenden Kollegen vorbelegt. Sie prüfen und veröffentlichen. Die KI sieht nur Kürzel, keine Namen.</p></article>
-        <article class="karte reveal" data-r="s"><span class="symbol" aria-hidden="true">⚖️</span><h4>Regelprüfung</h4><p>Warnt bei Ruhezeit, Pausen und Minijob-Grenze. Die Verantwortung bleibt bei Ihnen.</p></article>
-      </div>
+      <p class="reveal" style="margin-top:26px"><a class="btn leer" href="/funktionen">Alle Funktionen ansehen →</a></p>
     </div>
   </section>
 
@@ -189,16 +182,6 @@ const tage = ["Mo", "Di", "Mi", "Do", "Fr"];
   </section>
 
 
-  <section class="sektion" aria-labelledby="mehr-t">
-    <Hintergrund bild={bauplan} seite="rechts" deckkraft={0.3} />
-    <div class="wrap">
-      <span class="kicker reveal">Mehr als Dienstplan</span>
-      <h2 id="mehr-t" class="reveal">Ich helfe auch <span class="grad">drumherum.</span></h2>
-      <div class="mehr" style="margin-top:36px">
-        {weitereLeistungen.map((w) => <article class="karte reveal"><h3>{w.titel}</h3><p>{w.text}</p></article>)}
-      </div>
-    </div>
-  </section>
 
   <section class="sektion band-dunkel" id="rechner" aria-labelledby="r-t">
     <div class="wrap">
@@ -230,42 +213,6 @@ const tage = ["Mo", "Di", "Mi", "Do", "Fr"];
     </div>
   </section>
 
-    <section class="sektion" id="ehrlich" aria-labelledby="eh-t">
-    <Hintergrund bild={bauplan} seite="rechts" deckkraft={0.18} />
-    <span class="deko d2" aria-hidden="true"></span><span class="deko d1" aria-hidden="true"></span>
-    <div class="wrap">
-      <span class="kicker reveal">Was die App kann</span>
-      <h2 id="eh-t" class="reveal">Jede Funktion spart Ihnen <span class="grad">Zeit und Nerven.</span></h2>
-      <p class="lead reveal" style="margin-top:16px">Nur Dinge, die die App wirklich kann. Und was sie Ihnen und Ihrem Team im Alltag bringt.</p>
-      <div class="eh">
-        <div class="eh-box ja reveal" data-r="l">
-          <h3>Für Sie als Inhaber</h3>
-          <ul>
-            <li><span><b>KI schlägt den Wochenplan vor.</b> Statt Zettel und Rechnerei prüfen Sie nur einen Entwurf. Nichts wird ohne Sie veröffentlicht.</span></li>
-            <li><span><b>Ersatz bei Ausfall mit einem Tipp.</b> Die App zeigt freie, passende Kollegen mit genug Ruhezeit. Kein Rundruf mehr.</span></li>
-            <li><span><b>Tausch und Urlaub in Sekunden entscheiden.</b> Alle Beteiligten werden automatisch informiert.</span></li>
-            <li><span><b>Krankmeldungen sortiert.</b> Nach Dringlichkeit, mit AU-Status und Nummer zum Anrufen.</span></li>
-            <li><span><b>„Heute“-Übersicht.</b> Wer da ist, wer fehlt, was offen ist. Ein Blick statt zehn Nachrichten.</span></li>
-            <li><span><b>Woche kopieren, Vorlagen speichern.</b> Der Standardplan steht in einem Klick.</span></li>
-            <li><span><b>Plan im eigenen Design.</b> Mit Ihrem Firmenlogo, Ihrer Farbe und einem zarten Logo-Wasserzeichen. Gedruckt sieht er aus wie von Ihnen.</span></li>
-            <li><span><b>Regelprüfung und Lohn-Export.</b> Warnung bei Ruhezeit, Pausen und Minijob-Grenze. Stunden als CSV fürs Lohnbüro.</span></li>
-          </ul>
-        </div>
-        <div class="eh-box ja reveal" data-r="r">
-          <h3>Für Ihre Mitarbeiter</h3>
-          <ul>
-            <li><span><b>Plan immer am Handy.</b> Keine Nachfragen mehr nach der nächsten Schicht.</span></li>
-            <li><span><b>Urlaub beantragen, Resturlaub sehen.</b> Ohne Zettel, ohne Frage beim Chef.</span></li>
-            <li><span><b>Krank melden mit einem Tipp.</b> Keine Diagnose, kein Freitext. Danach der Hinweis auf die AU.</span></li>
-            <li><span><b>„Bitte jetzt anrufen“ mit Nummer.</b> Die zuständige Person steht direkt da, damit niemand lange suchen muss.</span></li>
-            <li><span><b>Eigene Krankheitstage im Blick.</b> Nur für den Mitarbeiter selbst sichtbar.</span></li>
-            <li><span><b>Schichten tauschen.</b> Es werden nur freie, passende Kollegen vorgeschlagen.</span></li>
-            <li><span><b>Datenschutz.</b> Kollegen sehen bei Urlaub und Krank nur „nicht verfügbar“. Daten in Frankfurt, Deutsch und Englisch.</span></li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </section>
 
   <section class="sektion" id="preise" aria-labelledby="p-t">
     <span class="deko d3" aria-hidden="true"></span>
@@ -276,7 +223,7 @@ const tage = ["Mo", "Di", "Mi", "Do", "Fr"];
       <div class="p-regler reveal">
         <label for="p-ma">Wie viele Mitarbeiter hat Ihr Betrieb? <output id="p-o">{preise.regler.standard}</output></label>
         <input id="p-ma" type="range" min={preise.regler.min} max={preise.regler.max} value={preise.regler.standard} />
-        <small>Basis: 5 € pro Mitarbeiter und Monat. Im Angebot: 5,55 € bei 10 Mitarbeitern.</small>
+        <small>Beispiel bei 10 Mitarbeitern (Basis): normal {preise.pakete[0].regulaer} im Monat, im Angebot {preise.pakete[0].gruender} im Monat, bis {preise.gruender.kurzDatum} Danach gilt der Normalpreis. Monatlich kündbar, keine Mindestlaufzeit.</small>
       </div>
       <div class="preise">
         {preise.pakete.map((p) => (
