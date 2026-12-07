@@ -54,7 +54,7 @@
     let nid = 10;
     for (const m of meldungen) for (let t = m.von; t <= m.bis; t++) { const c = plan[m.p][t]; if (c) { c.krank = true; slots.push({ id: nid++, tag: t, b: c.b, k: c.k, grund: "krank", von: m.p }); } }
     slots.push({ id: nid++, tag: 5, b: "S", k: "S", grund: "bedarf" });
-    return { plan, meldungen, slots, anfragen: [] as Anfrage[], nid, urlaubRest: 14, krankVorher: 2, ki: null as null | { slot: number; p: string; grund: string }[], kiLaeuft: false, tab: "plan", ma: "start", auswahl: null as null | { art: "slot" | "zelle" | "leer"; slot?: number; p?: string; tag?: number }, filter: "alle" };
+    return { plan, meldungen, slots, anfragen: [] as Anfrage[], nid, urlaubRest: 14, krankVorher: 2, ki: null as null | { slot: number; p: string; grund: string }[], kiLaeuft: false, gefragt: {} as Record<string, "gefragt" | "abgesagt">, tab: "plan", ma: "start", auswahl: null as null | { art: "slot" | "zelle" | "leer"; slot?: number; p?: string; tag?: number }, filter: "alle" };
   };
   let S = neu();
 
@@ -110,13 +110,13 @@
   }
   function detail() {
     const a = S.auswahl;
-    if (!a) return `<p class="dm-leise">Tippen Sie auf eine offene Schicht, um Ersatz zu finden, oder auf eine Schicht, um sie zu ändern.</p>`;
+    if (!a) return `<p class="dm-leise">Tippen Sie auf eine offene Schicht, um Ersatz zu suchen, oder auf eine Schicht, um sie zu ändern.</p>`;
     if (a.art === "slot") {
       const s = S.slots.find((x) => x.id === a.slot);
       if (!s) return "";
-      const kand = kandidaten(s);
+      const kand = kandidaten(s).filter((c) => S.gefragt[`${s.id}:${c.p}`] !== "abgesagt");
       const titel = `${s.grund === "krank" ? `Ausfall ${LEUTE[s.von!].n}` : "Bedarf"}: ${TAGE[s.tag]} ${s.k === "F" ? "Früh" : "Spät"} ${ZEIT[s.k]} (${bereichKurz(s.b)})`;
-      return `<div class="dm-detail"><h3>${titel}</h3>${kand.length ? `<p class="dm-leise">Nur freie Kollegen mit passender Qualifikation und mindestens 11 Std. Ruhezeit. Zuerst, wer noch Stunden bis zum Soll hat:</p><ul class="dm-kand">${kand.map((c, i) => `<li><span><b>${LEUTE[c.p].n}</b>${i === 0 ? " <mark>beste Wahl</mark>" : ""}<small>${c.grund}</small></span><button type="button" class="btn klein" data-einsetzen="${s.id}:${c.p}">Einsetzen</button></li>`).join("")}</ul>` : `<p class="dm-warn">Niemand ist frei und passt. Idee: Schicht verschieben oder Aushilfe anfragen.</p>`}</div>`;
+      return `<div class="dm-detail"><h3>${titel}</h3>${kand.length ? `<p class="dm-leise">Diese Kollegen sind laut Plan frei und passen (Qualifikation, mindestens 11 Std. Ruhezeit). Rufen Sie an und fragen Sie, ob sie einspringen können. Eingeteilt wird erst nach der Zusage:</p><ul class="dm-kand">${kand.map((c, i) => { const st = S.gefragt[`${s.id}:${c.p}`]; return `<li><span><b>${LEUTE[c.p].n}</b>${i === 0 ? " <mark>zuerst fragen</mark>" : ""}<small>${st ? `Jetzt ${LEUTE[c.p].n} anrufen. Erst nach der Zusage einteilen.` : c.grund}</small></span>${st ? `<span class="dm-akt"><button type="button" class="btn klein" data-einsetzen="${s.id}:${c.p}">Hat zugesagt: einteilen</button><button type="button" class="btn leer klein" data-absage="${s.id}:${c.p}">Hat abgesagt</button></span>` : `<button type="button" class="btn klein" data-fragen="${s.id}:${c.p}">Anrufen und fragen</button>`}</li>`; }).join("")}</ul>` : `<p class="dm-warn">Niemand ist frei und passt oder hat zugesagt. Idee: Schicht verschieben oder eine Aushilfe anrufen.</p>`}</div>`;
     }
     const c = S.plan[a.p!][a.tag!];
     if (a.art === "leer" && !c) {
@@ -170,10 +170,10 @@
     const n = S.slots.length;
     if (S.kiLaeuft) return `<div class="dm-ki"><p class="dm-ladeb"><i></i><i></i><i></i> KI prüft ${n} offene Schichten, Qualifikationen, Ruhezeiten und Stunden …</p></div>`;
     if (S.ki) {
-      return `<div class="dm-ki"><p class="dm-ok">Vorschlag fertig: ${S.ki.length} von ${S.ki.length + S.slots.filter((s) => !S.ki!.some((k) => k.slot === s.id)).length} Schichten besetzt, 0 Regelverstöße. Noch nichts veröffentlicht.</p><ul class="dm-kand">${S.ki.map((k) => { const s = S.slots.find((x) => x.id === k.slot)!; return `<li><span><b>${TAGE[s.tag]} ${s.k === "F" ? "Früh" : "Spät"} (${bereichKurz(s.b)})</b>: ${LEUTE[k.p].n}<small>${k.grund}</small></span></li>`; }).join("")}</ul><div class="dm-akt"><button type="button" class="btn" data-ki-ja="1">Als Entwurf übernehmen</button><button type="button" class="btn leer" data-ki-nein="1">Verwerfen</button></div><p class="dm-leise">Die KI bekommt nur Kürzel statt Namen. Sie entscheiden, ob der Entwurf veröffentlicht wird.</p></div>`;
+      return `<div class="dm-ki"><p class="dm-ok">Vorschlag fertig: ${S.ki.length} von ${S.ki.length + S.slots.filter((s) => !S.ki!.some((k) => k.slot === s.id)).length} Schichten besetzt, 0 Regelverstöße. Noch nichts veröffentlicht. Sprechen Sie vorher mit den Personen.</p><ul class="dm-kand">${S.ki.map((k) => { const s = S.slots.find((x) => x.id === k.slot)!; return `<li><span><b>${TAGE[s.tag]} ${s.k === "F" ? "Früh" : "Spät"} (${bereichKurz(s.b)})</b>: ${LEUTE[k.p].n}<small>${k.grund}</small></span></li>`; }).join("")}</ul><div class="dm-akt"><button type="button" class="btn" data-ki-ja="1">Als Entwurf übernehmen</button><button type="button" class="btn leer" data-ki-nein="1">Verwerfen</button></div><p class="dm-leise">Die KI bekommt nur Kürzel statt Namen. Sie fragen nach und entscheiden, ob der Entwurf veröffentlicht wird.</p></div>`;
     }
     const hatEntwurf = Object.values(S.plan).some((r) => r.some((c) => c?.entwurf));
-    return `<div class="dm-ki">${hatEntwurf ? `<p class="dm-ok">Entwurf im Wochenplan. Prüfen und veröffentlichen:</p><div class="dm-akt"><button type="button" class="btn" data-publish="1">Veröffentlichen und Team informieren</button></div>` : n ? `<p>Es sind <b>${n}</b> Schichten offen. Die KI schlägt vor, wer sie übernehmen kann, und hält dabei Ruhezeiten, Qualifikation und Stunden ein.</p><div class="dm-akt"><button type="button" class="btn" data-ki-start="1">KI-Vorschlag erstellen</button></div>` : `<p class="dm-ok">Nichts offen. Es gibt nichts vorzuschlagen.</p>`}</div>`;
+    return `<div class="dm-ki">${hatEntwurf ? `<p class="dm-ok">Entwurf im Wochenplan. Erst mit den Personen sprechen, dann veröffentlichen:</p><div class="dm-akt"><button type="button" class="btn" data-publish="1">Nach Rücksprache veröffentlichen</button></div>` : n ? `<p>Es sind <b>${n}</b> Schichten offen. Die KI schlägt vor, wen Sie fragen können, und hält dabei Ruhezeiten, Qualifikation und Stunden ein.</p><div class="dm-akt"><button type="button" class="btn" data-ki-start="1">KI-Vorschlag erstellen</button></div>` : `<p class="dm-ok">Nichts offen. Es gibt nichts vorzuschlagen.</p>`}</div>`;
   }
   function renderOwner() {
     nav();
@@ -236,7 +236,7 @@
     S.plan[p][s.tag] = { b: s.b, k: s.k, neu: true };
     if (s.von) { const o = S.plan[s.von][s.tag]; if (o) o.ersetzt = true; }
     S.slots.splice(i, 1); S.auswahl = null;
-    toast(`${LEUTE[p].n} ist informiert. Plan aktualisiert.`);
+    toast(`${LEUTE[p].n} hat zugesagt und ist eingeteilt. Plan aktualisiert.`);
   }
   function kiStart() {
     S.kiLaeuft = true; renderOwner();
@@ -289,8 +289,10 @@
       S.auswahl = null; toast(`Schicht für ${LEUTE[p].n} angelegt (${hm(z[0])}–${hm(z[1])}).`); return neuZeichnen();
     }
     if (d.slot) { S.auswahl = { art: "slot", slot: Number(d.slot) }; return renderOwner(); }
+    if (d.fragen) { S.gefragt[d.fragen] = "gefragt"; const pn = LEUTE[d.fragen.split(":")[1]].n; toast(`Rufen Sie ${pn} an. Eingeteilt wird erst nach der Zusage.`); return renderOwner(); }
+    if (d.absage) { S.gefragt[d.absage] = "abgesagt"; toast("Abgesagt. Weiter zur nächsten Person."); return renderOwner(); }
     if (d.einsetzen) { const [id, p] = d.einsetzen.split(":"); einsetzen(Number(id), p); return neuZeichnen(); }
-    if (d.krank) { const [p, tg] = d.krank.split(":"); krankEintragen(p, Number(tg), Number(tg)); S.auswahl = null; toast(`${LEUTE[p].n} ist krank eingetragen. Ersatz finden unter „offen“.`); return neuZeichnen(); }
+    if (d.krank) { const [p, tg] = d.krank.split(":"); krankEintragen(p, Number(tg), Number(tg)); S.auswahl = null; toast(`${LEUTE[p].n} ist krank eingetragen. Als Nächstes: Ersatz anrufen, unter „offen“.`); return neuZeichnen(); }
     if (d.leeren) { const [p, tg] = d.leeren.split(":"); S.plan[p][Number(tg)] = null; S.auswahl = null; return neuZeichnen(); }
     if (d.ja || d.nein) {
       const a = S.anfragen.find((x) => x.id === Number(d.ja || d.nein)); if (!a) return;

@@ -28,11 +28,6 @@ const schema = [
   { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: fragen.map((x) => ({ "@type": "Question", name: x.f, acceptedAnswer: { "@type": "Answer", text: x.a } })) },
 ];
 const branchen = ["Gastronomie", "Cafés", "Bäckereien", "Einzelhandel", "Hotels", "Friseure", "Pflegedienste", "Dienstleister"];
-const paare = [
-  { p: "Der Plan hängt als Foto in der WhatsApp-Gruppe und keiner findet die aktuelle Version.", l: "Ein Plan, immer aktuell, auf dem Handy jedes Mitarbeiters." },
-  { p: "Krankmeldung um 6 Uhr. Zehn Anrufe. Keiner geht ran.", l: "Die App zeigt sofort, wer einspringen kann. Sie tippen nur auf „Freigeben“." },
-  { p: "Wer hat wie viele Stunden? Passt das noch zur Minijob-Grenze?", l: "Die App warnt Sie, bevor es ein Problem wird." },
-];
 const tage = ["Mo", "Di", "Mi", "Do", "Fr"];
 ---
 <Dunkel>
@@ -46,7 +41,7 @@ const tage = ["Mo", "Di", "Mi", "Do", "Fr"];
           <span class="w"><span>ist</span></span>
           <span class="w"><span class="grad">krank.</span></span>
         </h1>
-        <p class="lead" style="font-weight:700;color:var(--text);font-size:clamp(1.3rem,3.4vw,1.9rem);line-height:1.25">Die Dienstplan-App findet Ersatz.<br /><span class="grad">Sie tippen nur auf „Freigeben“.</span></p>
+        <p class="lead" style="font-weight:700;color:var(--text);font-size:clamp(1.3rem,3.4vw,1.9rem);line-height:1.25">Die App zeigt, wer einspringen könnte.<br /><span class="grad">Sie rufen an, dann ein Tipp.</span></p>
         <div class="knoepfe">
           <a class="btn" data-magnet href="#demo">Selbst ausprobieren →</a>
           <a class="btn leer" data-magnet href="#kontakt">Demo anfragen</a>
@@ -62,13 +57,13 @@ const tage = ["Mo", "Di", "Mi", "Do", "Fr"];
             <div class="zeile"><span class="ava">T</span>Tim<span class="zeit">Spät 14–22</span></div>
             <div class="zeile" id="he" style="display:none"><span class="ava">L</span>Lea<span class="zeit">Früh 06–14</span></div>
           </div>
-          <div class="toast" id="ht">✓ Lea springt ein. Plan aktualisiert.</div>
+          <div class="toast" id="ht">✓ Lea hat zugesagt. Plan aktualisiert.</div>
         </div>
         <figure class="person">
           <Picture src={person} formats={["avif", "webp"]} widths={[360, 520, 690]} sizes="(min-width: 980px) 380px, 62vw" alt="Eine Frau im Blazer zeigt mit offener Hand auf das Handy" width={690} height={687} loading="eager" fetchpriority="high" />
           <figcaption class="ki">KI-generiertes Bild</figcaption>
         </figure>
-        <span class="chip c1" aria-hidden="true">✓ Ersatz gefunden</span>
+        <span class="chip c1" aria-hidden="true">✓ Lea hat zugesagt</span>
         <span class="chip c2" aria-hidden="true">Urlaub genehmigt</span>
         <span class="chip c3" aria-hidden="true">Plan veröffentlicht</span>
       </div>
@@ -103,27 +98,14 @@ const tage = ["Mo", "Di", "Mi", "Do", "Fr"];
           <div class="vn-kopf"><span class="vn-tag gut">Mit Betriebsfreund</span><b>Ihr Handy</b></div>
           <div class="chat" id="app">
             <p class="karte-n a1"><span>🔔</span><span><b>Mia hat sich krank gemeldet</b><br />Frühschicht heute, 06–14 Uhr</span></p>
-            <p class="karte-n a2"><span>✨</span><span><b>Vorschlag: Lea</b><br />Hat frei, Ruhezeit passt, Stunden passen</span></p>
-            <button class="btn" id="freigeben" type="button">Freigeben</button>
-            <p class="karte-n a3 fertig" id="fertig"><span>✅</span><span><b>Lea ist informiert.</b><br />Plan aktualisiert. Fertig.</span></p>
+            <p class="karte-n a2"><span>✨</span><span><b>Vorschlag: Lea</b><br />Laut Plan frei. Erst anrufen, dann einteilen.</span></p>
+            <button class="btn" id="freigeben" type="button">Lea hat zugesagt</button>
+            <p class="karte-n a3 fertig" id="fertig"><span>✅</span><span><b>Lea ist eingeteilt.</b><br />Zusage da, Plan aktualisiert.</span></p>
           </div>
-          <p class="vn-fuss gut">⚡ Ein Tipp. Ein paar Sekunden.</p>
+          <p class="vn-fuss gut">⚡ Ein Anruf. Ein Tipp.</p>
         </div>
       </div>
       <p class="fussnote reveal">Beispielhafter Ablauf zur Veranschaulichung.</p>
-    </div>
-  </section>
-
-  <section class="sektion" aria-labelledby="pl-t">
-    <Hintergrund bild={handKalender} seite="rechts" deckkraft={0.22} />
-    <div class="wrap">
-      <span class="kicker reveal">Kennen Sie das?</span>
-      <h2 id="pl-t" class="reveal">Drei Alltagsprobleme. <span class="grad">Drei einfache Lösungen.</span></h2>
-      <div class="paare">
-        {paare.map((x) => (
-          <article class="paar reveal" data-r="s"><p class="problem">„{x.p}“</p><span class="pfeil" aria-hidden="true">↓</span><p class="loesung">{x.l}</p></article>
-        ))}
-      </div>
     </div>
   </section>
 
@@ -175,7 +157,7 @@ const tage = ["Mo", "Di", "Mi", "Do", "Fr"];
         <ol class="st">
           <li class="reveal" data-r="s"><span class="nr">1</span><h3>Kurzes Gespräch</h3><p>Sie sagen mir, wie Ihr Betrieb läuft. Ich zeige Ihnen die App.</p></li>
           <li class="reveal" data-r="s"><span class="nr">2</span><h3>Ich richte alles ein</h3><p>Team, Schichten, Einladungen. Meist am selben Tag.</p></li>
-          <li class="reveal" data-r="s"><span class="nr">3</span><h3>Plan aufs Handy</h3><p>Ihre Mitarbeiter sehen den Plan sofort. Sie tippen nur noch auf „Freigeben".</p></li>
+          <li class="reveal" data-r="s"><span class="nr">3</span><h3>Plan aufs Handy</h3><p>Ihre Mitarbeiter sehen den Plan sofort. Sie veröffentlichen mit einem Tipp.</p></li>
         </ol>
       </div>
     </div>

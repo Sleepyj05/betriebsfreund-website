@@ -26,7 +26,7 @@ h1 { font-size: clamp(2.6rem, 8vw, 5.6rem); }
 h2 { font-size: clamp(2rem, 5vw, 3.4rem); }
 p { margin: 0; }
 .wrap { width: min(var(--max), 100% - clamp(48px, 9vw, 200px)); margin-inline: auto; }
-.sektion { padding-block: clamp(70px, 10vw, 130px); position: relative; }
+.sektion { padding-block: clamp(46px, 8vw, 110px); position: relative; }
 .kicker { display: inline-block; font-size: .8rem; letter-spacing: .14em; text-transform: uppercase; color: var(--gruen); font-weight: 700; margin-bottom: 14px; }
 .lead { color: var(--leise); font-size: clamp(1.05rem, 2vw, 1.3rem); max-width: 34em; }
 .grad { background: linear-gradient(100deg, #1E4D40, #2E8B5E 70%, #3FA777); -webkit-background-clip: text; background-clip: text; color: transparent; }
@@ -544,3 +544,12 @@ tr.offenzeile th { color: var(--warn); }
 .app-schritte .karte { min-height: 0; padding: 22px; } .app-schritte h3 { margin: 0 0 8px; font-size: 1.2rem; }
 .app-schritte ol { margin: 0; padding-left: 22px; display: grid; gap: 6px; line-height: 1.5; }
 @media (min-width: 860px) { .app-grid { grid-template-columns: 300px minmax(0, 1fr); gap: 40px; } .app-qr { position: sticky; top: 110px; } }
+
+/* Handy: Startseite kompakter (Dezember 2026) */
+@media (max-width: 859px) {
+  #chat .msg:nth-of-type(n+5) { display: none; }
+  .preis { padding: 22px 20px; gap: 12px; } .preise { margin-top: 28px; gap: 14px; } .preis ul { gap: 6px; font-size: .95rem; }
+  .st { gap: 12px; } .st li { padding: 18px 20px; display: grid; grid-template-columns: 44px 1fr; gap: 0 14px; align-items: center; }
+  .st .nr { width: 44px; height: 44px; font-size: 1.2rem; margin: 0; grid-row: span 2; } .st h3 { font-size: 1.15rem; margin: 0; } .st li p { margin: 2px 0 0; font-size: .95rem; }
+  #branchen .mehr { gap: 10px; margin-top: 22px !important; } #branchen .karte { padding: 16px 18px; min-height: 0; } #branchen .karte h3 { font-size: 1.05rem; margin: 0 0 4px; } #branchen .karte p { font-size: .9rem; margin: 0; }
+}

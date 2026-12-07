@@ -39,7 +39,7 @@ export const ziele: Ziel[] = [
     kartenTitel: "Was Ihr Dienstplan in der Gastronomie können muss",
     karten: [
       { t: "Schichttausch ohne Telefonkette", x: "Mitarbeiter fragen einen Tausch an. Gezeigt wird er nur Kollegen, die passen: Qualifikation, Ruhezeit und Abwesenheit sind vorher geprüft." },
-      { t: "Krankmeldung in der App", x: "Ihr Team meldet sich krank, ohne Diagnose. Sie sehen sofort, welche Schicht offen ist, und finden Ersatz." },
+      { t: "Krankmeldung in der App", x: "Ihr Team meldet sich krank, ohne Diagnose. Sie sehen sofort, welche Schicht offen ist und wen Sie als Ersatz fragen können." },
       { t: "Urlaub mit Engpass-Warnung", x: "Urlaubsanträge sehen Sie samt Warnung, wenn in einer Woche zu wenige Leute übrig bleiben." },
       { t: "Warnung bei Regelverstößen", x: "Ruhezeit, Pausen, Tageslänge, Minijob-Grenze und Regeln für unter 18-Jährige. Als Hinweis, die Verantwortung bleibt bei Ihnen. Keine Rechtsberatung." },
       { t: "Qualifikationen selbst anlegen", x: "Wer darf Kasse, wer Küche, wer Bar? Sie legen die Qualifikationen an, die App beachtet sie beim Ersatz und beim Tausch." },

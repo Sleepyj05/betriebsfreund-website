@@ -16,7 +16,7 @@ const daten = {
   themen: [
     { id: "kann", f: "Was kann die App?", a: [
       "Kurz gesagt: Ihr Dienstplan ist immer aktuell am Handy, ohne Zettel und ohne Foto im Chat.",
-      "• Krankmeldung mit einem Tipp, danach sehen Sie sofort, wer einspringen kann\n• Urlaub und Schichttausch beantragen, Sie geben mit einem Tipp frei\n• Jeder sieht seinen Resturlaub und seine Stunden selbst\n• KI füllt offene Schichten vor, Sie prüfen und veröffentlichen\n• Warnungen bei Ruhezeit, Pausen und Minijob-Grenze",
+      "• Krankmeldung mit einem Tipp, danach sehen Sie sofort, wen Sie für den Ersatz fragen können\n• Urlaub und Schichttausch beantragen, Sie geben mit einem Tipp frei\n• Jeder sieht seinen Resturlaub und seine Stunden selbst\n• KI füllt offene Schichten vor, Sie prüfen und veröffentlichen\n• Warnungen bei Ruhezeit, Pausen und Minijob-Grenze",
     ], links: [{ t: "Demo ausprobieren", h: "#demo" }, ...(demoLink.startsWith("http") ? [{ t: "Echte App testen", h: demoLink }] : []), { t: "Alle Funktionen", h: "#usp" }] },
     { id: "preis", f: "Was kostet das?", a: [] as string[], preis: true },
     ...fragen.filter((x) => x.id !== "danach").map((x) => ({ id: x.id, f: x.f, a: [x.a] })),
