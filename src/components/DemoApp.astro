@@ -118,7 +118,8 @@
     return `<div class="dm-detail"><h3>${LEUTE[a.p!].n}, ${TAGE[a.tag!]} ${DAT[a.tag!]}: ${c.krank ? "krank" : (c.k === "F" ? "Früh " : "Spät ") + ZEIT[c.k] + " · " + bereichKurz(c.b)}</h3>${c.krank ? `<p class="dm-leise">Die Krankmeldung finden Sie unter „Krankheitsausfälle“.</p>` : `<div class="dm-akt"><button type="button" class="btn klein" data-krank="${a.p}:${a.tag}">${LEUTE[a.p!].n} krank eintragen</button><button type="button" class="btn leer klein" data-leeren="${a.p}:${a.tag}">Schicht streichen</button></div>`}</div>`;
   }
   function planAnsicht() {
-    const warn = S.slots.length ? `<p class="dm-warn">${S.slots.length} Schicht${S.slots.length > 1 ? "en sind" : " ist"} noch offen.</p>` : `<p class="dm-ok">Alles besetzt. Alle Regeln eingehalten.</p>`;
+    const kr = S.slots.filter((x) => x.grund === "krank").length;
+    const warn = S.slots.length ? `<p class="dm-warn">${S.slots.length} Schicht${S.slots.length > 1 ? "en sind" : " ist"} noch offen${kr && kr < S.slots.length ? ` (${kr} durch Krankheit, ${S.slots.length - kr} durch Urlaub oder Bedarf)` : kr ? " (durch Krankheit)" : ""}.</p>` : `<p class="dm-ok">Alles besetzt. Alle Regeln eingehalten.</p>`;
     return warn + tabelle() + detail();
   }
   function anfrAnsicht() {
@@ -138,7 +139,7 @@
     const liste = [...S.meldungen].filter((m) => S.filter === "alle" || (S.filter === "neu" ? m.status === "gemeldet" : S.filter === "offen" ? m.status !== "abgeschlossen" : m.status === "abgeschlossen")).sort((a, b) => rang(a) - rang(b) || b.id - a.id);
     const offenAus = S.meldungen.filter((m) => m.status !== "abgeschlossen").length;
     const fl = ["alle", "neu", "offen", "erledigt"].map((f) => `<button type="button" class="dm-f" data-filter="${f === "erledigt" ? "erl" : f}" aria-pressed="${S.filter === (f === "erledigt" ? "erl" : f)}">${f[0].toUpperCase() + f.slice(1)}</button>`).join("");
-    return `<div class="dm-kopf2"><p><b>${offenAus}</b> aktive Ausfälle · sortiert nach Dringlichkeit</p><div class="dm-filter">${fl}</div></div>
+    return `<div class="dm-kopf2"><p><b>${offenAus}</b> aktive Ausfälle · ${S.slots.filter((x) => x.grund === "krank").length} Schichten ohne Ersatz · sortiert nach Dringlichkeit</p><div class="dm-filter">${fl}</div></div>
     ${liste.length ? `<ul class="dm-liste">${liste.map((m) => {
       const tage = m.bis - m.von + 1, schritt = SCHRITT.indexOf(m.status);
       const auFehlt = schritt < 2, faellig = auFehlt && tage >= 4;

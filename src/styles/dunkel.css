@@ -509,3 +509,14 @@ tr.offenzeile th { color: var(--warn); }
   .logo { font-size: 1rem; gap: 8px; }
   .logo .logo-zeichen { width: 30px; height: 30px; }
 }
+
+/* Gemini-Punkte 1.4, 1.5, 2.4 (Dezember 2026) */
+.sektion .lead { color: #3F544B; }
+.abschluss { margin-top: 28px; padding: 26px 24px; border-radius: var(--radius); background: var(--gruen); color: #fff; display: grid; gap: 18px; align-items: center; }
+.abschluss h3 { margin: 0 0 6px; font-size: clamp(1.25rem, 4.6vw, 1.7rem); line-height: 1.15; color: #fff; }
+.abschluss p { margin: 0; color: rgba(255,255,255,.86); line-height: 1.5; }
+.abschluss-knoepfe { display: grid; gap: 10px; }
+.abschluss .btn.leer { background: transparent; color: #fff; border-color: rgba(255,255,255,.45); }
+@media (min-width: 860px) { .abschluss { grid-template-columns: 1.3fr 1fr; padding: 32px 36px; } }
+@media (max-width: 859px) { .chip.c2, .chip.c3 { display: none; } }
+.abschluss .btn:not(.leer) { background: var(--mint); color: var(--gruen); }
