@@ -553,3 +553,18 @@ tr.offenzeile th { color: var(--warn); }
   .st .nr { width: 44px; height: 44px; font-size: 1.2rem; margin: 0; grid-row: span 2; } .st h3 { font-size: 1.15rem; margin: 0; } .st li p { margin: 2px 0 0; font-size: .95rem; }
   #branchen .mehr { gap: 10px; margin-top: 22px !important; } #branchen .karte { padding: 16px 18px; min-height: 0; } #branchen .karte h3 { font-size: 1.05rem; margin: 0 0 4px; } #branchen .karte p { font-size: .9rem; margin: 0; }
 }
+
+/* Seite als Wochenplan: Schicht-Etiketten und Wochenleiste */
+.kicker.schicht { display: inline-flex; align-items: center; gap: 10px; padding: 5px 14px 5px 5px; border-radius: 12px; border: 1.5px solid; font-size: .84rem; letter-spacing: .03em; text-transform: none; color: var(--text); }
+.kicker.schicht b { padding: 3px 9px; border-radius: 8px; color: #fff; font-size: .8rem; letter-spacing: .06em; text-transform: uppercase; }
+.kicker.schicht[data-s="frueh"] { background: #D8EFE1; border-color: #A8D5BA; } .kicker.schicht[data-s="frueh"] b { background: var(--gruen); }
+.kicker.schicht[data-s="spaet"] { background: #DDE6FB; border-color: #B7C8F2; } .kicker.schicht[data-s="spaet"] b { background: #3B5BA9; }
+.kicker.schicht[data-s="offen"] { background: repeating-linear-gradient(45deg, #fff, #fff 6px, #FFF3F1 6px, #FFF3F1 12px); border: 2px dashed var(--warn); color: #A53A3A; } .kicker.schicht[data-s="offen"] b { background: var(--warn); }
+.woche { display: none; }
+@media (min-width: 1360px) {
+  .woche { display: grid; gap: 6px; position: fixed; z-index: 40; top: 50%; transform: translateY(-50%); left: max(10px, calc((100vw - 1040px) / 2 - 112px)); width: 92px; }
+  .woche a { display: grid; gap: 1px; padding: 6px 8px; border-radius: 12px; border: 1px solid var(--linie); background: rgba(255, 253, 248, .85); backdrop-filter: blur(8px); text-decoration: none; color: var(--leise); font-size: .72rem; line-height: 1.2; transition: background .2s, color .2s, transform .2s; }
+  .woche a b { font-size: .68rem; letter-spacing: .1em; text-transform: uppercase; color: var(--gruen); }
+  .woche a:hover { transform: translateX(3px); color: var(--text); }
+  .woche a.jetzt { background: var(--gruen); color: #fff; border-color: var(--gruen); } .woche a.jetzt b { color: var(--mint); }
+}

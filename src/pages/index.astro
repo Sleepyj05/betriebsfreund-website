@@ -31,6 +31,9 @@ const branchen = ["Gastronomie", "Cafés", "Bäckereien", "Einzelhandel", "Hotel
 const tage = ["Mo", "Di", "Mi", "Do", "Fr"];
 ---
 <Dunkel>
+  <nav class="woche" aria-label="Seitenübersicht als Wochenplan">
+    <a href="#ausfall"><b>Mo</b>Ausfall</a><a href="#demo"><b>Di</b>Demo</a><a href="#funktionen"><b>Mi</b>Funktionen</a><a href="#rechner"><b>Do</b>Rechnung</a><a href="#preise"><b>Fr</b>Preis</a><a href="#faq"><b>Sa</b>Fragen</a><a href="#kontakt"><b>So</b>Kontakt</a>
+  </nav>
   <section class="hero" aria-labelledby="h1">
     <div class="orb a"></div><div class="orb b"></div><div class="orb c"></div><div class="gitter"></div>
     <div class="wrap">
@@ -76,10 +79,10 @@ const tage = ["Mo", "Di", "Mi", "Do", "Fr"];
     </div>
   </div>
 
-  <section class="sektion" aria-labelledby="vn-t">
+  <section class="sektion" id="ausfall" aria-labelledby="vn-t">
     <span class="deko d1" aria-hidden="true"></span>
     <div class="wrap">
-      <span class="kicker reveal">Ein ganz normaler Montagmorgen</span>
+      <span class="kicker schicht reveal" data-s="offen"><b>Mo</b>Der Ausfall, 06:00 Uhr</span>
       <h2 id="vn-t" class="reveal">Chaos im Gruppenchat. <span class="grad">Oder ein Tipp.</span></h2>
       <div class="vn">
         <div class="vn-box vorher reveal" data-r="l">
@@ -112,7 +115,7 @@ const tage = ["Mo", "Di", "Mi", "Do", "Fr"];
   <section class="sektion" id="demo" aria-labelledby="demo-t">
     <Hintergrund bild={kalenderStift} seite="links" deckkraft={0.2} />
     <div class="wrap wrap-breit">
-      <span class="kicker reveal">Die echte App zum Ausprobieren</span>
+      <span class="kicker schicht reveal" data-s="frueh"><b>Di</b>Selbst ausprobieren</span>
       <h2 id="demo-t" class="reveal">Sie als Chef. <span class="grad">Ihre Leute am Handy.</span></h2>
       <p class="lead reveal" style="margin-top:16px">Melden Sie Mia krank, beantragen Sie Urlaub, tauschen Sie Schichten und lassen Sie die KI offene Schichten füllen. Alles mit erfundenen Daten, aber genau so, wie es in der App läuft.</p>
       <div class="reveal" style="margin-top:34px"><DemoApp /></div>
@@ -132,7 +135,7 @@ const tage = ["Mo", "Di", "Mi", "Do", "Fr"];
   <section class="sektion" id="funktionen" aria-labelledby="usp-t">
     <span class="deko d1" aria-hidden="true"></span>
     <div class="wrap">
-      <span class="kicker reveal">Unser Unterschied</span>
+      <span class="kicker schicht reveal" data-s="spaet"><b>Mi</b>Die Funktionen</span>
       <h2 id="usp-t" class="reveal">Ein Dienstplan, den Ihre Mitarbeiter <span class="grad">gern benutzen.</span></h2>
       <p class="lead reveal" style="margin-top:16px">Zuerst für Ihre Mitarbeiter gebaut, und dadurch einfacher für Sie.</p>
       <div class="funk-mini">
@@ -150,7 +153,7 @@ const tage = ["Mo", "Di", "Mi", "Do", "Fr"];
   <section class="sektion schritte" aria-labelledby="st-t">
     <span class="deko d2" aria-hidden="true"></span>
     <div class="wrap">
-      <span class="kicker reveal">So starten Sie</span>
+      <span class="kicker reveal">Einrichtung in 3 Schritten</span>
       <h2 id="st-t" class="reveal">Dienstplan erstellen: morgen schon <span class="grad">ohne Chaos.</span></h2>
       <div class="st-wrap">
         <div class="st-linie" aria-hidden="true"><i id="st-fill"></i></div>
@@ -167,7 +170,7 @@ const tage = ["Mo", "Di", "Mi", "Do", "Fr"];
 
   <section class="sektion band-dunkel" id="rechner" aria-labelledby="r-t">
     <div class="wrap">
-      <span class="kicker reveal">Der Preis von Chaos</span>
+      <span class="kicker schicht reveal" data-s="frueh"><b>Do</b>Die Rechnung</span>
       <h2 id="r-t" class="reveal">Zettelwirtschaft kostet Sie <span class="grad">jeden Monat bares Geld.</span></h2>
       <div class="chaos reveal">
         <ul class="chaos-liste" aria-label="Typische Zeitfresser">
@@ -199,7 +202,7 @@ const tage = ["Mo", "Di", "Mi", "Do", "Fr"];
   <section class="sektion" id="preise" aria-labelledby="p-t">
     <span class="deko d3" aria-hidden="true"></span>
     <div class="wrap">
-      <span class="kicker reveal">Preise</span>
+      <span class="kicker schicht reveal" data-s="spaet"><b>Fr</b>Der Preis</span>
       <h2 id="p-t" class="reveal">Der normale Preis. <span class="grad">Und was Sie jetzt sparen.</span></h2>
       <p class="lead reveal" style="margin-top:16px"><span class="tag" id="angebot" data-bis={preise.gruender.bis}>{preise.gruender.etikett}</span></p>
       <div class="p-regler reveal">
@@ -236,7 +239,7 @@ const tage = ["Mo", "Di", "Mi", "Do", "Fr"];
 
   <section class="sektion" id="faq" aria-labelledby="f-t">
     <div class="wrap">
-      <span class="kicker reveal">Fragen</span>
+      <span class="kicker schicht reveal" data-s="frueh"><b>Sa</b>Kurz gefragt</span>
       <h2 id="f-t" class="reveal">Kurz <span class="grad">beantwortet.</span></h2>
       <div class="faq">
         {fragen.map((x) => <details class="reveal"><summary>{x.f}</summary><p>{x.a}</p></details>)}
@@ -247,8 +250,8 @@ const tage = ["Mo", "Di", "Mi", "Do", "Fr"];
   <section class="sektion band-dunkel" id="kontakt" aria-labelledby="k-t">
     <div class="wrap kontakt">
       <div class="direkt">
-        <span class="kicker reveal">Kontakt</span>
-        <h2 id="k-t" class="reveal">Lassen Sie uns <span class="grad">sprechen.</span></h2>
+        <span class="kicker schicht reveal" data-s="offen"><b>So</b>Offene Schicht</span>
+        <h2 id="k-t" class="reveal">Eine Schicht ist noch frei. <span class="grad">Für Ihren Betrieb.</span></h2>
         <p class="lead reveal">Ich rufe Sie {kontakt.antwortFrist} zurück.</p>
         <a class="btn reveal" data-magnet href={whatsappHref} rel="noopener"><WaIcon />WhatsApp schreiben</a>
         <a class="btn leer reveal" href={telHref}>{kontakt.telefon}</a>
@@ -289,6 +292,11 @@ const tage = ["Mo", "Di", "Mi", "Do", "Fr"];
   <script type="application/ld+json" set:html={JSON.stringify(schema)} />
 
   <script type="application/json" id="cfg" set:html={JSON.stringify({ std, preiseCfg: preise.pakete.map((p) => ({ id: p.id, ...p.modell })) })} />
+  <script>
+    const wl = [...document.querySelectorAll(".woche a")];
+    const io = new IntersectionObserver((es) => { for (const e of es) if (e.isIntersecting) { wl.forEach((l) => l.classList.toggle("jetzt", l.getAttribute("href") === "#" + e.target.id)); } }, { rootMargin: "-40% 0px -55% 0px" });
+    wl.forEach((l) => { const el = document.getElementById(l.getAttribute("href").slice(1)); if (el) io.observe(el); });
+  </script>
   <script>
     import { animate, stagger, inView, scroll } from "motion";
     const { std, preiseCfg } = JSON.parse(document.getElementById("cfg").textContent);
