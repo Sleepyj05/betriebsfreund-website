@@ -45,7 +45,7 @@ const vor = Astro.url.pathname === "/" ? "" : "/"; // Menü-Links auf Unterseite
         <nav aria-label="Hauptmenü">
           <a href={`${vor}#demo`}>Demo</a><a href="/funktionen">Funktionen</a><a href={`${vor}#rechner`}>Rechner</a><a href={`${vor}#preise`}>Preise</a><a href={`${vor}#faq`}>Fragen</a>
         </nav>
-        <a class="btn klein" data-magnet href="#kontakt">Demo anfragen</a>
+        <a class="btn klein" data-magnet href={`${vor}#kontakt`}>Demo anfragen</a>
       </div>
     </header>
     <main id="inhalt"><slot /></main>

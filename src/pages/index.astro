@@ -129,7 +129,7 @@ const tage = ["Mo", "Di", "Mi", "Do", "Fr"];
     <div class="wrap wrap-breit">
       <span class="kicker schicht reveal" data-s="frueh"><b>Di</b>Selbst ausprobieren</span>
       <h2 id="demo-t" class="reveal">Sie als Chef. <span class="grad">Ihre Leute am Handy.</span></h2>
-      <p class="lead reveal" style="margin-top:16px">Melden Sie Mia krank, beantragen Sie Urlaub, tauschen Sie Schichten und lassen Sie die KI offene Schichten füllen. Alles mit erfundenen Daten, aber genau so, wie es in der App läuft.</p>
+      <p class="lead reveal" style="margin-top:16px">Mia krank melden, Urlaub beantragen, Schichten tauschen. Die echte App, mit erfundenen Daten.</p>
       <div class="reveal" style="margin-top:34px"><DemoApp /></div>
       <div class="abschluss reveal">
         <div>
@@ -220,7 +220,7 @@ const tage = ["Mo", "Di", "Mi", "Do", "Fr"];
       <div class="p-regler reveal">
         <label for="p-ma">Wie viele Mitarbeiter hat Ihr Betrieb? <output id="p-o">{preise.regler.standard}</output></label>
         <input id="p-ma" type="range" min={preise.regler.min} max={preise.regler.max} value={preise.regler.standard} />
-        <small>Beispiel bei 10 Mitarbeitern (Basis): normal {preise.pakete[0].regulaer} im Monat, im Angebot {preise.pakete[0].gruender} im Monat, bis {preise.gruender.kurzDatum} Danach gilt der Normalpreis. Monatlich kündbar, keine Mindestlaufzeit.</small>
+        <small>10 Mitarbeiter (Basis): {preise.pakete[0].regulaer} normal, {preise.pakete[0].gruender} im Angebot bis {preise.gruender.kurzDatum} Danach Normalpreis. Monatlich kündbar.</small>
       </div>
       <div class="preise">
         {preise.pakete.map((p) => (
