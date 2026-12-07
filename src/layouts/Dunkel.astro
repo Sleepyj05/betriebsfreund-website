@@ -5,7 +5,7 @@ import Assistent from "../components/Assistent.astro";
 import "@fontsource-variable/inter/wght.css";
 import interLatin from "@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url";
 import "../styles/dunkel.css";
-import { produkt, marke, seite, kontakt, telHref, whatsappHref } from "../config";
+import { produkt, marke, seite, kontakt, telHref, whatsappHref, mailHref } from "../config";
 
 interface Props { titel?: string; beschreibung?: string }
 const { titel = produkt.titel, beschreibung = produkt.beschreibung } = Astro.props;
@@ -49,16 +49,37 @@ const vor = Astro.url.pathname === "/" ? "" : "/"; // Menü-Links auf Unterseite
       </div>
     </header>
     <main id="inhalt"><slot /></main>
-    <footer class="fuss">
+    <section class="vertrauen" aria-label="Das spricht für Betriebsfreund">
       <div class="wrap">
-        <p>© {new Date().getFullYear()} {marke.name} · {kontakt.ort}</p>
-        <nav aria-label="Dienstplan nach Branche">
-          <a href="/dienstplan-gastronomie-koeln">Dienstplan Gastronomie</a><a href="/dienstplan-friseur-koeln">Dienstplan Friseur</a><a href="/dienstplan-einzelhandel-koeln">Dienstplan Einzelhandel</a><a href="/dienstplan-erstellen">Dienstplan erstellen</a>
+        <ul>
+          <li><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11a7 7 0 1 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span><div><b>Persönlich aus Köln</b><span class="s">Rückruf {kontakt.antwortFrist}</span></div></li>
+          <li><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></span><div><b>Monatlich kündbar</b><span class="s">Keine Mindestlaufzeit</span></div></li>
+          <li><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg></span><div><b>AV-Vertrag inklusive</b><span class="s">Datenverarbeitung schriftlich geregelt</span></div></li>
+          <li><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/></svg></span><div><b>Ohne App-Store</b><span class="s">Läuft im Browser, aufs Handy legen</span></div></li>
+        </ul>
+      </div>
+    </section>
+    <footer class="fuss">
+      <div class="wrap fuss-raster">
+        <div class="fuss-marke">
+          <a class="logo" href="/" aria-label={`${marke.name}, Startseite`}><svg class="logo-zeichen" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><circle cx="50" cy="50" r="50" fill="#1E4D40"/><g fill="#fff"><rect x="29" y="24" width="14" height="52"/><rect x="29" y="24" width="42" height="23" rx="11.5"/><rect x="29" y="52" width="46" height="24" rx="12"/></g><circle cx="21" cy="72" r="5.5" fill="#A8D5BA"/></svg>{marke.name}</a>
+          <p>Dienstplan-App für Betriebe in Köln: Gastronomie, Friseur und Einzelhandel.</p>
+          <p class="fuss-kontakt"><a href={telHref}>{kontakt.telefon}</a><a href={mailHref}>{kontakt.email}</a></p>
+        </div>
+        <nav aria-label="Produkt">
+          <h3>Produkt</h3>
+          <ul><li><a href="/#demo">Demo ausprobieren</a></li><li><a href="/#rechner">Kostenrechner</a></li><li><a href="/#preise">Preise</a></li><li><a href="/#faq">Fragen</a></li><li><a href="/#kontakt">Kontakt</a></li></ul>
         </nav>
-        <nav aria-label="Rechtliches">
-          <a href="/impressum">Impressum</a><a href="/datenschutz">Datenschutz</a><a href="/agb">AGB</a><a href="/av-vertrag">AV-Vertrag</a>
+        <nav aria-label="Dienstplan nach Branche">
+          <h3>Dienstplan für</h3>
+          <ul><li><a href="/dienstplan-gastronomie-koeln">Gastronomie</a></li><li><a href="/dienstplan-friseur-koeln">Friseur</a></li><li><a href="/dienstplan-einzelhandel-koeln">Einzelhandel</a></li><li><a href="/dienstplan-erstellen">Dienstplan erstellen</a></li></ul>
+        </nav>
+        <nav aria-label="Rechtliches" class="fuss-recht">
+          <h3>Rechtliches</h3>
+          <ul><li><a href="/impressum">Impressum</a></li><li><a href="/datenschutz">Datenschutz</a></li><li><a href="/agb">AGB</a></li><li><a href="/av-vertrag">AV-Vertrag</a></li></ul>
         </nav>
       </div>
+      <div class="wrap fuss-unten"><p>© {new Date().getFullYear()} {marke.name} · {kontakt.ort}</p></div>
     </footer>
     <Assistent />
     <div class="leiste-unten">

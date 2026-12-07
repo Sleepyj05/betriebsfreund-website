@@ -174,14 +174,36 @@ details p { padding: 0 0 20px; color: var(--leise); }
 .direkt a.btn { justify-content: flex-start; }
 
 /* Fuß */
-.fuss { border-top: 1px solid var(--linie); padding: 40px 0 110px; color: var(--leise); font-size: .92rem; }
-.fuss .wrap { display: flex; flex-wrap: wrap; gap: 14px 28px; justify-content: space-between; }
-.fuss nav { display: flex; flex-wrap: wrap; gap: 8px 22px; } .fuss a { text-decoration: none; } .fuss a:hover { color: var(--text); }
+/* Vertrauensleiste und Footer */
+.vertrauen { padding: 34px 0 6px; }
+.vertrauen ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 14px; }
+.vertrauen li { display: flex; gap: 12px; align-items: flex-start; }
+.vertrauen .ico { flex: none; width: 40px; height: 40px; border-radius: 50%; background: rgba(168, 213, 186, .5); color: var(--gruen); display: grid; place-items: center; }
+.vertrauen .ico svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.vertrauen b { display: block; color: var(--text); font-size: .95rem; line-height: 1.25; }
+.vertrauen .s { display: block; color: var(--leise); font-size: .84rem; line-height: 1.35; margin-top: 2px; }
+.fuss { border-top: 1px solid var(--linie); margin-top: 26px; padding: 34px 0 110px; color: var(--leise); font-size: .95rem; }
+.fuss-raster { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px 18px; }
+.fuss-marke { grid-column: 1 / -1; }
+.fuss-marke p { margin: 12px 0 0; max-width: 34ch; line-height: 1.5; }
+.fuss-marke .logo { color: var(--text); margin-right: 0; }
+.fuss-kontakt { display: grid; gap: 2px; }
+.fuss-kontakt a { color: var(--text); font-weight: 600; padding: 4px 0; }
+.fuss h3 { margin: 0 0 8px; font-size: 1rem; font-weight: 700; color: var(--text); letter-spacing: 0; }
+.fuss ul { list-style: none; margin: 0; padding: 0; }
+.fuss a { text-decoration: none; } .fuss a:hover { color: var(--text); }
+.fuss li a { display: inline-block; padding: 6px 0; }
+.fuss-recht { grid-column: 1 / -1; }
+.fuss-recht ul { display: flex; flex-wrap: wrap; gap: 0 22px; }
+.fuss-unten { margin-top: 26px; padding-top: 18px; border-top: 1px solid var(--linie); font-size: .88rem; }
+.fuss-unten p { margin: 0; }
 
 /* Handy-Leiste */
 .leiste-unten { position: fixed; inset: auto 12px 12px 12px; z-index: 45; display: flex; gap: 10px; }
 .leiste-unten .btn { flex: 1; min-height: 50px; box-shadow: 0 14px 40px -10px rgba(30,77,64,.5); }
-@media (min-width: 860px) { .leiste-unten { display: none; } .fuss { padding-bottom: 40px; } }
+@media (min-width: 860px) { .leiste-unten { display: none; } .fuss { padding-bottom: 40px; }
+  .vertrauen ul { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px; }
+  .fuss-raster { grid-template-columns: 1.6fr 1fr 1fr 1fr; gap: 30px 40px; } .fuss-marke, .fuss-recht { grid-column: auto; } .fuss-recht ul { display: block; } }
 
 /* Einblenden */
 .js .reveal { opacity: 0; transform: translateY(34px); }
@@ -481,7 +503,6 @@ tr.offenzeile th { color: var(--warn); }
   .kopf .leiste .btn.klein { white-space: nowrap; padding: 0 14px; font-size: .9rem; }
   .dm-plan thead th:first-child, .dm-plan tbody th { position: sticky; left: 0; z-index: 2; background: #fff; box-shadow: 8px 0 8px -8px rgba(30, 77, 64, .25); }
   .chip.c3 { top: 13%; left: 6%; }
-  .fuss nav a { display: inline-block; padding: 8px 0; }
 }
 @media (max-width: 380px) {
   .kopf .leiste { gap: 8px; padding-left: 14px; }
