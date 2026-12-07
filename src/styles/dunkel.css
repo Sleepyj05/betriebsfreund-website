@@ -12,7 +12,7 @@
   --warn: #C94A4A;
   --tint: rgba(30, 77, 64, 0.06);
   --radius: 22px;
-  --max: 1160px;
+  --max: 1040px;
   --schrift: "Inter Variable", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
 *, *::before, *::after { box-sizing: border-box; }
@@ -25,7 +25,7 @@ h1, h2, h3 { line-height: 1.05; margin: 0; letter-spacing: -0.03em; font-weight:
 h1 { font-size: clamp(2.6rem, 8vw, 5.6rem); }
 h2 { font-size: clamp(2rem, 5vw, 3.4rem); }
 p { margin: 0; }
-.wrap { width: min(var(--max), 100% - 40px); margin-inline: auto; }
+.wrap { width: min(var(--max), 100% - clamp(48px, 9vw, 200px)); margin-inline: auto; }
 .sektion { padding-block: clamp(70px, 10vw, 130px); position: relative; }
 .kicker { display: inline-block; font-size: .8rem; letter-spacing: .14em; text-transform: uppercase; color: var(--gruen); font-weight: 700; margin-bottom: 14px; }
 .lead { color: var(--leise); font-size: clamp(1.05rem, 2vw, 1.3rem); max-width: 34em; }
@@ -328,7 +328,7 @@ details p { padding: 0 0 20px; color: var(--leise); }
 .band-dunkel .formular { background: #fff; }
 
 /* ---------- Demo-App ---------- */
-.wrap-breit { width: min(1320px, 100% - 28px); }
+.wrap-breit { width: min(1160px, 100% - clamp(40px, 7vw, 160px)); }
 .dm { position: relative; }
 .dm-tabs { display: flex; gap: 8px; margin-bottom: 14px; padding: 5px; border-radius: 999px; background: #fff; border: 1px solid var(--linie); width: fit-content; }
 .dm-tab { border: 0; background: transparent; font: inherit; font-weight: 700; padding: 10px 18px; border-radius: 999px; cursor: pointer; color: var(--leise); position: relative; }
