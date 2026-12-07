@@ -520,3 +520,9 @@ tr.offenzeile th { color: var(--warn); }
 @media (min-width: 860px) { .abschluss { grid-template-columns: 1.3fr 1fr; padding: 32px 36px; } }
 @media (max-width: 859px) { .chip.c2, .chip.c3 { display: none; } }
 .abschluss .btn:not(.leer) { background: var(--mint); color: var(--gruen); }
+
+/* Demo: leere Felder anlegbar */
+.dz.leer { cursor: pointer; font-weight: 700; } .dz.leer:hover, .dz.leer.sel { color: var(--gruen); border-color: var(--gruen); background: var(--tint); }
+.dm-neu { display: flex; flex-wrap: wrap; gap: 10px; align-items: end; }
+.dm-neu label { display: grid; gap: 4px; font-size: .84rem; font-weight: 600; color: var(--leise); }
+.dm-neu select, .dm-neu input { min-height: 40px; padding: 0 10px; border-radius: 12px; border: 1px solid var(--linie); background: #fff; color: var(--text); font: inherit; min-width: 0; }

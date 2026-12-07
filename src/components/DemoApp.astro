@@ -38,7 +38,7 @@
     sara: ["SF", "SF", "SF", "SS", "SF", "", ""], tim: ["KF", "KF", "KS", "KS", "KS", "", "KF"], jonas: ["KS", "KS", "KF", "KF", "", "KS", "KS"],
   } as Record<string, string[]>;
 
-  type Zelle = { b: string; k: string; krank?: boolean; urlaub?: boolean; entwurf?: boolean; neu?: boolean; ersetzt?: boolean } | null;
+  type Zelle = { b: string; k: string; von?: number; bis?: number; krank?: boolean; urlaub?: boolean; entwurf?: boolean; neu?: boolean; ersetzt?: boolean } | null;
   type Slot = { id: number; tag: number; b: string; k: string; grund: "krank" | "bedarf"; von?: string };
   type Meldung = { id: number; p: string; von: number; bis: number; status: "gemeldet" | "eingegangen" | "au_liegt_vor" | "eingereicht" | "abgeschlossen"; hoch?: boolean };
   type Anfrage = { id: number; typ: "urlaub" | "tausch"; p: string; von?: number; bis?: number; zu?: string; tag?: number; status: "offen" | "genehmigt" | "abgelehnt" };
@@ -54,20 +54,25 @@
     let nid = 10;
     for (const m of meldungen) for (let t = m.von; t <= m.bis; t++) { const c = plan[m.p][t]; if (c) { c.krank = true; slots.push({ id: nid++, tag: t, b: c.b, k: c.k, grund: "krank", von: m.p }); } }
     slots.push({ id: nid++, tag: 5, b: "S", k: "S", grund: "bedarf" });
-    return { plan, meldungen, slots, anfragen: [] as Anfrage[], nid, urlaubRest: 14, krankVorher: 2, ki: null as null | { slot: number; p: string; grund: string }[], kiLaeuft: false, tab: "plan", ma: "start", auswahl: null as null | { art: "slot" | "zelle"; slot?: number; p?: string; tag?: number }, filter: "alle" };
+    return { plan, meldungen, slots, anfragen: [] as Anfrage[], nid, urlaubRest: 14, krankVorher: 2, ki: null as null | { slot: number; p: string; grund: string }[], kiLaeuft: false, tab: "plan", ma: "start", auswahl: null as null | { art: "slot" | "zelle" | "leer"; slot?: number; p?: string; tag?: number }, filter: "alle" };
   };
   let S = neu();
 
   const arbeitet = (c: Zelle) => !!c && !c.krank && !c.urlaub;
-  const stunden = (p: string) => S.plan[p].filter(arbeitet).length * 8;
-  function kann(p: string, tag: number, k: string, b: string): { ok: boolean; grund: string } {
+  const STD: Record<string, [number, number]> = { F: [360, 840], S: [840, 1320] };
+  const zeiten = (c: NonNullable<Zelle>): [number, number] => (c.von != null ? [c.von, c.bis!] : STD[c.k]);
+  const hm = (m: number) => String(Math.floor(m / 60)).padStart(2, "0") + (m % 60 ? ":" + String(m % 60).padStart(2, "0") : "");
+  const zt = (c: NonNullable<Zelle>) => { const [a, b] = zeiten(c); return `${hm(a)}–${hm(b)}`; };
+  const stunden = (p: string) => { const h = S.plan[p].filter(arbeitet).reduce((t, c) => { const [a, b] = zeiten(c!); return t + (b - a) / 60; }, 0); return Math.round(h * 2) / 2; };
+  const zahl = (n: number) => String(n).replace(".", ",");
+  function kann(p: string, tag: number, k: string, b: string, z: [number, number] = STD[k]): { ok: boolean; grund: string } {
     const c = S.plan[p][tag];
     if (c) return { ok: false, grund: c.urlaub ? "im Urlaub" : c.krank ? "krank" : "hat schon eine Schicht" };
     if (b === "K" && !LEUTE[p].kueche) return { ok: false, grund: "nicht für die Küche qualifiziert" };
     const vor = S.plan[p][tag - 1], nach = S.plan[p][tag + 1];
-    if (k === "F" && arbeitet(vor ?? null) && vor!.k === "S") return { ok: false, grund: "weniger als 11 Std. Ruhezeit" };
-    if (k === "S" && arbeitet(nach ?? null) && nach!.k === "F") return { ok: false, grund: "weniger als 11 Std. Ruhezeit" };
-    return { ok: true, grund: `hat frei · Ruhezeit ok · ${stunden(p)} von ${LEUTE[p].soll} Std. geplant` };
+    if (arbeitet(vor ?? null) && 1440 - zeiten(vor!)[1] + z[0] < 660) return { ok: false, grund: "weniger als 11 Std. Ruhezeit" };
+    if (arbeitet(nach ?? null) && 1440 - z[1] + zeiten(nach!)[0] < 660) return { ok: false, grund: "weniger als 11 Std. Ruhezeit" };
+    return { ok: true, grund: `hat frei · Ruhezeit ok · ${zahl(stunden(p))} von ${LEUTE[p].soll} Std. geplant` };
   }
   const kandidaten = (s: Slot) => IDS.map((p) => ({ p, ...kann(p, s.tag, s.k, s.b) })).filter((x) => x.ok).sort((a, b) => (stunden(a.p) - LEUTE[a.p].soll) - (stunden(b.p) - LEUTE[b.p].soll));
 
@@ -91,14 +96,14 @@
     const kopf = `<tr><th></th>${TAGE.map((t, i) => `<th>${t}<small>${DAT[i]}</small></th>`).join("")}<th class="std">Std.</th></tr>`;
     const zeilen = IDS.map((p) => {
       const zellen = S.plan[p].map((c, t) => {
-        if (!c) return `<td><span class="dz leer">–</span></td>`;
-        const sel = S.auswahl?.art === "zelle" && S.auswahl.p === p && S.auswahl.tag === t ? " sel" : "";
+        const sel = (S.auswahl?.art === "zelle" || S.auswahl?.art === "leer") && S.auswahl.p === p && S.auswahl.tag === t ? " sel" : "";
+        if (!c) return `<td><button type="button" class="dz leer${sel}" data-leer="${p}:${t}" aria-label="Schicht für ${LEUTE[p].n} am ${TAGE[t]} anlegen">+</button></td>`;
         if (c.urlaub) return `<td><span class="dz urlaub">Urlaub</span></td>`;
         if (c.krank) return `<td><button type="button" class="dz krank${c.ersetzt ? " ersetzt" : ""}${sel}" data-zelle="${p}:${t}">${c.ersetzt ? "krank, ersetzt" : "krank"}</button></td>`;
-        return `<td><button type="button" class="dz ${c.k === "F" ? "frueh" : "spaet"}${c.b === "K" ? " kueche" : ""}${c.entwurf ? " entwurf" : ""}${c.neu ? " neu" : ""}${sel}" data-zelle="${p}:${t}">${c.k === "F" ? "Früh" : "Spät"}${c.entwurf ? "<em>Entwurf</em>" : ""}</button></td>`;
+        return `<td><button type="button" class="dz ${c.k === "F" ? "frueh" : "spaet"}${c.b === "K" ? " kueche" : ""}${c.entwurf ? " entwurf" : ""}${c.neu ? " neu" : ""}${sel}" data-zelle="${p}:${t}">${c.von != null ? zt(c) : c.k === "F" ? "Früh" : "Spät"}${c.entwurf ? "<em>Entwurf</em>" : ""}</button></td>`;
       }).join("");
       const sd = stunden(p);
-      return `<tr><th scope="row">${LEUTE[p].n}<small>${LEUTE[p].kueche ? "Küche/Service" : "Service"}</small></th>${zellen}<td class="std${sd > LEUTE[p].soll ? " zuviel" : ""}">${sd}<small>/${LEUTE[p].soll}</small></td></tr>`;
+      return `<tr><th scope="row">${LEUTE[p].n}<small>${LEUTE[p].kueche ? "Küche/Service" : "Service"}</small></th>${zellen}<td class="std${sd > LEUTE[p].soll ? " zuviel" : ""}">${zahl(sd)}<small>/${LEUTE[p].soll}</small></td></tr>`;
     }).join("");
     const offen = S.slots.map((s) => `<tr class="offenzeile"><th scope="row">${s.grund === "krank" ? "Ausfall" : "Bedarf"}</th>${TAGE.map((_, t) => `<td>${t === s.tag ? `<button type="button" class="dz offen${S.auswahl?.art === "slot" && S.auswahl.slot === s.id ? " sel" : ""}" data-slot="${s.id}">offen ${s.k === "F" ? "Früh" : "Spät"}<small>${bereichKurz(s.b)}</small></button>` : ""}</td>`).join("")}<td></td></tr>`).join("");
     return `<div class="dm-tafel"><table class="dm-plan"><thead>${kopf}</thead><tbody>${zeilen}${offen}</tbody></table></div>`;
@@ -114,8 +119,18 @@
       return `<div class="dm-detail"><h3>${titel}</h3>${kand.length ? `<p class="dm-leise">Nur freie Kollegen mit passender Qualifikation und mindestens 11 Std. Ruhezeit. Zuerst, wer noch Stunden bis zum Soll hat:</p><ul class="dm-kand">${kand.map((c, i) => `<li><span><b>${LEUTE[c.p].n}</b>${i === 0 ? " <mark>beste Wahl</mark>" : ""}<small>${c.grund}</small></span><button type="button" class="btn klein" data-einsetzen="${s.id}:${c.p}">Einsetzen</button></li>`).join("")}</ul>` : `<p class="dm-warn">Niemand ist frei und passt. Idee: Schicht verschieben oder Aushilfe anfragen.</p>`}</div>`;
     }
     const c = S.plan[a.p!][a.tag!];
+    if (a.art === "leer" && !c) {
+      const q = LEUTE[a.p!];
+      return `<div class="dm-detail"><h3>${q.n}, ${TAGE[a.tag!]} ${DAT[a.tag!]}: Schicht anlegen</h3>
+        <p class="dm-leise">Bereich und Zeit wählen. Die App prüft Ruhezeit und Qualifikation.</p>
+        <div class="dm-neu"><label>Bereich<select id="dm-ber"><option value="S">Service</option>${q.kueche ? `<option value="K">Küche</option>` : ""}</select></label></div>
+        <p class="dm-leise" style="margin-top:12px">Aus bestehenden Schichten:</p>
+        <div class="dm-akt"><button type="button" class="btn klein" data-anlegen="F:${a.p}:${a.tag}">Früh 06–14</button><button type="button" class="btn klein" data-anlegen="S:${a.p}:${a.tag}">Spät 14–22</button></div>
+        <p class="dm-leise" style="margin-top:12px">Oder eigene Zeit:</p>
+        <div class="dm-neu zeit"><label>Von<input id="dm-von" type="time" value="08:00" step="900"></label><label>Bis<input id="dm-bis" type="time" value="16:00" step="900"></label><button type="button" class="btn klein" data-anlegen="X:${a.p}:${a.tag}">Anlegen</button></div></div>`;
+    }
     if (!c) return "";
-    return `<div class="dm-detail"><h3>${LEUTE[a.p!].n}, ${TAGE[a.tag!]} ${DAT[a.tag!]}: ${c.krank ? "krank" : (c.k === "F" ? "Früh " : "Spät ") + ZEIT[c.k] + " · " + bereichKurz(c.b)}</h3>${c.krank ? `<p class="dm-leise">Die Krankmeldung finden Sie unter „Krankheitsausfälle“.</p>` : `<div class="dm-akt"><button type="button" class="btn klein" data-krank="${a.p}:${a.tag}">${LEUTE[a.p!].n} krank eintragen</button><button type="button" class="btn leer klein" data-leeren="${a.p}:${a.tag}">Schicht streichen</button></div>`}</div>`;
+    return `<div class="dm-detail"><h3>${LEUTE[a.p!].n}, ${TAGE[a.tag!]} ${DAT[a.tag!]}: ${c.krank ? "krank" : (c.von != null ? "" : c.k === "F" ? "Früh " : "Spät ") + zt(c) + " · " + bereichKurz(c.b)}</h3>${c.krank ? `<p class="dm-leise">Die Krankmeldung finden Sie unter „Krankheitsausfälle“.</p>` : `<div class="dm-akt"><button type="button" class="btn klein" data-krank="${a.p}:${a.tag}">${LEUTE[a.p!].n} krank eintragen</button><button type="button" class="btn leer klein" data-leeren="${a.p}:${a.tag}">Schicht streichen</button></div>`}</div>`;
   }
   function planAnsicht() {
     const kr = S.slots.filter((x) => x.grund === "krank").length;
@@ -172,9 +187,9 @@
     const naechste = mia.findIndex((c, t) => t >= 0 && arbeitet(c));
     const nc = naechste >= 0 ? mia[naechste]! : null;
     const urlBeantragt = S.anfragen.filter((a) => a.p === "mia" && a.typ === "urlaub" && a.status === "offen").reduce((s, a) => s + (a.bis! - a.von! + 1), 0);
-    const woche = mia.map((c, t) => `<li><span>${TAGE[t]} ${DAT[t]}</span><b class="${!c ? "frei" : c.krank ? "krank" : c.urlaub ? "urlaub" : ""}">${!c ? "frei" : c.krank ? "krank" : c.urlaub ? "Urlaub" : (c.k === "F" ? "Früh" : "Spät") + " " + ZEIT[c.k]}</b></li>`).join("");
+    const woche = mia.map((c, t) => `<li><span>${TAGE[t]} ${DAT[t]}</span><b class="${!c ? "frei" : c.krank ? "krank" : c.urlaub ? "urlaub" : ""}">${!c ? "frei" : c.krank ? "krank" : c.urlaub ? "Urlaub" : (c.von != null ? "" : (c.k === "F" ? "Früh" : "Spät") + " ") + zt(c)}</b></li>`).join("");
     $("dm-handy").innerHTML = `<div class="dh-kopf"><b>Hallo Mia</b><span>KW 49</span></div>
-      <div class="dh-hero"><small>Nächste Schicht</small><b>${nc ? `${TAGE[naechste]} ${DAT[naechste]}` : "keine"}</b><span>${nc ? `${nc.k === "F" ? "Früh" : "Spät"} ${ZEIT[nc.k]} · ${bereichKurz(nc.b)}` : "Genieß die Pause"}</span></div>
+      <div class="dh-hero"><small>Nächste Schicht</small><b>${nc ? `${TAGE[naechste]} ${DAT[naechste]}` : "keine"}</b><span>${nc ? `${nc.von != null ? "" : (nc.k === "F" ? "Früh" : "Spät") + " "}${zt(nc)} · ${bereichKurz(nc.b)}` : "Genieß die Pause"}</span></div>
       <div class="dh-kz"><div><small>Resturlaub</small><b>${S.urlaubRest}</b><span>${urlBeantragt ? `${urlBeantragt} beantragt` : "von 26 Tagen"}</span></div><div><small>Krankheitstage 2026</small><b>${krankTage()}</b><span>nur für dich sichtbar</span></div></div>
       <ul class="dh-woche">${woche}</ul>
       <div class="dh-akt"><button type="button" data-m="urlaub">Urlaub</button><button type="button" data-m="tausch">Tausch</button><button type="button" class="rot" data-m="krank">Krank melden</button></div>
@@ -256,6 +271,23 @@
     if (d.ansicht) { $("dm").dataset.ansicht = d.ansicht; document.querySelectorAll(".dm-tab").forEach((b) => b.setAttribute("aria-selected", String((b as HTMLElement).dataset.ansicht === d.ansicht))); t.classList.remove("hinweis"); return; }
     if (d.tab) { S.tab = d.tab; S.auswahl = null; return renderOwner(); }
     if (d.zelle) { const [p, tg] = d.zelle.split(":"); S.auswahl = { art: "zelle", p, tag: Number(tg) }; return renderOwner(); }
+    if (d.leer) { const [p, tg] = d.leer.split(":"); S.auswahl = { art: "leer", p, tag: Number(tg) }; return renderOwner(); }
+    if (d.anlegen) {
+      const [art, p, tgs] = d.anlegen.split(":"); const tg = Number(tgs);
+      const ber = ((document.getElementById("dm-ber") as HTMLSelectElement | null)?.value) || "S";
+      let z: [number, number] = STD[art], k = art;
+      if (art === "X") {
+        const m = (id: string) => { const v = (document.getElementById(id) as HTMLInputElement).value.split(":"); return Number(v[0]) * 60 + Number(v[1] || 0); };
+        const von = m("dm-von"), bis = m("dm-bis");
+        if (!(bis > von)) return toast("Das Ende muss nach dem Beginn liegen.");
+        if (bis - von > 600) return toast("Mehr als 10 Stunden am Stück: bitte kürzer wählen.");
+        z = [von, bis]; k = von < 720 ? "F" : "S";
+      }
+      const r = kann(p, tg, k, ber, z);
+      if (!r.ok) return toast(`${LEUTE[p].n}: ${r.grund}.`);
+      S.plan[p][tg] = art === "X" ? { b: ber, k, von: z[0], bis: z[1], neu: true } : { b: ber, k, neu: true };
+      S.auswahl = null; toast(`Schicht für ${LEUTE[p].n} angelegt (${hm(z[0])}–${hm(z[1])}).`); return neuZeichnen();
+    }
     if (d.slot) { S.auswahl = { art: "slot", slot: Number(d.slot) }; return renderOwner(); }
     if (d.einsetzen) { const [id, p] = d.einsetzen.split(":"); einsetzen(Number(id), p); return neuZeichnen(); }
     if (d.krank) { const [p, tg] = d.krank.split(":"); krankEintragen(p, Number(tg), Number(tg)); S.auswahl = null; toast(`${LEUTE[p].n} ist krank eingetragen. Ersatz finden unter „offen“.`); return neuZeichnen(); }
