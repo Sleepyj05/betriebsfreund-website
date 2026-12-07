@@ -79,14 +79,26 @@ const tage = ["Mo", "Di", "Mi", "Do", "Fr"];
     </div>
   </div>
 
-  <section class="sektion" id="ausfall" aria-labelledby="vn-t">
+  <section class="sektion kurz20" id="kurz" aria-labelledby="k20-t">
+    <div class="wrap">
+      <h2 id="k20-t" class="reveal">In 20 Sekunden: <span class="grad">worum es geht.</span></h2>
+      <div class="k20">
+        <article class="k20-k frueh reveal" data-r="s"><span class="k20-nr">1</span><div><h3>Für wen</h3><p>Betriebe mit Schichten: Gastro, Friseur, Einzelhandel. Persönlich aus Köln.</p></div></article>
+        <article class="k20-k spaet reveal" data-r="s"><span class="k20-nr">2</span><div><h3>Was es ist</h3><p>Ihr Dienstplan als App. Plan, Krankmeldung, Urlaub und Tausch am Handy jedes Mitarbeiters.</p></div></article>
+        <article class="k20-k weiss reveal" data-r="s"><span class="k20-nr">3</span><div><h3>Was Sie davon haben</h3><p>Kein Chaos im Gruppenchat. Ich richte alles ein, monatlich kündbar.</p></div></article>
+      </div>
+      <p class="k20-fuss reveal"><span>Spricht Sie das an?</span> <a class="btn" href="#kontakt">Demo anfragen</a> <a class="btn leer" href="#demo">Erst selbst ausprobieren →</a></p>
+    </div>
+  </section>
+
+  <section class="sektion band-dunkel morgen" id="ausfall" aria-labelledby="vn-t">
     <span class="deko d1" aria-hidden="true"></span>
     <div class="wrap">
       <span class="kicker schicht reveal" data-s="offen"><b>Mo</b>Der Ausfall, 06:00 Uhr</span>
       <h2 id="vn-t" class="reveal">Chaos im Gruppenchat. <span class="grad">Oder ein Tipp.</span></h2>
       <div class="vn">
         <div class="vn-box vorher reveal" data-r="l">
-          <div class="vn-kopf"><span class="vn-tag schlecht">Heute</span><b>WhatsApp „Team Service"</b></div>
+          <div class="vn-kopf"><span class="vn-tag schlecht">Heute</span><b>WhatsApp „Team Service"</b><span class="stopp" id="stopp" aria-label="40 Minuten vergangen">40:00</span></div>
           <div class="chat" id="chat">
             <p class="msg ein"><i>Mia</i>Bin krank, kann heute nicht 🤒<time>06:02</time></p>
             <p class="msg chef"><i>Chef</i>Wer kann einspringen??<time>06:04</time></p>
@@ -334,6 +346,8 @@ const tage = ["Mo", "Di", "Mi", "Do", "Fr"];
       const fertig = document.getElementById("fertig"), knopf = document.getElementById("freigeben");
       if (reduziert) { msgs.concat(a).forEach((e) => (e.style.opacity = 1)); knopf.addEventListener("click", () => { fertig.style.opacity = 1; fertig.style.display = "flex"; }); return; }
       inView("#chat", () => {
+        const st = document.getElementById("stopp");
+        if (st) animate(0, 40, { duration: 3.2, ease: "easeOut", onUpdate: (v) => { const m = Math.floor(v); st.textContent = String(m).padStart(2, "0") + ":" + String(Math.floor((v - m) * 60)).padStart(2, "0"); } });
         animate(msgs, { opacity: [0, 1], transform: ["translateY(16px) scale(.96)", "translateY(0px) scale(1)"] }, { delay: stagger(0.55), duration: 0.45 });
         animate(".vn-fuss.schlecht", { opacity: [0, 1] }, { delay: 0.55 * msgs.length + 0.2, duration: 0.5 });
         animate(a, { opacity: [0, 1], transform: ["translateY(16px)", "translateY(0px)"] }, { delay: stagger(0.5, { startDelay: 0.6 }), duration: 0.5 });

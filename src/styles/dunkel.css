@@ -568,3 +568,42 @@ tr.offenzeile th { color: var(--warn); }
   .woche a:hover { transform: translateX(3px); color: var(--text); }
   .woche a.jetzt { background: var(--gruen); color: #fff; border-color: var(--gruen); } .woche a.jetzt b { color: var(--mint); }
 }
+
+/* Spielereien mit Sinn (Dezember 2026) */
+/* 1. Montag, 06:00: Morgenverlauf mit aufgehender Sonne */
+.band-dunkel.morgen { background: radial-gradient(circle at 88% 108%, rgba(255, 178, 100, .55), transparent 46%), linear-gradient(175deg, #0C2230 0%, #16463F 62%, #1E5A4A 100%); }
+.morgen .vn-box { --text: #17372F; --leise: #53675E; --linie: rgba(30,77,64,.13); color: #17372F; }
+.morgen .vn-box .vn-kopf b { color: #17372F; }
+.stopp { font-variant-numeric: tabular-nums; font-weight: 800; font-size: 1.05rem; padding: 4px 12px; border-radius: 10px; background: #fff; color: #A53A3A; border: 1.5px solid rgba(201,74,74,.35); letter-spacing: .04em; }
+/* 2. Funktions-Kacheln als Schicht-Karten */
+.funk-mini .karte { border: 1.5px solid; box-shadow: inset 0 -4px 0 rgba(0,0,0,.06); transition: rotate .25s, transform .25s, box-shadow .25s; }
+.funk-mini .karte:nth-child(odd) { background: #D8EFE1; border-color: #A8D5BA; rotate: -1.2deg; }
+.funk-mini .karte:nth-child(even) { background: #DDE6FB; border-color: #B7C8F2; rotate: 1deg; }
+.funk-mini .karte:nth-child(4) { box-shadow: inset 0 -5px 0 #E5A94A; }
+.funk-mini .karte:hover { rotate: 0deg; box-shadow: 0 18px 30px -18px rgba(30,77,64,.5), inset 0 -4px 0 rgba(0,0,0,.06); }
+/* 3. Offene Schichten: Streifen laufen */
+@keyframes streifen { to { background-position: 17px 0; } }
+.kicker.schicht[data-s="offen"] { background-size: 17px 17px; animation: streifen 1.2s linear infinite; }
+@media (prefers-reduced-motion: reduce) { .kicker.schicht[data-s="offen"] { animation: none; } }
+/* 4. Funktionen-Seite: Schicht-Chips fliegen herein */
+.chips-plan { display: flex; flex-wrap: wrap; gap: 10px; margin: 6px 0 18px; }
+.cp { padding: 9px 16px; border-radius: 12px; border: 1.5px solid; font-weight: 700; font-size: .92rem; animation: reinschweben .6s cubic-bezier(.2,.8,.2,1) both; }
+.cp.frueh { background: #D8EFE1; border-color: #A8D5BA; } .cp.spaet { background: #DDE6FB; border-color: #B7C8F2; animation-delay: .12s; }
+.cp.offen { background: repeating-linear-gradient(45deg, #fff, #fff 6px, #FFF3F1 6px, #FFF3F1 12px); border: 2px dashed var(--warn); color: #A53A3A; animation-delay: .24s; }
+@keyframes reinschweben { from { opacity: 0; transform: translateY(18px) rotate(-3deg); } }
+@media (prefers-reduced-motion: reduce) { .cp { animation: none; } }
+/* 5. App-Seite: QR im Handy-Rahmen */
+.handy-rahmen { border: 10px solid #17372F; border-radius: 38px; padding: 34px 14px 26px; background: #fff; position: relative; }
+.handy-rahmen::before { content: ""; position: absolute; top: 10px; left: 50%; width: 54px; height: 6px; margin-left: -27px; border-radius: 99px; background: #17372F; opacity: .85; }
+
+/* "In 20 Sekunden": klare Kurzfassung direkt unter dem Einstieg */
+.kurz20 { padding-block: clamp(34px, 6vw, 70px); }
+.kurz20 h2 { font-size: clamp(1.6rem, 4.6vw, 2.4rem); margin-bottom: 22px; }
+.k20 { display: grid; gap: 12px; grid-template-columns: minmax(0, 1fr); }
+.k20-k { display: flex; gap: 14px; align-items: flex-start; padding: 16px 18px; border-radius: 18px; border: 1.5px solid; box-shadow: inset 0 -4px 0 rgba(0,0,0,.05); }
+.k20-k.frueh { background: #D8EFE1; border-color: #A8D5BA; } .k20-k.spaet { background: #DDE6FB; border-color: #B7C8F2; } .k20-k.weiss { background: #fff; border-color: var(--linie); box-shadow: inset 0 -4px 0 #E5A94A; }
+.k20-nr { flex: none; width: 38px; height: 38px; border-radius: 12px; display: grid; place-items: center; background: var(--gruen); color: #fff; font-weight: 800; font-size: 1.15rem; }
+.k20-k.spaet .k20-nr { background: #3B5BA9; }
+.k20-k h3 { margin: 0 0 4px; font-size: 1.1rem; } .k20-k p { margin: 0; color: var(--text); line-height: 1.45; font-size: .98rem; }
+.k20-fuss { margin: 22px 0 0; display: flex; flex-wrap: wrap; gap: 10px 12px; align-items: center; } .k20-fuss span { font-weight: 800; color: var(--text); margin-right: 4px; }
+@media (min-width: 860px) { .k20 { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; } .k20-k { flex-direction: column; padding: 22px; gap: 12px; } .k20-k h3 { font-size: 1.25rem; } }
