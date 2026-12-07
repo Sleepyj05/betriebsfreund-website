@@ -247,7 +247,13 @@ const daten = {
       clearTimeout(teaserTimer);
       teaser.hidden = true;
     }
-    teaserTimer = window.setTimeout(() => { if (fenster.hidden && !begonnen) teaser.hidden = false; }, 12000);
+    teaserTimer = window.setTimeout(() => {
+      if (!fenster.hidden || begonnen) return;
+      teaser.hidden = false;
+      // Auf dem Handy nicht über dem Inhalt stehen lassen: beim nächsten Scrollen oder nach 9 Sekunden wieder weg
+      window.addEventListener("scroll", teaserWeg, { once: true, passive: true });
+      teaserTimer = window.setTimeout(teaserWeg, 9000);
+    }, 12000);
     $("bot-teaser-oeffnen").addEventListener("click", oeffnen);
     $("bot-teaser-zu").addEventListener("click", teaserWeg);
   }
