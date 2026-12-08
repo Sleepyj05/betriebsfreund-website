@@ -607,3 +607,7 @@ tr.offenzeile th { color: var(--warn); }
 .k20-k h3 { margin: 0 0 4px; font-size: 1.1rem; } .k20-k p { margin: 0; color: var(--text); line-height: 1.45; font-size: .98rem; }
 .k20-fuss { margin: 22px 0 0; display: flex; flex-wrap: wrap; gap: 10px 12px; align-items: center; } .k20-fuss span { font-weight: 800; color: var(--text); margin-right: 4px; }
 @media (min-width: 860px) { .k20 { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; } .k20-k { flex-direction: column; padding: 22px; gap: 12px; } .k20-k h3 { font-size: 1.25rem; } }
+
+/* Lesbarkeit auf dunklem Grund (Korrektur) */
+.band-dunkel .lead { color: rgba(255, 255, 255, .84); }
+.kicker.schicht[data-s="frueh"], .kicker.schicht[data-s="spaet"] { color: #17372F; }
