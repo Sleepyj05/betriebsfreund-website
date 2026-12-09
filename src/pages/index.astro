@@ -44,7 +44,7 @@ const tage = ["Mo", "Di", "Mi", "Do", "Fr"];
         </h1>
         <p class="lead" style="font-weight:700;color:var(--text);font-size:clamp(1.3rem,3.4vw,1.9rem);line-height:1.25">Die App zeigt, wer einspringen könnte.<br /><span class="grad">Sie rufen an, dann ein Tipp.</span></p>
         <div class="knoepfe">
-          <a class="btn" data-magnet href="/ausprobieren">Selbst ausprobieren →</a>
+          <a class="btn" data-magnet href="#demo">Selbst ausprobieren →</a>
           <a class="btn leer" data-magnet href="/kontakt">Demo anfragen</a>
         </div>
         <p class="hinweis">Monatlich kündbar · Daten in Frankfurt · Ich richte alles für Sie ein</p>
@@ -105,11 +105,26 @@ const tage = ["Mo", "Di", "Mi", "Do", "Fr"];
     </div>
   </section>
 
-  <section class="sektion schritte" aria-labelledby="st-t">
+  <section class="sektion demo-sek" id="demo" aria-labelledby="dm-t">
+    <div class="wrap wrap-breit">
+      <span class="kicker reveal">Demo</span>
+      <h2 id="dm-t" class="reveal">Probieren Sie es <span class="grad">selbst aus.</span></h2>
+      <p class="lead reveal">Mia krank melden, Urlaub beantragen, Schichten tauschen. Die echte App, mit erfundenen Daten.</p>
+      <div class="demo-box reveal"><DemoApp /></div>
+    </div>
+  </section>
+
+  <section class="sektion schritte" id="einrichtung" aria-labelledby="st-t">
     <span class="deko d2" aria-hidden="true"></span>
     <div class="wrap">
-      <span class="kicker reveal">Einrichtung in 3 Schritten</span>
-      <h2 id="st-t" class="reveal">Dienstplan erstellen: morgen schon <span class="grad">ohne Chaos.</span></h2>
+      <span class="kicker reveal">Ich richte es für Sie ein</span>
+      <h2 id="st-t" class="reveal">Sie führen den Betrieb. <span class="grad">Den Plan übernehme ich.</span></h2>
+      <ul class="erkennen">
+        <li class="reveal" data-r="s"><b>„Sonntagabend, und ich sitze noch am Plan."</b><span>Dabei hätten Sie frei.</span></li>
+        <li class="reveal" data-r="s"><b>„Wer kann wann? Der Zettel stimmt nicht mehr."</b><span>Drei Nachrichten, zwei Anrufe, ein Fehler im Plan.</span></li>
+        <li class="reveal" data-r="s"><b>„Für noch eine Software habe ich keine Zeit."</b><span>Müssen Sie auch nicht. Ich baue alles auf.</span></li>
+      </ul>
+      <p class="erk-fuss reveal">Genau dafür bin ich da. Persönlich, aus Köln, ohne Fachsprache. Sie erzählen, wie Ihr Betrieb läuft, den Rest erledige ich.</p>
       <div class="st-wrap">
         <div class="st-linie" aria-hidden="true"><i id="st-fill"></i></div>
         <ol class="st">

@@ -611,3 +611,12 @@ tr.offenzeile th { color: var(--warn); }
 /* Lesbarkeit auf dunklem Grund (Korrektur) */
 .band-dunkel .lead { color: rgba(255, 255, 255, .84); }
 .kicker.schicht[data-s="frueh"], .kicker.schicht[data-s="spaet"] { color: #17372F; }
+
+/* Startseite: Demo und "Das bin ich"-Zeilen */
+.demo-sek .demo-box { margin-top: 32px; }
+.erkennen { list-style: none; padding: 0; margin: 34px 0 0; display: grid; gap: 14px; }
+@media (min-width: 900px) { .erkennen { grid-template-columns: repeat(3, 1fr); gap: 20px; } }
+.erkennen li { padding: 22px 24px; border-radius: 22px; background: #fff; border: 1px solid var(--linie); border-left: 5px solid var(--gruen); display: grid; gap: 6px; }
+.erkennen b { font-size: 1.12rem; letter-spacing: -.01em; line-height: 1.3; }
+.erkennen span { color: var(--leise); }
+.erk-fuss { margin: 26px 0 0; max-width: 40em; font-size: clamp(1.05rem, 2vw, 1.25rem); font-weight: 600; }
