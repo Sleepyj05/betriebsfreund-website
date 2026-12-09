@@ -1,0 +1,64 @@
+---
+// Start-Animation der Startseite: Logo baut sich auf, hüpft kurz und fliegt dann an seinen Platz im Kopf.
+// Läuft einmal pro Browser-Sitzung, nicht bei Sprungmarken (#demo), nicht bei "reduzierter Bewegung" und ohne JavaScript gar nicht.
+import { marke } from "../config";
+---
+<div id="intro" aria-hidden="true">
+  <svg id="intro-logo" viewBox="0 0 100 100" focusable="false">
+    <circle id="il-kreis" cx="50" cy="50" r="50" fill="#1E4D40"/>
+    <g fill="#fff">
+      <rect id="il-stamm" x="29" y="24" width="14" height="52"/>
+      <rect id="il-oben" x="29" y="24" width="42" height="23" rx="11.5"/>
+      <rect id="il-unten" x="29" y="52" width="46" height="24" rx="12"/>
+    </g>
+    <circle id="il-punkt" cx="21" cy="72" r="5.5" fill="#A8D5BA"/>
+  </svg>
+  <p id="intro-name">{marke.name}</p>
+</div>
+<style is:global>
+  #intro { display: none; }
+  html.intro-an #intro { display: grid; place-items: center; align-content: center; gap: 18px; position: fixed; inset: 0; z-index: 1000; background: #F6F3EC; }
+  html.intro-an, html.intro-an body { overflow: hidden; }
+  #intro-logo { width: min(44vw, 200px); height: auto; overflow: visible; will-change: transform; }
+  #intro-name { margin: 0; font-weight: 800; font-size: 1.5rem; letter-spacing: -0.03em; color: #1E4D40; opacity: 0; }
+</style>
+<script>
+  const wurzel = document.documentElement;
+  if (wurzel.classList.contains("intro-an")) {
+    const overlay = document.getElementById("intro")!;
+    const logo = document.getElementById("intro-logo") as unknown as SVGSVGElement;
+    const name = document.getElementById("intro-name")!;
+    const ende = () => { wurzel.classList.remove("intro-an"); overlay.remove(); };
+    let fertig = false;
+    const beenden = () => { if (!fertig) { fertig = true; ende(); } };
+    try {
+      const teile = (id: string) => document.getElementById(id)!;
+      const sanft = "cubic-bezier(.22,1,.36,1)", feder = "cubic-bezier(.34,1.56,.64,1)";
+      const opt = (d: number, delay = 0, easing = sanft) => ({ duration: d, delay, easing, fill: "both" as const });
+      // 1. Aufbau: Kreis wächst, Stamm und Bögen schieben sich ein, der Punkt springt hinein
+      logo.animate([{ transform: "scale(.55)", opacity: 0 }, { transform: "scale(1)", opacity: 1 }], opt(600, 0, feder));
+      teile("il-stamm").animate([{ transform: "translateY(26px)", opacity: 0 }, { transform: "none", opacity: 1 }], opt(500, 250));
+      teile("il-oben").animate([{ transform: "translateX(-18px)", opacity: 0 }, { transform: "none", opacity: 1 }], opt(500, 380));
+      teile("il-unten").animate([{ transform: "translateX(-18px)", opacity: 0 }, { transform: "none", opacity: 1 }], opt(500, 480));
+      teile("il-punkt").animate([{ transform: "translateY(-60px) scale(0)", opacity: 0 }, { transform: "none", opacity: 1 }], { ...opt(650, 650, feder), transformOrigin: "21px 72px" } as KeyframeAnimationOptions);
+      name.animate([{ opacity: 0, transform: "translateY(8px)" }, { opacity: 1, transform: "none" }], opt(450, 800));
+      // 2. Flug an den Platz im Kopf, Hintergrund blendet aus, Name verschwindet
+      const ziel = document.querySelector<SVGElement>(".kopf .logo-zeichen");
+      window.setTimeout(() => {
+        if (fertig) return;
+        const a = logo.getBoundingClientRect();
+        const z = ziel ? ziel.getBoundingClientRect() : null;
+        const dx = z ? z.left + z.width / 2 - (a.left + a.width / 2) : 0;
+        const dy = z ? z.top + z.height / 2 - (a.top + a.height / 2) : -innerHeight * 0.3;
+        const s = z ? z.width / a.width : 0.2;
+        name.animate([{ opacity: 1 }, { opacity: 0 }], opt(250, 0, "ease-out"));
+        const flug = logo.animate([{ transform: "none" }, { transform: `translate(${dx}px, ${dy}px) scale(${s})` }], opt(750, 0, "cubic-bezier(.65,0,.25,1)"));
+        overlay.animate([{ background: "#F6F3EC" }, { background: "rgba(246,243,236,0)" }], opt(650, 150, "ease-in"));
+        flug.onfinish = beenden;
+      }, 1650);
+    } catch { beenden(); }
+    // Sicherungen: nach 3,5 s immer weg; Klick, Taste oder Wischen überspringt
+    window.setTimeout(beenden, 3500);
+    ["pointerdown", "keydown", "wheel", "touchstart"].forEach((e) => addEventListener(e, beenden, { once: true, passive: true }));
+  }
+</script>

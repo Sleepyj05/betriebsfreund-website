@@ -1,6 +1,7 @@
 ---
 import WaIcon from "../components/WaIcon.astro";
 import Assistent from "../components/Assistent.astro";
+import Intro from "../components/Intro.astro";
 // Dunkles Grundgerüst für die neue Startseite: SEO, selbst gehostete Schrift, Animationen (Motion + Lenis).
 import "@fontsource-variable/inter/wght.css";
 import interLatin from "@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url";
@@ -11,7 +12,8 @@ interface Props { titel?: string; beschreibung?: string }
 const { titel = produkt.titel, beschreibung = produkt.beschreibung } = Astro.props;
 const sauber = Astro.url.pathname.replace(/index\.html$/, "").replace(/\.html$/, "") || "/"; // Netlify liefert ohne .html aus
 const kanonisch = new URL(sauber, seite.url).href;
-const vor = Astro.url.pathname === "/" ? "" : "/"; // Menü-Links auf Unterseiten zur Startseite
+const startseite = sauber === "/";
+const vor = startseite ? "" : "/"; // Menü-Links auf Unterseiten zur Startseite
 ---
 <!doctype html>
 <html lang={seite.sprache}>
@@ -35,8 +37,10 @@ const vor = Astro.url.pathname === "/" ? "" : "/"; // Menü-Links auf Unterseite
     <meta name="twitter:card" content="summary_large_image" />
     <script is:inline id="Cookiebot" src="https://consent.cookiebot.com/uc.js" data-cbid="68fdea3d-e3e1-4356-8733-48a2e88b451b" type="text/javascript"></script>
     <script is:inline>document.documentElement.classList.add("js");</script>
+    <script is:inline>try{if(location.pathname==="/"&&!sessionStorage.getItem("intro")&&!location.hash&&!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("intro-an");sessionStorage.setItem("intro","1");}}catch(e){}</script>
   </head>
   <body>
+    {startseite && <Intro />}
     <a class="skip" href="#inhalt">Zum Inhalt springen</a>
     <div id="fortschritt" aria-hidden="true"></div>
     <header class="kopf">
