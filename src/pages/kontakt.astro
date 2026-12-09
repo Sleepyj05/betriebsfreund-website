@@ -1,0 +1,84 @@
+---
+// Eigene Seite: Kontakt und Rückruf-Formular (von der Startseite ausgelagert).
+import Dunkel from "../layouts/Dunkel.astro";
+import WaIcon from "../components/WaIcon.astro";
+import { kontakt, whatsappHref, telHref, mailHref, demoLink } from "../config";
+const titel = "Demo anfragen und Rückruf | Betriebsfreund";
+const beschreibung = "Demo anfragen: Ich rufe Sie innerhalb von 24 Stunden zurück und richte Ihren ersten Dienstplan ein.";
+---
+<Dunkel titel={titel} beschreibung={beschreibung}>
+  <section class="sektion band-dunkel" id="kontakt" aria-labelledby="k-t" style="padding-top:clamp(110px,14vw,160px)">
+    <div class="wrap kontakt">
+      <div class="direkt">
+        <span class="kicker reveal">Kontakt</span>
+        <h1 id="k-t" class="reveal" style="font-size:clamp(2.2rem,6vw,3.8rem)">Ich rufe <span class="grad">Sie zurück.</span></h1>
+        <p class="lead reveal">Ich rufe Sie {kontakt.antwortFrist} zurück.</p>
+        <a class="btn reveal" data-magnet href={whatsappHref} rel="noopener"><WaIcon />WhatsApp schreiben</a>
+        <a class="btn leer reveal" href={telHref}>{kontakt.telefon}</a>
+        <a class="btn leer reveal" href={mailHref}>{kontakt.email}</a>
+        {demoLink.startsWith("http") && <a class="btn leer reveal" href={demoLink} target="_blank" rel="noopener">Echte App testen</a>}
+      </div>
+      <form class="formular reveal" id="anfrage-form" name="demo-anfrage" method="POST" action="/danke" data-netlify="true" netlify-honeypot="bot-field">
+        <input type="hidden" name="form-name" value="demo-anfrage" />
+        <p class="honig" aria-hidden="true"><label>Bitte nicht ausfüllen: <input name="bot-field" tabindex="-1" autocomplete="off" /></label></p>
+        <label>Ihr Name<input name="name" type="text" required maxlength="80" autocomplete="name" /></label>
+        <label>Betrieb<input name="betrieb" type="text" required maxlength="120" autocomplete="organization" /></label>
+        <label>Telefon<input name="telefon" type="tel" required maxlength="30" pattern="[0-9 +()/-]{6,30}" autocomplete="tel" inputmode="tel" /></label>
+        <label>E-Mail (optional)<input name="email" type="email" maxlength="120" autocomplete="email" /></label>
+        <label>Interesse
+          <select name="paket" id="f-paket">
+            <option value="">Noch unsicher, beraten Sie mich</option>
+            <option value="basis">Basis (Dienstplan)</option>
+            <option value="plus">Plus (Dienstplan und laufende Hilfe)</option>
+          </select>
+        </label>
+        <label>Zusatzinfos (optional)
+          <textarea name="nachricht" rows="4" maxlength="1500" placeholder="z. B. Anzahl Mitarbeiter, wie Sie heute planen, was Ihnen wichtig ist"></textarea>
+        </label>
+        <label class="haken"><input type="checkbox" name="datenschutz" required /> <span>Ich habe die <a href="/datenschutz">Datenschutzerklärung</a> gelesen.</span></label>
+        <p class="form-fehler" id="form-fehler" role="alert" hidden>Das Absenden hat gerade nicht geklappt. Bitte rufen Sie kurz an oder schreiben Sie per WhatsApp, dann kümmere ich mich sofort darum.</p>
+        <button class="btn" type="submit">Rückruf anfordern</button>
+      </form>
+      <div class="form-ok" id="form-ok" role="status" aria-live="polite" tabindex="-1" hidden>
+        <div class="form-ok-haken" aria-hidden="true">✓</div>
+        <h3>Danke. Ich melde mich.</h3>
+        <p>Ich rufe Sie {kontakt.antwortFrist} zurück. Ihre Angaben sind bei mir angekommen.</p>
+        <p>Es eilt? Ich bin direkt erreichbar:</p>
+        <a class="btn" href={telHref}>Jetzt anrufen: {kontakt.telefon}</a>
+        <a class="btn leer" href={whatsappHref} rel="noopener"><WaIcon />WhatsApp schreiben</a>
+      </div>
+    </div>
+  </section>
+  <script>
+    const $ = (s) => document.querySelector(s);
+    /* --- Kontaktformular: Absenden ohne Seitenwechsel, Bestätigung direkt an Ort und Stelle --- */
+    (() => {
+      const form = document.getElementById("anfrage-form");
+      if (!form) return;
+      const ok = document.getElementById("form-ok");
+      const fehler = document.getElementById("form-fehler");
+      form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const btn = form.querySelector("button[type=submit]");
+        const text = btn.textContent;
+        btn.disabled = true; btn.textContent = "Wird gesendet …"; fehler.hidden = true;
+        try {
+          const res = await fetch("/", {
+            method: "POST",
+            headers: { "Content-Type": "application/x-www-form-urlencoded" },
+            body: new URLSearchParams(new FormData(form)).toString(),
+          });
+          if (!res.ok) throw new Error("Status " + res.status);
+          form.hidden = true; ok.hidden = false; ok.focus();
+        } catch (err) {
+          fehler.hidden = false; btn.disabled = false; btn.textContent = text;
+        }
+      });
+    })();
+
+    /* --- Paket-Buttons wählen das Formularfeld vor --- */
+    document.querySelectorAll("[data-paket]").forEach((a) => a.addEventListener("click", () => { $("#f-paket").value = a.dataset.paket; }));
+    const p = new URLSearchParams(location.search).get("paket");
+    if (p && $("#f-paket")) $("#f-paket").value = p;
+  </script>
+</Dunkel>

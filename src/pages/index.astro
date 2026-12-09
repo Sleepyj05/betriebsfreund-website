@@ -6,6 +6,7 @@ import person from "../assets/person.png";
 import Dunkel from "../layouts/Dunkel.astro";
 import { fragen } from "../fragen";
 import { ziele } from "../ziele";
+import WoerterHero from "../components/WoerterHero.astro";
 import Hintergrund from "../components/Hintergrund.astro";
 import DemoApp from "../components/DemoApp.astro";
 import kalenderStift from "../assets/fotos/kalender-stift.jpg";
@@ -31,9 +32,6 @@ const branchen = ["Gastronomie", "Cafés", "Bäckereien", "Einzelhandel", "Hotel
 const tage = ["Mo", "Di", "Mi", "Do", "Fr"];
 ---
 <Dunkel>
-  <nav class="woche" aria-label="Seitenübersicht als Wochenplan">
-    <a href="#ausfall"><b>Mo</b>Ausfall</a><a href="#demo"><b>Di</b>Demo</a><a href="#funktionen"><b>Mi</b>Funktionen</a><a href="#rechner"><b>Do</b>Rechnung</a><a href="#preise"><b>Fr</b>Preis</a><a href="#faq"><b>Sa</b>Fragen</a><a href="#kontakt"><b>So</b>Kontakt</a>
-  </nav>
   <section class="hero" aria-labelledby="h1">
     <div class="orb a"></div><div class="orb b"></div><div class="orb c"></div><div class="gitter"></div>
     <div class="wrap">
@@ -46,8 +44,8 @@ const tage = ["Mo", "Di", "Mi", "Do", "Fr"];
         </h1>
         <p class="lead" style="font-weight:700;color:var(--text);font-size:clamp(1.3rem,3.4vw,1.9rem);line-height:1.25">Die App zeigt, wer einspringen könnte.<br /><span class="grad">Sie rufen an, dann ein Tipp.</span></p>
         <div class="knoepfe">
-          <a class="btn" data-magnet href="#demo">Selbst ausprobieren →</a>
-          <a class="btn leer" data-magnet href="#kontakt">Demo anfragen</a>
+          <a class="btn" data-magnet href="/ausprobieren">Selbst ausprobieren →</a>
+          <a class="btn leer" data-magnet href="/kontakt">Demo anfragen</a>
         </div>
         <p class="hinweis">Monatlich kündbar · Daten in Frankfurt · Ich richte alles für Sie ein</p>
       </div>
@@ -73,28 +71,11 @@ const tage = ["Mo", "Di", "Mi", "Do", "Fr"];
     </div>
   </section>
 
-  <div class="band" aria-hidden="true">
-    <div class="laufband">
-      {[...branchen, ...branchen, ...branchen, ...branchen].map((b) => <span>{b}</span>)}
-    </div>
-  </div>
-
-  <section class="sektion kurz20" id="kurz" aria-labelledby="k20-t">
-    <div class="wrap">
-      <h2 id="k20-t" class="reveal">In 20 Sekunden: <span class="grad">worum es geht.</span></h2>
-      <div class="k20">
-        <article class="k20-k frueh reveal" data-r="s"><span class="k20-nr">1</span><div><h3>Für wen</h3><p>Betriebe mit Schichten: Gastro, Friseur, Einzelhandel. Persönlich aus Köln.</p></div></article>
-        <article class="k20-k spaet reveal" data-r="s"><span class="k20-nr">2</span><div><h3>Was es ist</h3><p>Ihr Dienstplan als App. Plan, Krankmeldung, Urlaub und Tausch am Handy jedes Mitarbeiters.</p></div></article>
-        <article class="k20-k weiss reveal" data-r="s"><span class="k20-nr">3</span><div><h3>Was Sie davon haben</h3><p>Kein Chaos im Gruppenchat. Ich richte alles ein, monatlich kündbar.</p></div></article>
-      </div>
-      <p class="k20-fuss reveal"><span>Spricht Sie das an?</span> <a class="btn" href="#kontakt">Demo anfragen</a> <a class="btn leer" href="#demo">Erst selbst ausprobieren →</a></p>
-    </div>
-  </section>
 
   <section class="sektion band-dunkel morgen" id="ausfall" aria-labelledby="vn-t">
     <span class="deko d1" aria-hidden="true"></span>
     <div class="wrap">
-      <span class="kicker schicht reveal" data-s="offen"><b>Mo</b>Der Ausfall, 06:00 Uhr</span>
+      <span class="kicker reveal">Der Ausfall, 06:00 Uhr</span>
       <h2 id="vn-t" class="reveal">Chaos im Gruppenchat. <span class="grad">Oder ein Tipp.</span></h2>
       <div class="vn">
         <div class="vn-box vorher reveal" data-r="l">
@@ -124,44 +105,6 @@ const tage = ["Mo", "Di", "Mi", "Do", "Fr"];
     </div>
   </section>
 
-  <section class="sektion" id="demo" aria-labelledby="demo-t">
-    <Hintergrund bild={kalenderStift} seite="links" deckkraft={0.2} />
-    <div class="wrap wrap-breit">
-      <span class="kicker schicht reveal" data-s="frueh"><b>Di</b>Selbst ausprobieren</span>
-      <h2 id="demo-t" class="reveal">Sie als Chef. <span class="grad">Ihre Leute am Handy.</span></h2>
-      <p class="lead reveal" style="margin-top:16px">Mia krank melden, Urlaub beantragen, Schichten tauschen. Die echte App, mit erfundenen Daten.</p>
-      <div class="reveal" style="margin-top:34px"><DemoApp /></div>
-      <div class="abschluss reveal">
-        <div>
-          <h3>Soll das genau so für Ihr Team laufen?</h3>
-          <p>Ich richte Ihren ersten Plan mit Ihren Schichten und Mitarbeitern ein, meist am selben Tag.</p>
-        </div>
-        <div class="abschluss-knoepfe">
-          <a class="btn" href="#kontakt">Kurzgespräch / Demo anfragen</a>
-          <a class="btn leer" href={whatsappHref} rel="noopener"><WaIcon />Per WhatsApp fragen</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="sektion" id="funktionen" aria-labelledby="usp-t">
-    <span class="deko d1" aria-hidden="true"></span>
-    <div class="wrap">
-      <span class="kicker schicht reveal" data-s="spaet"><b>Mi</b>Die Funktionen</span>
-      <h2 id="usp-t" class="reveal">Ein Dienstplan, den Ihre Mitarbeiter <span class="grad">gern benutzen.</span></h2>
-      <p class="lead reveal" style="margin-top:16px">Zuerst für Ihre Mitarbeiter gebaut, und dadurch einfacher für Sie.</p>
-      <div class="funk-mini">
-        <article class="karte reveal" data-r="s"><span class="symbol" aria-hidden="true">📱</span><h4>Plan sofort am Handy</h4></article>
-        <article class="karte reveal" data-r="s"><span class="symbol" aria-hidden="true">🤒</span><h4>Krank melden mit einem Tipp</h4></article>
-        <article class="karte reveal" data-r="s"><span class="symbol" aria-hidden="true">🔁</span><h4>Fairer Schichttausch</h4></article>
-        <article class="karte reveal" data-r="s"><span class="symbol" aria-hidden="true">✨</span><h4>KI schlägt Schichten vor</h4></article>
-        <article class="karte reveal" data-r="s"><span class="symbol" aria-hidden="true">✅</span><h4>Anfragen mit einem Tipp</h4></article>
-        <article class="karte reveal" data-r="s"><span class="symbol" aria-hidden="true">⚖️</span><h4>Regelprüfung und Lohn-Export</h4></article>
-      </div>
-      <p class="reveal" style="margin-top:26px"><a class="btn leer" href="/funktionen">Alle Funktionen ansehen →</a></p>
-    </div>
-  </section>
-
   <section class="sektion schritte" aria-labelledby="st-t">
     <span class="deko d2" aria-hidden="true"></span>
     <div class="wrap">
@@ -177,141 +120,12 @@ const tage = ["Mo", "Di", "Mi", "Do", "Fr"];
       </div>
     </div>
   </section>
+  <WoerterHero />
 
-
-
-  <section class="sektion band-dunkel" id="rechner" aria-labelledby="r-t">
-    <div class="wrap">
-      <span class="kicker schicht reveal" data-s="frueh"><b>Do</b>Die Rechnung</span>
-      <h2 id="r-t" class="reveal">Zettelwirtschaft kostet Sie <span class="grad">jeden Monat bares Geld.</span></h2>
-      <div class="chaos reveal">
-        <ul class="chaos-liste" aria-label="Typische Zeitfresser">
-          <li><span class="chaos-ico" aria-hidden="true">☎</span>Anrufe um 6&nbsp;Uhr</li>
-          <li><span class="chaos-ico" aria-hidden="true">⟲</span>Umplanen</li>
-          <li><span class="chaos-ico" aria-hidden="true">?</span>Nachfragen</li>
-        </ul>
-        <p class="chaos-satz">Das ist <strong>bezahlte Arbeitszeit</strong> mit <span class="chaos-rot">null&nbsp;Euro Umsatz.</span></p>
-        <p class="chaos-cta">Stellen Sie Ihren Betrieb ein und sehen Sie <strong>Ihre Zahl</strong> <span aria-hidden="true">↓</span></p>
-      </div>
-      <div class="rechner reveal">
-        <div class="regler">
-          <div><label for="r-ma">Mitarbeiter <output id="o-ma">{std.standardMitarbeiter}</output></label><input id="r-ma" type="range" min="3" max="50" value={std.standardMitarbeiter} /></div>
-          <div><label for="r-au">Ausfälle pro Woche <output id="o-au">{std.standardAusfaelle}</output></label><input id="r-au" type="range" min="0" max="20" value={std.standardAusfaelle} /></div>
-          <div><label for="r-sa">Stundensatz in € <output id="o-sa">{String(std.stundensatz).replace(".", ",")}</output></label><input id="r-sa" type="range" min={std.mindestlohn} max="60" step="0.1" value={std.stundensatz} /></div>
-        </div>
-        <div class="ergebnis">
-          <span class="e-kopf">So viel kostet Sie das jeden Monat:</span>
-          <b id="e-eur" class="e-rot"><mark>0 €</mark></b>
-          <span class="e-jahr">Das sind <b id="e-jahr">0 €</b> im Jahr und <b id="e-std">0 Std.</b> pro Monat, die Sie lieber für Ihre Gäste hätten.</span>
-          <span class="e-vergleich">Paket Basis für <span id="e-n">10</span> Mitarbeiter: <b id="e-preis">50 €</b> im Monat.</span>
-          <small>Grobe, vorsichtige Schätzung mit Mindestlohn als Untergrenze. Annahmen: {std.planMinProMitarbeiterWoche} Min. pro Mitarbeiter und Woche, {std.minProAusfall} Min. pro Ausfall.</small>
-        </div>
-      </div>
-    </div>
-  </section>
-
-
-  <section class="sektion" id="preise" aria-labelledby="p-t">
-    <span class="deko d3" aria-hidden="true"></span>
-    <div class="wrap">
-      <span class="kicker schicht reveal" data-s="spaet"><b>Fr</b>Der Preis</span>
-      <h2 id="p-t" class="reveal">Der normale Preis. <span class="grad">Und was Sie jetzt sparen.</span></h2>
-      <p class="lead reveal" style="margin-top:16px"><span class="tag" id="angebot" data-bis={preise.gruender.bis}>{preise.gruender.etikett}</span></p>
-      <div class="p-regler reveal">
-        <label for="p-ma">Wie viele Mitarbeiter hat Ihr Betrieb? <output id="p-o">{preise.regler.standard}</output></label>
-        <input id="p-ma" type="range" min={preise.regler.min} max={preise.regler.max} value={preise.regler.standard} />
-        <small>10 Mitarbeiter (Basis): {preise.pakete[0].regulaer} normal, {preise.pakete[0].gruender} im Angebot bis {preise.gruender.kurzDatum} Danach Normalpreis. Monatlich kündbar.</small>
-      </div>
-      <div class="preise">
-        {preise.pakete.map((p) => (
-          <article class={`karte preis reveal ${p.hervorgehoben ? "top" : ""}`} data-paketpreis={p.id}>
-            <h3>{p.name}</h3>
-            <p>{p.untertitel}</p>
-            <div class="alt-preis"><s class="p-reg">{p.regulaer}</s> <span>pro Monat</span></div>
-            <div class="neu-preis">Jetzt nur <b class="p-neu">{p.gruender}</b> <span class="p-bis">bis {preise.gruender.kurzDatum}</span></div>
-            <ul>{p.id !== "basis" && <li>Alles aus Basis</li>}{p.leistungen.map((l) => <li>{l}</li>)}</ul>
-            <a class="btn" data-magnet href={`#kontakt`} data-paket={p.id}>{p.name} anfragen</a>
-          </article>
-        ))}
-      </div>
-      <p class="fussnote reveal">{preise.zusatz}. {steuerHinweis[preise.steuer]}</p>
-    </div>
-  </section>
-
-  <section class="sektion" id="branchen" aria-labelledby="br-t">
-    <div class="wrap">
-      <span class="kicker reveal">Für Ihre Branche</span>
-      <h2 id="br-t" class="reveal">Dienstplan für Gastro, Friseur <span class="grad">und Handel in Köln.</span></h2>
-      <div class="mehr" style="margin-top:36px">
-        {ziele.map((z) => <a class="karte reveal" href={`/${z.slug}`} style="text-decoration:none;color:inherit"><h3>{z.h1}</h3><p>{z.kicker}. Mehr dazu →</p></a>)}
-        <a class="karte reveal" href="/dienstplan-erstellen" style="text-decoration:none;color:inherit"><h3>Dienstplan erstellen</h3><p>Ratgeber: Ablauf, Regeln nach Arbeitszeitgesetz, typische Fehler. Mehr dazu →</p></a>
-      </div>
-    </div>
-  </section>
-
-  <section class="sektion" id="faq" aria-labelledby="f-t">
-    <div class="wrap">
-      <span class="kicker schicht reveal" data-s="frueh"><b>Sa</b>Kurz gefragt</span>
-      <h2 id="f-t" class="reveal">Kurz <span class="grad">beantwortet.</span></h2>
-      <div class="faq">
-        {fragen.map((x) => <details class="reveal"><summary>{x.f}</summary><p>{x.a}</p></details>)}
-      </div>
-    </div>
-  </section>
-
-  <section class="sektion band-dunkel" id="kontakt" aria-labelledby="k-t">
-    <div class="wrap kontakt">
-      <div class="direkt">
-        <span class="kicker schicht reveal" data-s="offen"><b>So</b>Offene Schicht</span>
-        <h2 id="k-t" class="reveal">Eine Schicht ist noch frei. <span class="grad">Für Ihren Betrieb.</span></h2>
-        <p class="lead reveal">Ich rufe Sie {kontakt.antwortFrist} zurück.</p>
-        <a class="btn reveal" data-magnet href={whatsappHref} rel="noopener"><WaIcon />WhatsApp schreiben</a>
-        <a class="btn leer reveal" href={telHref}>{kontakt.telefon}</a>
-        <a class="btn leer reveal" href={mailHref}>{kontakt.email}</a>
-        {demoLink.startsWith("http") && <a class="btn leer reveal" href={demoLink} target="_blank" rel="noopener">Echte App testen</a>}
-      </div>
-      <form class="formular reveal" id="anfrage-form" name="demo-anfrage" method="POST" action="/danke" data-netlify="true" netlify-honeypot="bot-field">
-        <input type="hidden" name="form-name" value="demo-anfrage" />
-        <p class="honig" aria-hidden="true"><label>Bitte nicht ausfüllen: <input name="bot-field" tabindex="-1" autocomplete="off" /></label></p>
-        <label>Ihr Name<input name="name" type="text" required maxlength="80" autocomplete="name" /></label>
-        <label>Betrieb<input name="betrieb" type="text" required maxlength="120" autocomplete="organization" /></label>
-        <label>Telefon<input name="telefon" type="tel" required maxlength="30" pattern="[0-9 +()/-]{6,30}" autocomplete="tel" inputmode="tel" /></label>
-        <label>E-Mail (optional)<input name="email" type="email" maxlength="120" autocomplete="email" /></label>
-        <label>Interesse
-          <select name="paket" id="f-paket">
-            <option value="">Noch unsicher, beraten Sie mich</option>
-            <option value="basis">Basis (Dienstplan)</option>
-            <option value="plus">Plus (Dienstplan und laufende Hilfe)</option>
-          </select>
-        </label>
-        <label>Zusatzinfos (optional)
-          <textarea name="nachricht" rows="4" maxlength="1500" placeholder="z. B. Anzahl Mitarbeiter, wie Sie heute planen, was Ihnen wichtig ist"></textarea>
-        </label>
-        <label class="haken"><input type="checkbox" name="datenschutz" required /> <span>Ich habe die <a href="/datenschutz">Datenschutzerklärung</a> gelesen.</span></label>
-        <p class="form-fehler" id="form-fehler" role="alert" hidden>Das Absenden hat gerade nicht geklappt. Bitte rufen Sie kurz an oder schreiben Sie per WhatsApp, dann kümmere ich mich sofort darum.</p>
-        <button class="btn" type="submit">Rückruf anfordern</button>
-      </form>
-      <div class="form-ok" id="form-ok" role="status" aria-live="polite" tabindex="-1" hidden>
-        <div class="form-ok-haken" aria-hidden="true">✓</div>
-        <h3>Danke. Ich melde mich.</h3>
-        <p>Ich rufe Sie {kontakt.antwortFrist} zurück. Ihre Angaben sind bei mir angekommen.</p>
-        <p>Es eilt? Ich bin direkt erreichbar:</p>
-        <a class="btn" href={telHref}>Jetzt anrufen: {kontakt.telefon}</a>
-        <a class="btn leer" href={whatsappHref} rel="noopener"><WaIcon />WhatsApp schreiben</a>
-      </div>
-    </div>
-  </section>
   <script type="application/ld+json" set:html={JSON.stringify(schema)} />
 
-  <script type="application/json" id="cfg" set:html={JSON.stringify({ std, preiseCfg: preise.pakete.map((p) => ({ id: p.id, ...p.modell })) })} />
-  <script>
-    const wl = [...document.querySelectorAll(".woche a")];
-    const io = new IntersectionObserver((es) => { for (const e of es) if (e.isIntersecting) { wl.forEach((l) => l.classList.toggle("jetzt", l.getAttribute("href") === "#" + e.target.id)); } }, { rootMargin: "-40% 0px -55% 0px" });
-    wl.forEach((l) => { const el = document.getElementById(l.getAttribute("href").slice(1)); if (el) io.observe(el); });
-  </script>
   <script>
     import { animate, stagger, inView, scroll } from "motion";
-    const { std, preiseCfg } = JSON.parse(document.getElementById("cfg").textContent);
     const reduziert = matchMedia("(prefers-reduced-motion: reduce)").matches;
     const $ = (s) => document.querySelector(s);
 
@@ -365,77 +179,5 @@ const tage = ["Mo", "Di", "Mi", "Do", "Fr"];
       const quer = matchMedia("(min-width: 900px)").matches;
       scroll(animate(fill, { transform: quer ? ["scaleX(0)", "scaleX(1)"] : ["scaleY(0)", "scaleY(1)"] }, { ease: "linear" }), { target: document.querySelector(".st-wrap"), offset: ["start 75%", "end 65%"] });
     })();
-
-    /* --- Preis nach Mitarbeitern --- */
-    const modelle = Object.fromEntries(preiseCfg.map((p) => [p.id, p]));
-    const eurGanz = (n) => Math.round(n).toLocaleString("de-DE") + " €";
-    const eurFein = (n) => n.toLocaleString("de-DE", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " €";
-    const regPreis = (id, n) => modelle[id].grund + modelle[id].proMitarbeiter * n;
-    const angebotAktiv = Date.now() < Date.parse($("#angebot").dataset.bis);
-    function zeichnePreise() {
-      const n = Number(pm.value); $("#p-o").textContent = n;
-      document.querySelectorAll("[data-paketpreis]").forEach((k) => {
-        const id = k.dataset.paketpreis, reg = regPreis(id, n);
-        k.querySelector(".p-reg").textContent = eurGanz(reg);
-        k.querySelector(".p-neu").textContent = eurFein(reg * modelle[id].angebotFaktor);
-      });
-    }
-    const pm = $("#p-ma"); pm.addEventListener("input", zeichnePreise); zeichnePreise();
-
-    /* --- Rechner --- */
-    const ma = $("#r-ma"), au = $("#r-au"), sa = $("#r-sa");
-    let anzeige = { std: 0, eur: 0 };
-    function rechne() {
-      $("#o-ma").textContent = ma.value; $("#o-au").textContent = au.value; $("#o-sa").textContent = String(sa.value).replace(".", ",");
-      const std_ = (ma.value * std.planMinProMitarbeiterWoche / 60 + au.value * std.minProAusfall / 60) * std.wochenProMonat;
-      const eur = std_ * sa.value;
-      $("#e-n").textContent = ma.value; $("#e-preis").textContent = eurGanz(regPreis("basis", Number(ma.value)));
-      if (reduziert) { anzeige = { std: std_, eur }; }
-      else animate(anzeige, { std: std_, eur }, { duration: 0.6, ease: "easeOut", onUpdate: () => draw() });
-      draw();
-      function draw() { $("#e-std").textContent = Math.round(anzeige.std).toLocaleString("de-DE") + " Std."; $("#e-eur").firstChild.textContent = eurGanz(anzeige.eur); $("#e-jahr").textContent = eurGanz(anzeige.eur * 12); }
-    }
-    [ma, au, sa].forEach((i) => i.addEventListener("input", rechne));
-    rechne();
-
-    /* --- Angebot: echter Countdown, danach reguläre Preise --- */
-    const tag = $("#angebot"), bis = Date.parse(tag.dataset.bis), jetzt = Date.now();
-    if (jetzt >= bis) {
-      tag.style.display = "none";
-      document.querySelectorAll(".neu-preis").forEach((b) => (b.style.display = "none"));
-      document.querySelectorAll(".p-reg").forEach((b) => (b.style.textDecoration = "none"));
-    } else {
-      const t = Math.ceil((bis - jetzt) / 864e5);
-      tag.textContent += ` · noch ${t} ${t === 1 ? "Tag" : "Tage"}`;
-    }
-
-
-    /* --- Kontaktformular: Absenden ohne Seitenwechsel, Bestätigung direkt an Ort und Stelle --- */
-    (() => {
-      const form = document.getElementById("anfrage-form");
-      if (!form) return;
-      const ok = document.getElementById("form-ok");
-      const fehler = document.getElementById("form-fehler");
-      form.addEventListener("submit", async (e) => {
-        e.preventDefault();
-        const btn = form.querySelector("button[type=submit]");
-        const text = btn.textContent;
-        btn.disabled = true; btn.textContent = "Wird gesendet …"; fehler.hidden = true;
-        try {
-          const res = await fetch("/", {
-            method: "POST",
-            headers: { "Content-Type": "application/x-www-form-urlencoded" },
-            body: new URLSearchParams(new FormData(form)).toString(),
-          });
-          if (!res.ok) throw new Error("Status " + res.status);
-          form.hidden = true; ok.hidden = false; ok.focus();
-        } catch (err) {
-          fehler.hidden = false; btn.disabled = false; btn.textContent = text;
-        }
-      });
-    })();
-
-    /* --- Paket-Buttons wählen das Formularfeld vor --- */
-    document.querySelectorAll("[data-paket]").forEach((a) => a.addEventListener("click", () => { $("#f-paket").value = a.dataset.paket; }));
   </script>
 </Dunkel>

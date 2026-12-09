@@ -17,13 +17,13 @@ const daten = {
     { id: "kann", f: "Was kann die App?", a: [
       "Kurz gesagt: Ihr Dienstplan ist immer aktuell am Handy, ohne Zettel und ohne Foto im Chat.",
       "• Krankmeldung mit einem Tipp, danach sehen Sie sofort, wen Sie für den Ersatz fragen können\n• Urlaub und Schichttausch beantragen, Sie geben mit einem Tipp frei\n• Jeder sieht seinen Resturlaub und seine Stunden selbst\n• KI füllt offene Schichten vor, Sie prüfen und veröffentlichen\n• Warnungen bei Ruhezeit, Pausen und Minijob-Grenze",
-    ], links: [{ t: "Demo ausprobieren", h: "#demo" }, ...(demoLink.startsWith("http") ? [{ t: "Echte App testen", h: demoLink }] : []), { t: "Alle Funktionen", h: "#usp" }] },
+    ], links: [{ t: "Demo ausprobieren", h: "/ausprobieren" }, ...(demoLink.startsWith("http") ? [{ t: "Echte App testen", h: demoLink }] : []), { t: "Alle Funktionen", h: "/funktionen" }] },
     { id: "preis", f: "Was kostet das?", a: [] as string[], preis: true },
     ...fragen.filter((x) => x.id !== "danach").map((x) => ({ id: x.id, f: x.f, a: [x.a] })),
     { id: "unterschied", f: "Basis oder Plus?", a: [
       `${basis.name}: der Dienstplan mit allen Funktionen und persönlicher Einrichtung.`,
       `${plus.name}: alles aus Basis und dazu meine laufende Hilfe, zum Beispiel ein wöchentliches Gespräch und Unterstützung beim Einsatz von KI im Alltag.`,
-    ], links: [{ t: "Pakete vergleichen", h: "#preise" }] },
+    ], links: [{ t: "Pakete vergleichen", h: "/preise" }] },
     { id: "sprechen", f: `Ich möchte mit ${kontakt.vorname} sprechen`, a: [
       `Gern. ${kontakt.vorname} meldet sich ${kontakt.antwortFrist}. Am schnellsten geht es per WhatsApp oder Anruf.`,
     ], kontakt: true },
@@ -49,7 +49,7 @@ const daten = {
     </header>
     <div class="bot-verlauf" id="bot-verlauf" aria-live="polite" aria-relevant="additions"></div>
     <footer class="bot-fuss">
-      <a class="bot-aktion bot-haupt" href="/#kontakt" data-schliesst>Demo anfragen</a>
+      <a class="bot-aktion bot-haupt" href="/kontakt" data-schliesst>Demo anfragen</a>
       <a class="bot-aktion" href={whatsappHref} rel="noopener" target="_blank">WhatsApp</a>
       <a class="bot-aktion" href={telHref}>Anrufen</a>
       <a class="bot-aktion bot-mail" href={mailHref} aria-label={`E-Mail an ${kontakt.email}`} title="E-Mail"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 7l8 6 8-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></a>
@@ -197,7 +197,7 @@ const daten = {
           ? `Basis kostet regulär 5 € pro Mitarbeiter und Monat. Bis ${D.kurzDatum} gilt ein Angebotspreis:`
           : "Basis kostet 5 € pro Mitarbeiter und Monat.");
         teile.push(preisKarte(D.standard), preisWahl());
-        teile.push(linkZeile([{ t: "Preisrechner öffnen", h: "#preise" }]));
+        teile.push(linkZeile([{ t: "Preisrechner öffnen", h: "/preise" }]));
       }
       if (t.links) teile.push(linkZeile(t.links));
       if (t.kontakt) teile.push("Unten finden Sie WhatsApp, Anruf und E-Mail. Oder Sie fragen direkt eine Demo an.");

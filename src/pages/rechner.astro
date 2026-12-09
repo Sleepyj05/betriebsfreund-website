@@ -1,0 +1,58 @@
+---
+// Eigene Seite: der Zeit-Rechner (von der Startseite ausgelagert).
+import Dunkel from "../layouts/Dunkel.astro";
+import { rechner as std, preise, kontakt, telHref } from "../config";
+const titel = "Was kostet Zettelwirtschaft? Rechner | Betriebsfreund";
+const beschreibung = "Stellen Sie Mitarbeiter, Ausfälle und Stundensatz ein und sehen Sie, was Anrufe, Umplanen und Nachfragen Ihren Betrieb im Monat kosten.";
+---
+<Dunkel titel={titel} beschreibung={beschreibung}>
+  <section class="hero kurz" aria-labelledby="h1">
+    <div class="orb a"></div><div class="gitter"></div>
+    <div class="wrap">
+      <div class="rechner reveal">
+        <div class="regler">
+          <div><label for="r-ma">Mitarbeiter <output id="o-ma">{std.standardMitarbeiter}</output></label><input id="r-ma" type="range" min="3" max="50" value={std.standardMitarbeiter} /></div>
+          <div><label for="r-au">Ausfälle pro Woche <output id="o-au">{std.standardAusfaelle}</output></label><input id="r-au" type="range" min="0" max="20" value={std.standardAusfaelle} /></div>
+          <div><label for="r-sa">Stundensatz in € <output id="o-sa">{String(std.stundensatz).replace(".", ",")}</output></label><input id="r-sa" type="range" min={std.mindestlohn} max="60" step="0.1" value={std.stundensatz} /></div>
+        </div>
+        <div class="ergebnis">
+          <span class="e-kopf">So viel kostet Sie das jeden Monat:</span>
+          <b id="e-eur" class="e-rot"><mark>0 €</mark></b>
+          <span class="e-jahr">Das sind <b id="e-jahr">0 €</b> im Jahr und <b id="e-std">0 Std.</b> pro Monat, die Sie lieber für Ihre Gäste hätten.</span>
+          <span class="e-vergleich">Paket Basis für <span id="e-n">10</span> Mitarbeiter: <b id="e-preis">50 €</b> im Monat.</span>
+          <small>Grobe, vorsichtige Schätzung mit Mindestlohn als Untergrenze. Annahmen: {std.planMinProMitarbeiterWoche} Min. pro Mitarbeiter und Woche, {std.minProAusfall} Min. pro Ausfall.</small>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="sektion" aria-label="Nächster Schritt">
+    <div class="wrap">
+      <p class="reveal" style="display:flex;flex-wrap:wrap;gap:12px;align-items:center"><a class="btn" href="/kontakt">Demo anfragen</a><a class="btn leer" href={telHref}>Anrufen: {kontakt.telefon}</a></p>
+    </div>
+  </section>
+  <script type="application/json" id="cfg" set:html={JSON.stringify({ std, preiseCfg: preise.pakete.map((p) => ({ id: p.id, ...p.modell })) })} />
+  <script>
+    import { animate } from "motion";
+    const { std, preiseCfg } = JSON.parse(document.getElementById("cfg").textContent);
+    const reduziert = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const $ = (s) => document.querySelector(s);
+    const modelle = Object.fromEntries(preiseCfg.map((p) => [p.id, p]));
+    const eurGanz = (n) => Math.round(n).toLocaleString("de-DE") + " €";
+    const regPreis = (id, n) => modelle[id].grund + modelle[id].proMitarbeiter * n;
+    /* --- Rechner --- */
+    const ma = $("#r-ma"), au = $("#r-au"), sa = $("#r-sa");
+    let anzeige = { std: 0, eur: 0 };
+    function rechne() {
+      $("#o-ma").textContent = ma.value; $("#o-au").textContent = au.value; $("#o-sa").textContent = String(sa.value).replace(".", ",");
+      const std_ = (ma.value * std.planMinProMitarbeiterWoche / 60 + au.value * std.minProAusfall / 60) * std.wochenProMonat;
+      const eur = std_ * sa.value;
+      $("#e-n").textContent = ma.value; $("#e-preis").textContent = eurGanz(regPreis("basis", Number(ma.value)));
+      if (reduziert) { anzeige = { std: std_, eur }; }
+      else animate(anzeige, { std: std_, eur }, { duration: 0.6, ease: "easeOut", onUpdate: () => draw() });
+      draw();
+      function draw() { $("#e-std").textContent = Math.round(anzeige.std).toLocaleString("de-DE") + " Std."; $("#e-eur").firstChild.textContent = eurGanz(anzeige.eur); $("#e-jahr").textContent = eurGanz(anzeige.eur * 12); }
+    }
+    [ma, au, sa].forEach((i) => i.addEventListener("input", rechne));
+    rechne();
+  </script>
+</Dunkel>

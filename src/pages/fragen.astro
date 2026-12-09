@@ -1,0 +1,28 @@
+---
+// Eigene Seite: häufige Fragen (von der Startseite ausgelagert).
+import Dunkel from "../layouts/Dunkel.astro";
+import { fragen } from "../fragen";
+import { kontakt, telHref } from "../config";
+const titel = "Häufige Fragen zur Dienstplan-App | Betriebsfreund";
+const beschreibung = "Kurze Antworten zu Datenschutz, Start, Preis und Kündigung der Dienstplan-App von Betriebsfreund.";
+const schema = [{ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: fragen.map((x) => ({ "@type": "Question", name: x.f, acceptedAnswer: { "@type": "Answer", text: x.a } })) }];
+---
+<Dunkel titel={titel} beschreibung={beschreibung}>
+  <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+  <section class="hero kurz" aria-labelledby="h1">
+    <div class="orb a"></div><div class="gitter"></div>
+    <div class="wrap">
+      <span class="kicker">Fragen</span>
+      <h1 id="h1" style="font-size:clamp(2.2rem,6vw,3.8rem)">Kurz beantwortet.</h1>
+      
+    </div>
+  </section>
+  <section class="sektion" style="padding-top:0">
+    <div class="wrap">
+      <div class="faq">
+        {fragen.map((x) => <details class="reveal"><summary>{x.f}</summary><p>{x.a}</p></details>)}
+      </div>
+      <p class="reveal" style="margin-top:34px;display:flex;flex-wrap:wrap;gap:12px;align-items:center"><span>Noch etwas offen?</span> <a class="btn" href={telHref}>Anrufen: {kontakt.telefon}</a><a class="btn leer" href="/kontakt">Rückruf anfordern</a></p>
+    </div>
+  </section>
+</Dunkel>

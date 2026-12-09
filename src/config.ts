@@ -182,7 +182,7 @@ export const analytics = { netlify: false };
 export const telHref = "tel:+49" + kontakt.telefon.replace(/\D/g, "").replace(/^0/, "");
 export const whatsappHref = `https://wa.me/${kontakt.whatsapp}?text=${encodeURIComponent(kontakt.whatsappText)}`;
 export const mailHref = `mailto:${kontakt.email}`;
-export const demoLink = demoUrl || "/#kontakt";
+export const demoLink = demoUrl || "/kontakt";
 export const demoLinkExtern = Boolean(demoUrl);
 
 /** Ist der Gründerpreis zum Zeitpunkt des Seitenbaus noch gültig? (Der Browser prüft zusätzlich live.) */

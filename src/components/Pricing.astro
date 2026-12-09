@@ -42,7 +42,7 @@ const alle = preise.pakete;
             {p.leistungen.map((l) => <li>{l}</li>)}
           </ul>
 
-          <a href={`/?paket=${p.id}#kontakt`} class="btn btn-primaer btn-gross voll">
+          <a href={`/kontakt?paket=${p.id}`} class="btn btn-primaer btn-gross voll">
             <span data-gruender hidden={!gruenderAktivBeimBau}>Angebot sichern</span>
             <span data-regulaer-block hidden={gruenderAktivBeimBau}>Paket anfragen</span>
           </a>

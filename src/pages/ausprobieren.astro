@@ -1,0 +1,26 @@
+---
+// Eigene Seite: die Demo der App zum Selbst-Ausprobieren (von der Startseite ausgelagert).
+import Dunkel from "../layouts/Dunkel.astro";
+import DemoApp from "../components/DemoApp.astro";
+import { kontakt, telHref } from "../config";
+const titel = "Dienstplan-App ausprobieren | Betriebsfreund";
+const beschreibung = "Die echte Dienstplan-App mit erfundenen Daten: Mia krank melden, Urlaub beantragen, Schichten tauschen.";
+---
+<Dunkel titel={titel} beschreibung={beschreibung}>
+  <section class="hero kurz" aria-labelledby="h1">
+    <div class="orb a"></div><div class="gitter"></div>
+    <div class="wrap">
+      <span class="kicker">Demo</span>
+      <h1 id="h1" style="font-size:clamp(2.2rem,6vw,3.8rem)">Selbst ausprobieren.</h1>
+      <p class="lead">Mia krank melden, Urlaub beantragen, Schichten tauschen. Die echte App, mit erfundenen Daten.</p>
+    </div>
+  </section>
+  <section class="sektion" style="padding-top:0">
+    <div class="wrap wrap-breit"><DemoApp /></div>
+  </section>
+  <section class="sektion" aria-label="Nächster Schritt">
+    <div class="wrap">
+      <p class="reveal" style="display:flex;flex-wrap:wrap;gap:12px;align-items:center"><a class="btn" href="/kontakt">Demo anfragen</a><a class="btn leer" href={telHref}>Anrufen: {kontakt.telefon}</a></p>
+    </div>
+  </section>
+</Dunkel>

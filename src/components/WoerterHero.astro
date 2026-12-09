@@ -1,0 +1,93 @@
+---
+// Abschluss-Hero mit wechselnden Wörtern ("Planen / Tauschen / Melden / Anrufen nach Ihren Regeln") und den zwei Zielen Anrufen und Demo anfragen.
+import { kontakt, telHref } from "../config";
+---
+<section class="wh-sek" aria-label="Nächster Schritt">
+  <div class="wrap">
+    <div class="wh" id="wh">
+      <div class="wh-panel" aria-hidden="true"><i class="e0"></i><i class="e1"></i><i class="e2"></i><i class="e3"></i></div>
+      <h2 class="wh-h" aria-label="Planen nach Ihren Regeln">
+        <span class="wh-z1" id="wh-z1" aria-hidden="true"></span>
+        <span class="wh-z2">nach Ihren Regeln</span>
+      </h2>
+      <div class="wh-knoepfe" id="wh-knoepfe">
+        <a class="wh-btn" href={telHref}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>Anrufen</a>
+        <a class="wh-btn b2" href="/kontakt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Demo anfragen</a>
+      </div>
+      <p class="wh-klein">{kontakt.telefon} · Antwort {kontakt.antwortFrist} · monatlich kündbar</p>
+    </div>
+  </div>
+</section>
+<style is:global>
+  .wh-sek { padding-block: clamp(46px, 8vw, 110px); }
+  .wh { position: relative; overflow: hidden; border-radius: clamp(20px, 3vw, 36px); padding: clamp(36px, 7vw, 90px) clamp(22px, 5vw, 70px); min-height: clamp(380px, 46vw, 560px); color: #14352c; isolation: isolate; display: flex; flex-direction: column; justify-content: center; gap: clamp(22px, 3vw, 36px); }
+  .wh-panel { position: absolute; inset: 0; z-index: -1; }
+  .wh-panel i { position: absolute; inset: -4%; opacity: 0; will-change: transform, opacity; }
+  .wh-panel .e0 { background: radial-gradient(60% 55% at 86% 76%, rgba(246,222,104,.75), transparent 70%), radial-gradient(45% 40% at 32% 105%, rgba(246,222,104,.45), transparent 70%), linear-gradient(#F2ECDF, #F4EBC6); }
+  .wh-panel .e1 { background: radial-gradient(60% 55% at 86% 76%, rgba(249,150,84,.65), transparent 70%), radial-gradient(45% 40% at 32% 105%, rgba(249,150,84,.4), transparent 70%), linear-gradient(#F8DCC7, #F9CBA9); }
+  .wh-panel .e2 { background: radial-gradient(60% 55% at 86% 76%, rgba(150,206,150,.7), transparent 70%), radial-gradient(45% 40% at 32% 105%, rgba(150,206,150,.4), transparent 70%), linear-gradient(#E9EBE0, #DFE9D4); }
+  .wh-panel .e3 { background: radial-gradient(60% 55% at 86% 76%, rgba(222,150,200,.65), transparent 70%), radial-gradient(45% 40% at 32% 105%, rgba(222,150,200,.4), transparent 70%), linear-gradient(#F0E4E6, #ECD6E2); }
+  .wh-h { margin: 0; font-size: clamp(2.5rem, 9vw, 6.2rem); line-height: .92; letter-spacing: -.032em; font-weight: 600; color: #14352c; }
+  .wh-z1 { position: relative; display: block; height: 1em; }
+  .wh-z2 { display: block; }
+  .wh-slot { position: absolute; left: 0; top: 0; display: flex; align-items: center; gap: .08em; white-space: nowrap; opacity: 0; will-change: transform, opacity, filter; }
+  .wh-ik { width: .95em; height: .95em; flex: none; will-change: transform; }
+  .wh-ik svg { width: 100%; height: 100%; display: block; overflow: visible; }
+  .wh-knoepfe { display: flex; flex-wrap: wrap; gap: 12px; }
+  .wh-btn { display: inline-flex; align-items: center; gap: 10px; min-height: 52px; padding: 0 24px; border: 1.5px solid #14352c; border-radius: 10px; color: #14352c; font-weight: 600; font-size: 1.0625rem; text-decoration: none; background: transparent; transition: background .2s, color .2s, transform .2s; }
+  .wh-btn svg { width: 20px; height: 20px; flex: none; }
+  .wh-btn:hover, .wh-knoepfe.fuellen .b2 { background: #14352c; color: #fff; }
+  .wh-btn:hover { transform: translateY(-1px); }
+  .wh-btn:focus-visible { outline: 3px solid #14352c; outline-offset: 3px; }
+  .wh-klein { margin: 0; font-size: .9375rem; color: rgba(20,53,44,.7); }
+</style>
+<script>
+  const wurzel = document.getElementById("wh");
+  if (wurzel) {
+    const reduziert = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    // Kurze Wörter, jedes mit eigenem Symbol und Farbton passend zum Hintergrund
+    const W = [
+      { t: "Planen", c: "#E9C22E", d: "#B8920F", s: '<rect x="14" y="20" width="72" height="66" rx="16" fill="url(#whg0)"/><rect x="14" y="20" width="72" height="24" rx="14" fill="rgba(0,0,0,.14)"/><rect x="30" y="10" width="9" height="20" rx="4.5" fill="#fff"/><rect x="61" y="10" width="9" height="20" rx="4.5" fill="#fff"/><g fill="#fff"><circle cx="34" cy="58" r="6"/><circle cx="50" cy="58" r="6"/><circle cx="66" cy="58" r="6"/><circle cx="34" cy="74" r="6"/><circle cx="50" cy="74" r="6" opacity=".55"/></g>' },
+      { t: "Tauschen", c: "#F2772F", d: "#C0501A", s: '<path d="M22 38h46l-10-12M78 62H32l10 12" fill="none" stroke="url(#whg1)" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/><circle cx="76" cy="26" r="7" fill="#fff" opacity=".7"/><circle cx="24" cy="76" r="5" fill="#fff" opacity=".5"/>' },
+      { t: "Melden", c: "#3FB874", d: "#1F8A52", s: '<path d="M50 12c-18 0-28 12-28 30v14l-8 14h72l-8-14V42c0-18-10-30-28-30z" fill="url(#whg2)"/><path d="M40 82a10 10 0 0 0 20 0z" fill="url(#whg2)"/><ellipse cx="38" cy="34" rx="7" ry="12" fill="#fff" opacity=".45" transform="rotate(20 38 34)"/>' },
+      { t: "Anrufen", c: "#C564C4", d: "#8F3A8E", s: '<path d="M26 14h14l6 20-9 6c5 12 12 19 24 24l6-9 20 6v14c0 6-5 10-11 10C42 85 15 58 15 25c0-6 5-11 11-11z" fill="url(#whg3)"/><path d="M62 18a22 22 0 0 1 20 20M62 4a36 36 0 0 1 34 34" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".7"/>' },
+    ];
+    const z1 = document.getElementById("wh-z1")!;
+    const slots = W.map((w, i) => {
+      const d = document.createElement("span"); d.className = "wh-slot";
+      d.innerHTML = `<span class="wh-ik"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="whg${i}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset=".25" stop-color="${w.c}"/><stop offset="1" stop-color="${w.d}"/></linearGradient></defs>${w.s}</svg></span><span>${w.t}</span>`;
+      z1.appendChild(d);
+      return { el: d, ik: d.firstChild as HTMLElement };
+    });
+    const eb = [...wurzel.querySelectorAll<HTMLElement>(".wh-panel i")];
+    const knoepfe = document.getElementById("wh-knoepfe")!;
+    const SLOT = 1750, IN = 500, OUT = 420, H = 385, n = W.length, zyk = SLOT * n;
+    const ease = (p: number) => 1 - Math.pow(1 - p, 3);
+    const abstand = (a: number, b: number) => Math.min(Math.abs(a - b), Math.abs(a - b - zyk), Math.abs(a - b + zyk));
+    const frame = (ms: number) => {
+      const t = ms % zyk, idx = Math.floor(t / SLOT), lt = t - idx * SLOT, s = ms / 1000;
+      slots.forEach((o, i) => {
+        if (i !== idx) { o.el.style.opacity = "0"; return; }
+        let op = 1, y = 0, bl = 0, sc = 1, isc = 1, irot = 0;
+        if (lt < IN) { const p = ease(lt / IN); op = p; y = .32 * (1 - p); bl = 10 * (1 - p); sc = .96 + .04 * p; }
+        const li = lt - 60; if (li < IN) { const q = ease(Math.max(0, li) / IN); isc = .7 + .3 * q; irot = -14 * (1 - q); }
+        if (lt > SLOT - OUT) { let r = (lt - (SLOT - OUT)) / OUT; r = r * r * r; op = 1 - r; y = -.16 * r; bl = 8 * r; }
+        o.el.style.opacity = String(op); o.el.style.filter = bl > .05 ? `blur(${bl}px)` : "none";
+        o.el.style.transform = `translateY(${y}em) scale(${sc})`;
+        o.ik.style.transform = `translateY(${Math.sin(s * 2.2) * .028}em) rotate(${irot + Math.sin(s * 1.7) * 3}deg) scale(${isc})`;
+      });
+      const gew = W.map((_, k) => Math.max(0, Math.min(1, (SLOT / 2 + H - abstand(t, k * SLOT + SLOT / 2)) / (2 * H))));
+      const sum = gew.reduce((a, b) => a + b, 0) || 1;
+      eb.forEach((e, i) => { e.style.opacity = String(gew[i] / sum); e.style.transform = `translate(${Math.sin(s * .35 + i) * 2.2}%,${Math.cos(s * .3 + i * 2) * 1.6}%) scale(1.08)`; });
+      knoepfe.classList.toggle("fuellen", idx === 3 && lt > 200 && lt < SLOT - 200);
+    };
+    if (reduziert) frame(SLOT * 1 + SLOT / 2);
+    else {
+      let sichtbar = true, t0 = performance.now(), pause = 0, ver: number | null = null;
+      new IntersectionObserver((es) => { sichtbar = es[0].isIntersecting; }, { threshold: 0 }).observe(wurzel);
+      document.addEventListener("visibilitychange", () => { if (document.hidden) ver = performance.now(); else if (ver) { pause += performance.now() - ver; ver = null; } });
+      const loop = (now: number) => { if (sichtbar && !document.hidden) frame(now - t0 - pause); requestAnimationFrame(loop); };
+      requestAnimationFrame(loop);
+    }
+  }
+</script>

@@ -1,0 +1,83 @@
+---
+// Eigene Seite: Preise mit Mitarbeiter-Regler (von der Startseite ausgelagert).
+import Dunkel from "../layouts/Dunkel.astro";
+import { preise, steuerHinweis, kontakt, telHref } from "../config";
+const titel = "Preise der Dienstplan-App | Betriebsfreund";
+const beschreibung = "Basis ab 5 € pro Mitarbeiter und Monat, Plus mit laufender Hilfe. Monatlich kündbar, Einrichtung durch mich.";
+---
+<Dunkel titel={titel} beschreibung={beschreibung}>
+  <section class="hero kurz" aria-labelledby="h1">
+    <div class="orb a"></div><div class="gitter"></div>
+    <div class="wrap">
+      <span class="kicker">Preise</span>
+      <h1 id="h1" style="font-size:clamp(2.2rem,6vw,3.8rem)">Einfach. <span class="grad">Monatlich kündbar.</span></h1>
+      <p class="lead"><span class="tag" id="angebot" data-bis={preise.gruender.bis}>{preise.gruender.etikett}</span></p>
+      <ul class="p-pluspunkte" aria-label="Das ist immer dabei"><li>Einrichtung durch mich</li><li>Daten in Frankfurt</li><li>Support per Telefon und WhatsApp</li></ul>
+    </div>
+  </section>
+  <section class="sektion" style="padding-top:0">
+    <div class="wrap">
+      <div class="p-regler reveal">
+        <label for="p-ma">Wie viele Mitarbeiter hat Ihr Betrieb? <output id="p-o">{preise.regler.standard}</output></label>
+        <input id="p-ma" type="range" min={preise.regler.min} max={preise.regler.max} value={preise.regler.standard} />
+        <small>10 Mitarbeiter (Basis): {preise.pakete[0].regulaer} normal, {preise.pakete[0].gruender} im Angebot bis {preise.gruender.kurzDatum} Danach Normalpreis. Monatlich kündbar.</small>
+      </div>
+      <div class="preise">
+        {preise.pakete.map((p) => (
+          <article class={`karte preis reveal ${p.hervorgehoben ? "top" : ""}`} data-paketpreis={p.id}>
+            <h3>{p.name}</h3>
+            <p>{p.untertitel}</p>
+            <div class="alt-preis"><s class="p-reg">{p.regulaer}</s> <span>pro Monat</span></div>
+            <div class="neu-preis">Jetzt nur <b class="p-neu">{p.gruender}</b> <span class="p-bis">bis {preise.gruender.kurzDatum}</span></div>
+            <ul>{p.id !== "basis" && <li>Alles aus Basis</li>}{p.leistungen.map((l) => <li>{l}</li>)}</ul>
+            <a class="btn" data-magnet href={`/kontakt?paket=${p.id}`} data-paket={p.id}>{p.name} anfragen</a>
+          </article>
+        ))}
+      </div>
+      
+      <p class="fussnote reveal">{preise.zusatz}. {steuerHinweis[preise.steuer]}</p>
+    </div>
+  </section>
+  <section class="sektion" aria-label="Nächster Schritt">
+    <div class="wrap">
+      <p class="reveal" style="display:flex;flex-wrap:wrap;gap:12px;align-items:center"><a class="btn" href="/kontakt">Demo anfragen</a><a class="btn leer" href={telHref}>Anrufen: {kontakt.telefon}</a></p>
+    </div>
+  </section>
+  <script type="application/json" id="cfg" set:html={JSON.stringify({ preiseCfg: preise.pakete.map((p) => ({ id: p.id, ...p.modell })) })} />
+  <script>
+    const { preiseCfg } = JSON.parse(document.getElementById("cfg").textContent);
+    const $ = (s) => document.querySelector(s);
+    /* --- Preis nach Mitarbeitern --- */
+    const modelle = Object.fromEntries(preiseCfg.map((p) => [p.id, p]));
+    const eurGanz = (n) => Math.round(n).toLocaleString("de-DE") + " €";
+    const eurFein = (n) => n.toLocaleString("de-DE", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " €";
+    const regPreis = (id, n) => modelle[id].grund + modelle[id].proMitarbeiter * n;
+    const angebotAktiv = Date.now() < Date.parse($("#angebot").dataset.bis);
+    function zeichnePreise() {
+      const n = Number(pm.value); $("#p-o").textContent = n;
+      document.querySelectorAll("[data-paketpreis]").forEach((k) => {
+        const id = k.dataset.paketpreis, reg = regPreis(id, n);
+        k.querySelector(".p-reg").textContent = eurGanz(reg);
+        k.querySelector(".p-neu").textContent = eurFein(reg * modelle[id].angebotFaktor);
+      });
+    }
+    const pm = $("#p-ma"); pm.addEventListener("input", zeichnePreise); zeichnePreise();
+
+    
+
+    /* --- Angebot: echter Countdown, danach reguläre Preise --- */
+    const tag = $("#angebot"), bis = Date.parse(tag.dataset.bis), jetzt = Date.now();
+    if (jetzt >= bis) {
+      tag.style.display = "none";
+      document.querySelectorAll(".neu-preis").forEach((b) => (b.style.display = "none"));
+      document.querySelectorAll(".p-reg").forEach((b) => (b.style.textDecoration = "none"));
+    } else {
+      const t = Math.ceil((bis - jetzt) / 864e5);
+      tag.textContent += ` · noch ${t} ${t === 1 ? "Tag" : "Tage"}`;
+    }
+  </script>
+</Dunkel>
+<style is:global>
+  .p-pluspunkte { list-style: none; display: flex; flex-wrap: wrap; gap: 8px 22px; padding: 0; margin: 18px 0 0; color: var(--leise); }
+  .p-pluspunkte li::before { content: "✓ "; color: var(--mint2); font-weight: 800; }
+</style>
