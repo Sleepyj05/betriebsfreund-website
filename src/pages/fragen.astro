@@ -13,16 +13,46 @@ const schema = [{ "@context": "https://schema.org", "@type": "FAQPage", mainEnti
     <div class="orb a"></div><div class="gitter"></div>
     <div class="wrap">
       <span class="kicker">Fragen</span>
-      <h1 id="h1" style="font-size:clamp(2.2rem,6vw,3.8rem)">Kurz beantwortet.</h1>
-      
+      <h1 id="h1" style="font-size:clamp(2.2rem,6vw,3.8rem)">Fragen Sie <span class="grad">einfach.</span></h1>
     </div>
   </section>
   <section class="sektion" style="padding-top:0">
     <div class="wrap">
-      <div class="faq">
-        {fragen.map((x) => <details class="reveal"><summary>{x.f}</summary><p>{x.a}</p></details>)}
+      <p class="lead reveal" style="margin-bottom:26px">So beantwortet, wie ich es am Telefon tun würde. Tippen Sie auf eine Frage.</p>
+      <div class="fc reveal" role="region" aria-label="Häufige Fragen">
+        <div class="fc-kopf"><span class="fc-av">B</span><div><b>Betriebsfreund</b><span>Antwort meist innerhalb von 24 Stunden</span></div></div>
+        <div class="fc-liste">
+          <div class="fc-zeit">Häufige Fragen</div>
+          {fragen.map((x, i) => (
+            <div class="fc-f" data-offen={i === 0 ? "true" : "false"}>
+              <button class="fc-q" type="button" aria-expanded={i === 0 ? "true" : "false"} aria-controls={`fc-a${i}`}><span>{x.f}</span><i aria-hidden="true">+</i></button>
+              <div class="fc-a" id={`fc-a${i}`}><div>
+                <div class="fc-schreibt" aria-hidden="true"><s></s><s></s><s></s></div>
+                <div class="fc-bub"><span class="fc-av k">B</span><p>{x.a}</p></div>
+              </div></div>
+            </div>
+          ))}
+        </div>
+        <div class="fc-fuss">Keine Rechtsberatung. Fragen Sie mich gern persönlich.</div>
       </div>
       <p class="reveal" style="margin-top:34px;display:flex;flex-wrap:wrap;gap:12px;align-items:center"><span>Noch etwas offen?</span> <a class="btn" href={telHref}>Anrufen: {kontakt.telefon}</a><a class="btn leer" href="/kontakt">Rückruf anfordern</a></p>
     </div>
   </section>
+  <script>
+    const red = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const fs = [...document.querySelectorAll<HTMLElement>(".fc-f")];
+    fs.forEach((f) => {
+      const b = f.querySelector<HTMLButtonElement>(".fc-q")!, sch = f.querySelector<HTMLElement>(".fc-schreibt")!, bub = f.querySelector<HTMLElement>(".fc-bub")!;
+      if (f.dataset.offen !== "true") bub.style.display = "none";
+      b.addEventListener("click", () => {
+        const auf = f.dataset.offen !== "true";
+        fs.forEach((o) => { if (o !== f) { o.dataset.offen = "false"; o.querySelector(".fc-q")!.setAttribute("aria-expanded", "false"); } });
+        f.dataset.offen = String(auf); b.setAttribute("aria-expanded", String(auf));
+        if (!auf) return;
+        if (red) { bub.style.display = "flex"; return; }
+        bub.style.display = "none"; sch.style.display = "flex";
+        setTimeout(() => { sch.style.display = "none"; bub.style.display = "flex"; f.dataset.offen = "false"; requestAnimationFrame(() => requestAnimationFrame(() => { f.dataset.offen = "true"; })); }, 600);
+      });
+    });
+  </script>
 </Dunkel>
