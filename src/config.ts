@@ -76,7 +76,8 @@ export const preise = {
       neukunde: { betrag: "59 €", ab: "2027-02-01T00:00:00+01:00", aktiv: false },
       hervorgehoben: false,
       leistungen: [
-        "Alle Funktionen der App",
+        "Alle App-Funktionen: Plan am Handy, Krankmeldung, Urlaub, Schichttausch",
+        "KI-Vorschlag für offene Schichten und Regelprüfung",
         "Alle Mitarbeiter Ihres Betriebs",
         "Persönliche Einrichtung durch mich",
         "Support per Telefon und WhatsApp",
@@ -84,21 +85,22 @@ export const preise = {
       ],
     },
     {
-      id: "plus",
-      name: "Plus",
-      untertitel: "Dienstplan und Hilfe, damit der Betrieb leichter läuft",
+      id: "premium",
+      name: "Premium",
+      untertitel: "Dienstplan und Hilfe im Alltag, damit der Betrieb leichter läuft",
       gruender: "11,11 €",
       regulaer: "89 €",
       bezug: "bei 10 Mitarbeitern",
-      modell: { grund: 39, proMitarbeiter: 5, angebotFaktor: 11.11 / 89 },
+      modell: { grund: 0, proMitarbeiter: 9, angebotFaktor: 1 / 9 }, // Premium: 9 € je Mitarbeiter, Angebot = ein Neuntel (1 € je Mitarbeiter)
       neukunde: { betrag: "", ab: "", aktiv: false },
       hervorgehoben: true,
       /** Entwurf: "Alles aus Basis" kommt automatisch dazu. [BITTE PRÜFEN] */
       leistungen: [
         "Wöchentliches Gespräch (bis zu 1 Std.): Was läuft gut, was lässt sich vereinfachen?",
-        "Hilfe beim Einsatz von KI im Alltag (z. B. Texte, Aushänge, Auswertungen)",
+        "Abläufe aufräumen: doppelte Listen, Zettel und endlose Nachrichten",
+        "KI-Beratung für Ihren Alltag (z. B. Texte, Aushänge, Anfragen)",
+        "Zahlen statt Bauchgefühl: einfache Auswertungen zu Stunden und Ausfällen",
         "Persönlich eingerichtete Vorlagen für Schichten und Bereiche",
-        "Bevorzugter Support: Antwort am selben Werktag",
         "Neue Wünsche zuerst: Sie sagen mir, was fehlt",
       ],
     },

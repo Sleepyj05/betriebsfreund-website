@@ -20,9 +20,9 @@ const daten = {
     ], links: [{ t: "Demo ausprobieren", h: "/#demo" }, ...(demoLink.startsWith("http") ? [{ t: "Echte App testen", h: demoLink }] : []), { t: "Alle Funktionen", h: "/funktionen" }] },
     { id: "preis", f: "Was kostet das?", a: [] as string[], preis: true },
     ...fragen.filter((x) => x.id !== "danach").map((x) => ({ id: x.id, f: x.f, a: [x.a] })),
-    { id: "unterschied", f: "Basis oder Plus?", a: [
+    { id: "unterschied", f: "Basis oder Premium?", a: [
       `${basis.name}: der Dienstplan mit allen Funktionen und persönlicher Einrichtung.`,
-      `${plus.name}: alles aus Basis und dazu meine laufende Hilfe, zum Beispiel ein wöchentliches Gespräch und Unterstützung beim Einsatz von KI im Alltag.`,
+      `${plus.name}: alles aus Basis und dazu meine laufende Hilfe, zum Beispiel ein wöchentliches Gespräch, Abläufe aufräumen und KI-Beratung für Ihren Alltag.`,
     ], links: [{ t: "Pakete vergleichen", h: "/preise" }] },
     { id: "sprechen", f: `Ich möchte mit ${kontakt.vorname} sprechen`, a: [
       `Gern. ${kontakt.vorname} meldet sich ${kontakt.antwortFrist}. Am schnellsten geht es per WhatsApp oder Anruf.`,

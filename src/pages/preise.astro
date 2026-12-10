@@ -3,7 +3,35 @@
 import Dunkel from "../layouts/Dunkel.astro";
 import { preise, steuerHinweis, kontakt, telHref } from "../config";
 const titel = "Preise der Dienstplan-App | Betriebsfreund";
-const beschreibung = "Basis ab 5 € pro Mitarbeiter und Monat, Plus mit laufender Hilfe. Monatlich kündbar, Einrichtung durch mich.";
+const J = true;
+const vergleich = [
+  { titel: "Die App: in beiden Paketen komplett", zeilen: [
+    { l: "Plan sofort am Handy", sub: "Nächste Schicht, Wochenplan, Stunden", basis: J, premium: J },
+    { l: "Krank melden mit einem Tipp", sub: "Ohne Diagnose, ohne Freitext", basis: J, premium: J },
+    { l: "Urlaub beantragen", sub: "In wenigen Tippern", basis: J, premium: J },
+    { l: "Fairer Schichttausch", sub: "Nur mit passenden, freien Kollegen", basis: J, premium: J },
+    { l: "Anfragen mit einem Tipp genehmigen", sub: "Tausch und Urlaub", basis: J, premium: J },
+    { l: "Krankheitsausfälle sortiert", sub: "Nach Dringlichkeit, mit Telefonnummer", basis: J, premium: J },
+    { l: "KI-Vorschlag für offene Schichten", sub: "Passende Kollegen vorbelegt", basis: J, premium: J },
+    { l: "Regelprüfung", sub: "Ruhezeit, Pausen, Minijob-Grenze", basis: J, premium: J },
+    { l: "Export als Tabelle", sub: "Plan und Teamdaten", basis: J, premium: J },
+    { l: "Alle Mitarbeiter inklusive", sub: "Kein Aufpreis pro Funktion", basis: J, premium: J },
+  ] },
+  { titel: "Einrichtung und Sicherheit: in beiden Paketen", zeilen: [
+    { l: "Persönliche Einrichtung durch mich", sub: "Team, Schichten, Einladungen", basis: J, premium: J },
+    { l: "Daten in Frankfurt", sub: "DSGVO, Auftragsverarbeitungsvertrag", basis: J, premium: J },
+    { l: "Support", basis: "Telefon und WhatsApp", premium: "Telefon und WhatsApp" },
+  ] },
+  { titel: "Nur in Premium: ich betreue Ihren Betrieb mit", nurPremium: true, zeilen: [
+    { l: "Wöchentliches Gespräch", sub: "Was läuft gut, was lässt sich vereinfachen?", basis: false, premium: "✓ bis 1 Std." },
+    { l: "Abläufe aufräumen", sub: "Doppelte Listen, Zettel, endlose Nachrichten", basis: false, premium: J },
+    { l: "KI-Beratung für Ihren Alltag", sub: "Texte, Aushänge, Anfragen", basis: false, premium: J },
+    { l: "Zahlen statt Bauchgefühl", sub: "Auswertungen zu Stunden und Ausfällen", basis: false, premium: J },
+    { l: "Eigene Vorlagen für Schichten und Bereiche", basis: false, premium: J },
+    { l: "Neue Wünsche zuerst", sub: "Sie sagen mir, was fehlt", basis: false, premium: J },
+  ] },
+];
+const beschreibung = "Basis ab 5 € pro Mitarbeiter und Monat, Premium mit laufender Hilfe. Monatlich kündbar, Einrichtung durch mich.";
 ---
 <Dunkel titel={titel} beschreibung={beschreibung}>
   <section class="hero kurz" aria-labelledby="h1">
@@ -16,25 +44,40 @@ const beschreibung = "Basis ab 5 € pro Mitarbeiter und Monat, Plus mit laufend
     </div>
   </section>
   <section class="sektion" style="padding-top:0">
-    <div class="wrap">
-      <div class="p-regler reveal">
-        <label for="p-ma">Wie viele Mitarbeiter hat Ihr Betrieb? <output id="p-o">{preise.regler.standard}</output></label>
-        <input id="p-ma" type="range" min={preise.regler.min} max={preise.regler.max} value={preise.regler.standard} />
-        <small>10 Mitarbeiter (Basis): {preise.pakete[0].regulaer} normal, {preise.pakete[0].gruender} im Angebot bis {preise.gruender.kurzDatum} Danach Normalpreis. Monatlich kündbar.</small>
+    <div class="wrap wrap-breit">
+      <div class="pt reveal">
+        <div class="pt-reg">
+          <div class="pt-k"><span>Wie viele Mitarbeiter haben Sie?</span><b><span id="p-o">{preise.regler.standard}</span><small>Mitarbeiter</small></b></div>
+          <div class="pt-spur"><div class="pt-bahn"></div><div class="pt-fuell" id="p-fu"></div><input id="p-ma" type="range" min={preise.regler.min} max={preise.regler.max} value={preise.regler.standard} aria-label="Anzahl Mitarbeiter" /><div class="pt-griff" id="p-gr"></div></div>
+          <div class="pt-skala">{[3, 10, 20, 30, 40, 50].map((v) => <span style={`left:${((v - preise.regler.min) / (preise.regler.max - preise.regler.min)) * 100}%`}>{v}</span>)}</div>
+          <p class="pt-tipp" id="p-tipp">Ziehen Sie den Regler. Ihr Preis folgt.</p>
+        </div>
+        <div class="pt-tab">
+          <div class="h hl"></div>
+          {preise.pakete.map((p) => <div class={`h ${p.hervorgehoben ? "top" : ""}`}>{p.hervorgehoben && <em>Beliebt</em>}<b>{p.name}</b><span>{p.untertitel.split(",")[0]}</span></div>)}
+
+          <div class="l ang">Ihr Preis im Angebot</div>
+          {preise.pakete.map((p) => <div class={`preis ang ${p.hervorgehoben ? "top" : ""}`} data-paketpreis={p.id}><span class="alt p-reg"></span><span class="neu"><span class="p-neu"></span><small>€</small></span><span class="pm">pro Monat · bis {preise.gruender.kurzDatum}</span></div>)}
+
+          <div class="l">Normalpreis</div>
+          {preise.pakete.map((p) => <div class={p.hervorgehoben ? "top" : ""} data-normal={p.id}></div>)}
+          <div class="l">Pro Mitarbeiter</div>
+          {preise.pakete.map((p) => <div class={p.hervorgehoben ? "top" : ""}>{p.modell.proMitarbeiter} €</div>)}
+
+          {vergleich.map((g) => (<>
+            <div class={`grp ${g.nurPremium ? "gp" : ""}`}>{g.titel}</div>
+            {g.zeilen.map((z) => (<>
+              <div class="l">{z.l}{z.sub && <small class="sb">{z.sub}</small>}</div>
+              <div>{z.basis === false ? <span class="nein">–</span> : z.basis === true ? <span class="ja">✓</span> : z.basis}</div>
+              <div class="top">{z.premium === true ? <span class="ja">✓</span> : z.premium}</div>
+            </>))}
+          </>))}
+
+          <div class="hl" style="border-top:1px solid var(--linie)"></div>
+          {preise.pakete.map((p) => <div class={`knoepfe ${p.hervorgehoben ? "top" : ""}`} style="border-top:1px solid var(--linie)"><a class={`btn ${p.hervorgehoben ? "" : "leer"}`} href={`/kontakt?paket=${p.id}`} data-paket={p.id}>{p.name} anfragen</a></div>)}
+        </div>
       </div>
-      <div class="preise">
-        {preise.pakete.map((p) => (
-          <article class={`karte preis reveal ${p.hervorgehoben ? "top" : ""}`} data-paketpreis={p.id}>
-            <h3>{p.name}</h3>
-            <p>{p.untertitel}</p>
-            <div class="alt-preis"><s class="p-reg">{p.regulaer}</s> <span>pro Monat</span></div>
-            <div class="neu-preis">Jetzt nur <b class="p-neu">{p.gruender}</b> <span class="p-bis">bis {preise.gruender.kurzDatum}</span></div>
-            <ul>{p.id !== "basis" && <li>Alles aus Basis</li>}{p.leistungen.map((l) => <li>{l}</li>)}</ul>
-            <a class="btn" data-magnet href={`/kontakt?paket=${p.id}`} data-paket={p.id}>{p.name} anfragen</a>
-          </article>
-        ))}
-      </div>
-      
+      <div class="pt-mehr reveal" id="p-mehr"><b id="p-df"></b><span id="p-dt"></span></div>
       <p class="fussnote reveal">{preise.zusatz}. {steuerHinweis[preise.steuer]}</p>
     </div>
   </section>
@@ -47,30 +90,48 @@ const beschreibung = "Basis ab 5 € pro Mitarbeiter und Monat, Plus mit laufend
   <script>
     const { preiseCfg } = JSON.parse(document.getElementById("cfg").textContent);
     const $ = (s) => document.querySelector(s);
-    /* --- Preis nach Mitarbeitern --- */
+    const red = matchMedia("(prefers-reduced-motion: reduce)").matches;
     const modelle = Object.fromEntries(preiseCfg.map((p) => [p.id, p]));
     const eurGanz = (n) => Math.round(n).toLocaleString("de-DE") + " €";
-    const eurFein = (n) => n.toLocaleString("de-DE", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " €";
+    const eurFein = (n) => n.toLocaleString("de-DE", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
     const regPreis = (id, n) => modelle[id].grund + modelle[id].proMitarbeiter * n;
-    const angebotAktiv = Date.now() < Date.parse($("#angebot").dataset.bis);
-    function zeichnePreise() {
-      const n = Number(pm.value); $("#p-o").textContent = n;
+    const bis = Date.parse($("#angebot").dataset.bis), aktiv = Date.now() < bis;
+    const pm = $("#p-ma"), min = +pm.min, max = +pm.max;
+    let angefasst = false;
+    function zeichne(v) {
+      const n = Math.round(v); $("#p-o").textContent = String(n);
       document.querySelectorAll("[data-paketpreis]").forEach((k) => {
         const id = k.dataset.paketpreis, reg = regPreis(id, n);
         k.querySelector(".p-reg").textContent = eurGanz(reg);
         k.querySelector(".p-neu").textContent = eurFein(reg * modelle[id].angebotFaktor);
       });
+      document.querySelectorAll("[data-normal]").forEach((k) => { k.textContent = eurGanz(regPreis(k.dataset.normal, n)) + " pro Monat"; });
+      const ids = Object.keys(modelle), b = ids[0], p = ids[1];
+      const dReg = regPreis(p, n) - regPreis(b, n), dAng = regPreis(p, n) * modelle[p].angebotFaktor - regPreis(b, n) * modelle[b].angebotFaktor;
+      $("#p-df").textContent = aktiv ? `Premium kostet nur ${eurFein(dAng)} € mehr im Monat.` : `Premium kostet nur ${eurGanz(dReg)} mehr im Monat.`;
+      $("#p-dt").textContent = `Dafür: wöchentliches Gespräch, KI-Beratung, Auswertungen und mehr. Normalpreis: ${eurGanz(dReg)} Unterschied, also ${modelle[p].proMitarbeiter - modelle[b].proMitarbeiter} € pro Mitarbeiter.`;
+      const pr = ((v - min) / (max - min)) * 100; $("#p-fu").style.width = pr + "%"; $("#p-gr").style.left = pr + "%";
+      $("#p-tipp").textContent = n <= 6 ? "Kleines Team: starten Sie mit Basis." : n <= 20 ? "Das ist ein typischer Betrieb. Beide Pakete rechnen sich sofort." : "Größeres Team: Premium lohnt sich, wenn Sie Hilfe im Alltag wollen.";
     }
-    const pm = $("#p-ma"); pm.addEventListener("input", zeichnePreise); zeichnePreise();
-
-    
-
+    pm.addEventListener("input", () => { angefasst = true; zeichne(+pm.value); });
+    zeichne(+pm.value);
+    // Einmalige kleine Fahrt, sobald der Regler im Bild ist
+    if (!red) new IntersectionObserver((es, o) => {
+      if (!es[0].isIntersecting) return; o.disconnect();
+      const t0 = performance.now(), ziel = +pm.value, hoch = 35;
+      const sm = (x) => x * x * (3 - 2 * x);
+      (function k(now) {
+        if (angefasst) return;
+        const p = Math.min(1, Math.max(0, (now - t0 - 700) / 2600));
+        const w = p < 0.55 ? min + (hoch - min) * sm(p / 0.55) : hoch - (hoch - ziel) * sm((p - 0.55) / 0.45);
+        pm.value = String(Math.round(w)); zeichne(w); if (p < 1) requestAnimationFrame(k);
+      })(t0);
+    }, { threshold: 0.6 }).observe($(".pt-reg"));
     /* --- Angebot: echter Countdown, danach reguläre Preise --- */
-    const tag = $("#angebot"), bis = Date.parse(tag.dataset.bis), jetzt = Date.now();
-    if (jetzt >= bis) {
+    const tag = $("#angebot"), jetzt = Date.now();
+    if (!aktiv) {
       tag.style.display = "none";
-      document.querySelectorAll(".neu-preis").forEach((b) => (b.style.display = "none"));
-      document.querySelectorAll(".p-reg").forEach((b) => (b.style.textDecoration = "none"));
+      document.querySelectorAll(".ang").forEach((b) => (b.style.display = "none"));
     } else {
       const t = Math.ceil((bis - jetzt) / 864e5);
       tag.textContent += ` · noch ${t} ${t === 1 ? "Tag" : "Tage"}`;

@@ -28,7 +28,7 @@ import { kontakt, telHref, whatsappHref, mailHref, demoLink, demoLinkExtern } fr
           <select id="f-paket" name="paket">
             <option value="">Noch unsicher, beraten Sie mich</option>
             <option value="basis">Basis (Dienstplan)</option>
-            <option value="plus">Plus (Dienstplan und laufende Hilfe)</option>
+            <option value="premium">Premium (Dienstplan und laufende Hilfe)</option>
           </select>
         </div>
         <div class="feld">
@@ -106,7 +106,7 @@ import { kontakt, telHref, whatsappHref, mailHref, demoLink, demoLinkExtern } fr
 </section>
 
 <script>
-  // Kommt der Besucher über "Angebot sichern" (?paket=plus), wird das Paket vorgewählt.
+  // Kommt der Besucher über "Angebot sichern" (?paket=premium), wird das Paket vorgewählt.
   const sel = document.querySelector<HTMLSelectElement>("#f-paket");
   const p = new URLSearchParams(location.search).get("paket");
   if (sel && p && [...sel.options].some((o) => o.value === p)) sel.value = p;
