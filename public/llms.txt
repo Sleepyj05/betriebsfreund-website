@@ -1,6 +1,6 @@
 # Betriebsfreund
 
-> Betriebsfreund ist eine Dienstplan-App für kleine Betriebe mit Schichten aus Köln (Gastronomie, Einzelhandel, Friseure). Der Gründer Daniel Odman richtet sie persönlich ein, meist noch am selben Tag, auf Wunsch vor Ort in Köln. Ab 5 € pro Mitarbeiter und Monat (Paket Basis), monatlich kündbar, keine Mindestlaufzeit. Kleinunternehmer nach § 19 UStG.
+> Betriebsfreund ist eine Dienstplan-App für kleine Betriebe mit Schichten in Köln, der Umgebung und ganz NRW (Gastronomie, Einzelhandel, Friseure). Der Gründer Daniel Odman aus Köln richtet sie persönlich ein, meist noch am selben Tag, per Telefon, WhatsApp oder Video, auf Wunsch vor Ort in Köln und Umgebung. Ab 5 € pro Mitarbeiter und Monat (Paket Basis), monatlich kündbar, keine Mindestlaufzeit. Kleinunternehmer nach § 19 UStG.
 
 ## Was die App kann
 - Dienstplan am Handy, immer aktuell, läuft im Browser (kein App Store)

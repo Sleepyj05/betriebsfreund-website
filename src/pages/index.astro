@@ -25,7 +25,7 @@ const schema = [
     offers: preise.pakete.map((p) => ({ "@type": "Offer", name: p.name, price: p.regulaer.replace(/[^\d,]/g, "").replace(",", "."), priceCurrency: "EUR" })),
     provider: { "@type": "Organization", name: marke.name } },
   { "@context": "https://schema.org", "@type": ["Organization", "LocalBusiness"], name: marke.name, url: seite.url, telephone: kontakt.telefon, email: kontakt.email,
-    address: { "@type": "PostalAddress", addressLocality: kontakt.ort, addressCountry: "DE" }, areaServed: kontakt.ort, description: marke.satz, founder: { "@type": "Person", name: "Daniel Odman" } },
+    address: { "@type": "PostalAddress", addressLocality: kontakt.ort, addressCountry: "DE" }, areaServed: [kontakt.ort, "Nordrhein-Westfalen"], description: marke.satz, founder: { "@type": "Person", name: "Daniel Odman" } },
   { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: fragen.map((x) => ({ "@type": "Question", name: x.f, acceptedAnswer: { "@type": "Answer", text: x.a } })) },
 ];
 const branchen = ["Gastronomie", "Cafés", "Bäckereien", "Einzelhandel", "Hotels", "Friseure", "Pflegedienste", "Dienstleister"];
@@ -36,7 +36,7 @@ const tage = ["Mo", "Di", "Mi", "Do", "Fr"];
     <div class="orb a"></div><div class="orb b"></div><div class="orb c"></div><div class="gitter"></div>
     <div class="wrap">
       <div>
-        <span class="kicker">{produkt.name} · Dienstplan-App für Betriebe in Köln</span>
+        <span class="kicker">{produkt.name} · Dienstplan-App für Betriebe in Köln und NRW</span>
         <h1 id="h1">
           <span class="w"><span>Mia</span></span>
           <span class="w"><span>ist</span></span>
