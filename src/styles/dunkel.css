@@ -722,3 +722,10 @@ tr.offenzeile th { color: var(--warn); }
   .pt-tab .l + div, .pt-tab .l + div + div { border-top: 0; padding-top: 6px; }
   .pt-tab .hl { display: none; } .pt-tab > div { padding: 12px 18px; } .pt-reg { padding: 22px 18px; }
 }
+
+/* 3D-Tiefe auf der Hero-Bühne */
+.buehne { transform-style: preserve-3d; }
+.scheibe { position: absolute; left: 4%; bottom: 3%; width: 82%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle at 40% 35%, rgba(168,213,186,.85), rgba(168,213,186,.25) 55%, transparent 72%); z-index: 1; pointer-events: none; }
+.person img { filter: drop-shadow(0 26px 30px rgba(20,58,48,.28)); }
+.handy { box-shadow: 0 60px 90px -30px rgba(20,58,48,.6), 0 0 70px -10px rgba(95,211,160,.3); }
+@media (prefers-reduced-motion: reduce) { .scheibe { display: none; } }

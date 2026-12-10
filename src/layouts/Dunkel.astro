@@ -146,14 +146,6 @@ const vor = startseite ? "" : "/"; // Menü-Links auf Unterseiten zur Startseite
           b.addEventListener("pointerleave", () => { b.style.transform = b.classList.contains("reveal") ? "translate(0px, 0px)" : ""; });
         });
 
-        // Handy kippt mit der Maus
-        const handy = document.querySelector<HTMLElement>(".handy");
-        if (handy && matchMedia("(hover: hover)").matches) {
-          addEventListener("pointermove", (e) => {
-            const x = (e.clientX / innerWidth - 0.5) * 14, y = (e.clientY / innerHeight - 0.5) * -14;
-            handy.style.transform = `perspective(900px) rotateY(${x}deg) rotateX(${y}deg)`;
-          });
-        }
         // Hintergrundkugeln wandern beim Scrollen
         document.querySelectorAll<HTMLElement>(".orb").forEach((o, i) => scroll(animate(o, { y: [0, (i + 1) * -90] }, { ease: "linear" }), { target: o.parentElement!, offset: ["start start", "end start"] }));
       }
