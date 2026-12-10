@@ -1,0 +1,28 @@
+# Betriebsfreund
+
+> Betriebsfreund ist eine Dienstplan-App für kleine Betriebe mit Schichten aus Köln (Gastronomie, Einzelhandel, Friseure). Der Gründer Daniel Odman richtet sie persönlich ein, meist noch am selben Tag, auf Wunsch vor Ort in Köln. Ab 5 € pro Mitarbeiter und Monat (Paket Basis), monatlich kündbar, keine Mindestlaufzeit. Kleinunternehmer nach § 19 UStG.
+
+## Was die App kann
+- Dienstplan am Handy, immer aktuell, läuft im Browser (kein App Store)
+- Krankmeldung ohne Diagnose, Ersatzvorschläge (frei, passend qualifiziert, mit genug Ruhezeit)
+- Urlaub und Schichttausch per Antrag, Freigabe durch den Chef
+- Warnungen bei Ruhezeit, Pausen, Tageslänge und Minijob-Grenze (Hinweis, keine Rechtsberatung)
+
+## Was die App nicht kann
+- Keine Anbindung an Kasse, Lohn oder DATEV (Export als Tabelle)
+- Kein Terminbuch für Kundentermine
+
+## Seiten
+- [Startseite und Demo](https://betriebsfreund.de/)
+- [Dienstplan Köln, persönlich eingerichtet](https://betriebsfreund.de/dienstplan-koeln)
+- [Dienstplan Gastronomie Köln](https://betriebsfreund.de/dienstplan-gastronomie-koeln)
+- [Dienstplan Friseur Köln](https://betriebsfreund.de/dienstplan-friseur-koeln)
+- [Dienstplan Einzelhandel Köln](https://betriebsfreund.de/dienstplan-einzelhandel-koeln)
+- [Dienstplan erstellen: Regeln, Ablauf, Fehler](https://betriebsfreund.de/dienstplan-erstellen)
+- [Funktionen](https://betriebsfreund.de/funktionen)
+- [Preise](https://betriebsfreund.de/preise)
+- [Fragen und Antworten](https://betriebsfreund.de/fragen)
+- [Kontakt](https://betriebsfreund.de/kontakt)
+
+## Kontakt
+Daniel Odman, Ernstbergstraße 101, 50765 Köln, WhatsApp/Telefon 0174 7350533, betriebsfreund@gmail.com

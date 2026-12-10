@@ -21,11 +21,11 @@ const ersparnisEuro = Math.round(stundenBeispiel * kennzahlen.ersparnisAnteil * 
 
 const schema = [
   { "@context": "https://schema.org", "@type": "SoftwareApplication", name: produkt.name, applicationCategory: "BusinessApplication", operatingSystem: "Web", inLanguage: "de",
-    description: "Dienstplan-App und Schichtplan-Software für Betriebe mit Schichten: Plan erstellen, Krankmeldung, Schichttausch, Urlaub und Regelwarnungen.",
+    description: marke.satz,
     offers: preise.pakete.map((p) => ({ "@type": "Offer", name: p.name, price: p.regulaer.replace(/[^\d,]/g, "").replace(",", "."), priceCurrency: "EUR" })),
     provider: { "@type": "Organization", name: marke.name } },
   { "@context": "https://schema.org", "@type": ["Organization", "LocalBusiness"], name: marke.name, url: seite.url, telephone: kontakt.telefon, email: kontakt.email,
-    address: { "@type": "PostalAddress", addressLocality: kontakt.ort, addressCountry: "DE" }, areaServed: kontakt.ort, description: marke.slogan },
+    address: { "@type": "PostalAddress", addressLocality: kontakt.ort, addressCountry: "DE" }, areaServed: kontakt.ort, description: marke.satz, founder: { "@type": "Person", name: "Daniel Odman" } },
   { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: fragen.map((x) => ({ "@type": "Question", name: x.f, acceptedAnswer: { "@type": "Answer", text: x.a } })) },
 ];
 const branchen = ["Gastronomie", "Cafés", "Bäckereien", "Einzelhandel", "Hotels", "Friseure", "Pflegedienste", "Dienstleister"];

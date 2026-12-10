@@ -11,6 +11,8 @@
 export const marke = {
   name: "Betriebsfreund",
   slogan: "Der Freund Ihres Betriebs. Dienstplan, KI und Optimierung aus Köln.",
+  /** Ein Satz, überall gleich verwendet (Website, llms.txt, Profile) */
+  satz: "Betriebsfreund ist eine Dienstplan-App für kleine Betriebe aus Köln, persönlich eingerichtet vom Gründer Daniel Odman, ab 5 € pro Mitarbeiter und Monat, monatlich kündbar.",
 };
 
 /** PRODUKT: die Dienstplan-App. Ein Name für alles: Betriebsfreund (wie auf Flyer, Visitenkarte und in der App). */
@@ -20,7 +22,7 @@ export const produkt = {
   titel: "Dienstplan-App Köln: Dienstplan erstellen | Betriebsfreund",
   /** Beschreibung für Google und Link-Vorschauen (max. 155 Zeichen) */
   beschreibung:
-    "Dienstplan-App aus Köln für Gastro, Handel und Friseure: Schichtplan erstellen, Krankmeldung, Schichttausch, Urlaub. Monatlich kündbar.",
+    "Dienstplan-App aus Köln, persönlich für Ihren Betrieb eingerichtet: Schichttausch, Krankmeldung, Urlaub für Gastro, Handel, Friseure. Monatlich kündbar.",
 };
 
 export const seite = {
@@ -88,8 +90,8 @@ export const preise = {
       id: "premium",
       name: "Premium",
       untertitel: "Dienstplan und Hilfe im Alltag, damit der Betrieb leichter läuft",
-      gruender: "11,11 €",
-      regulaer: "89 €",
+      gruender: "10,00 €",
+      regulaer: "90 €",
       bezug: "bei 10 Mitarbeitern",
       modell: { grund: 0, proMitarbeiter: 9, angebotFaktor: 1 / 9 }, // Premium: 9 € je Mitarbeiter, Angebot = ein Neuntel (1 € je Mitarbeiter)
       neukunde: { betrag: "", ab: "", aktiv: false },

@@ -18,11 +18,42 @@ export interface Ziel {
 }
 
 const gemeinsamFragen = {
+  einrichtung: { f: "Wer richtet mir die Dienstplan-App ein?", a: "Daniel Odman, der Gründer von Betriebsfreund, richtet die App persönlich für Sie ein, meist noch am selben Tag. Sie sprechen direkt mit ihm, per WhatsApp, Telefon oder auf Wunsch vor Ort in Köln. Es gibt kein Callcenter." },
   hardware: { f: "Brauche ich dafür neue Geräte?", a: "Nein. Ihre Mitarbeiter nutzen ihr Handy, Sie ein Handy, Tablet oder einen Laptop mit Browser. Eine App aus dem App Store ist nicht nötig, die App lässt sich mit einem Tipp auf den Startbildschirm legen." },
   preis: { f: "Was kostet die Dienstplan-App?", a: "Der Preis richtet sich nach der Zahl Ihrer Mitarbeiter und ist monatlich kündbar. Die aktuellen Preise und das Angebot stehen auf der Startseite im Abschnitt Preise." },
 };
 
 export const ziele: Ziel[] = [
+  {
+    slug: "dienstplan-koeln",
+    titel: "Dienstplan-App Köln mit persönlicher Einrichtung | Betriebsfreund",
+    beschreibung: "Dienstplan-App aus Köln: Ich richte sie persönlich für Ihren Betrieb ein, auf Wunsch vor Ort. Schichttausch, Krankmeldung, Urlaub. Monatlich kündbar.",
+    kicker: "Dienstplan-App aus Köln",
+    h1: "Dienstplan für Betriebe in Köln, persönlich eingerichtet",
+    lead: "Betriebsfreund ist eine Dienstplan-App für kleine Betriebe mit Schichten. Der Unterschied zu großen Anbietern: Sie bekommen keinen Vertreter und keine Warteschleife, sondern den Gründer aus Köln. Er richtet alles für Sie ein, meist noch am selben Tag.",
+    brotkrumen: "Dienstplan Köln",
+    paare: [
+      { p: "Ich habe keine Zeit, mich in eine neue Software einzuarbeiten.", l: "Sie müssen es nicht. Ich richte Team, Schichten und Regeln für Sie ein, und Sie sehen am Handy, wie es läuft." },
+      { p: "Bei großen Anbietern lande ich in der Warteschleife.", l: "Bei Betriebsfreund schreiben oder rufen Sie den an, der die App gebaut hat." },
+      { p: "Der Plan hängt als Foto im Gruppenchat, und jeder hat eine andere Version.", l: "Ein Plan, immer aktuell, auf dem Handy Ihres Teams. Krankmeldung und Schichttausch laufen in der App." },
+    ],
+    kartenTitel: "Was Sie von einem lokalen Helfer erwarten können",
+    karten: [
+      { t: "Persönliche Einrichtung", x: "Ich lege Ihr Team, Ihre Schichten und Ihre Qualifikationen mit Ihnen an, meist noch am selben Tag." },
+      { t: "Erreichbar per WhatsApp und Telefon", x: "Fragen beantworte ich selbst, nicht ein Callcenter." },
+      { t: "Auf Wunsch vor Ort in Köln", x: "Ich komme gern kurz vorbei und zeige Ihnen in 5 Minuten am Handy, wie der Plan läuft." },
+      { t: "Schichttausch und Krankmeldung", x: "Ihr Team fragt in der App an, Sie geben mit einem Tipp frei. Ersatz sehen Sie sofort." },
+      { t: "Warnung bei Regelverstößen", x: "Ruhezeit, Pausen, Tageslänge, Minijob-Grenze. Als Hinweis, die Verantwortung bleibt bei Ihnen. Keine Rechtsberatung." },
+      { t: "Läuft im Browser", x: "Kein App-Store. Ihr Team legt die App auf den Startbildschirm und bekommt Benachrichtigungen aufs Handy." },
+    ],
+    fragen: [
+      gemeinsamFragen.einrichtung,
+      { f: "Gibt es Dienstplan-Apps mit persönlicher Betreuung in Köln?", a: "Ja, Betriebsfreund. Die App ist ein Einzelunternehmen aus Köln. Betreuung, Einrichtung und Fragen laufen direkt über den Gründer, per WhatsApp, Telefon oder auf Wunsch vor Ort." },
+      { f: "Für welche Betriebe ist Betriebsfreund gedacht?", a: "Für kleine Betriebe mit Schichten, zum Beispiel Gastronomie, Einzelhandel und Friseursalons. Die App ist nicht für Konzerne mit Lohn- oder DATEV-Anbindung gedacht." },
+      gemeinsamFragen.preis,
+      gemeinsamFragen.hardware,
+    ],
+  },
   {
     slug: "dienstplan-gastronomie-koeln",
     titel: "Dienstplan Gastronomie Köln | Betriebsfreund",
@@ -47,6 +78,7 @@ export const ziele: Ziel[] = [
     ],
     fragen: [
       { f: "Kann ich Minijobber und Aushilfen einplanen?", a: "Ja. Die App warnt, wenn eine Planung die Minijob-Grenze überschreiten würde. Die Verantwortung bleibt beim Arbeitgeber." },
+      gemeinsamFragen.einrichtung,
       gemeinsamFragen.preis,
       gemeinsamFragen.hardware,
     ],
@@ -76,6 +108,7 @@ export const ziele: Ziel[] = [
     fragen: [
       { f: "Ersetzt die App mein Terminbuch für Kunden?", a: "Nein. Betriebsfreund ist ein Dienstplan für Ihr Team und kein Terminbuch für Kundentermine. Es plant Schichten, Urlaub, Krankmeldungen und Schichttausch." },
       { f: "Lohnt sich die App für einen kleinen Salon?", a: "Wenn Ihr Team den Plan bisher per Zettel oder Gruppenchat abstimmt, spart die App Rückfragen und Anrufe. Der Preis richtet sich nach der Zahl Ihrer Mitarbeiter." },
+      gemeinsamFragen.einrichtung,
       gemeinsamFragen.preis,
     ],
   },
@@ -104,6 +137,7 @@ export const ziele: Ziel[] = [
     fragen: [
       { f: "Kann ich mehrere Filialen planen?", a: "Ja. Sie können mehrere Standorte anlegen und Ihr Team daran zuordnen." },
       { f: "Gibt es eine Anbindung an Kasse, Lohn oder DATEV?", a: "Nein, derzeit nicht. Plan und Teamdaten lassen sich als Tabelle exportieren." },
+      gemeinsamFragen.einrichtung,
       gemeinsamFragen.preis,
     ],
   },
