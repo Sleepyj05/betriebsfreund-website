@@ -826,3 +826,8 @@ body.dm-sh-an { overflow: hidden; }
 .dm-toast { animation: pop .4s, toastAus .6s 4.6s forwards; }
 @keyframes toastAus { to { opacity: 0; transform: translateX(-50%) translateY(10px); } }
 @media (prefers-reduced-motion: reduce) { .dm-toast { animation: none; } }
+
+/* Krank melden: Einzeiler, Hinweis verschwindet beim Antippen */
+.dh-modal .dh-ein { min-height: 46px; border-radius: 12px; border: 1px solid var(--linie); padding: 0 12px; font: inherit; background: #fff; width: 100%; }
+.dh-modal .dh-ein::placeholder { color: rgba(30, 77, 64, .45); transition: opacity .2s; }
+.dh-modal .dh-ein:focus::placeholder { opacity: 0; }
