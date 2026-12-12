@@ -22,7 +22,8 @@ const ersparnisEuro = Math.round(stundenBeispiel * kennzahlen.ersparnisAnteil * 
 const schema = [
   { "@context": "https://schema.org", "@type": "SoftwareApplication", name: produkt.name, applicationCategory: "BusinessApplication", operatingSystem: "Web", inLanguage: "de",
     description: marke.satz,
-    offers: preise.pakete.map((p) => ({ "@type": "Offer", name: p.name, price: p.regulaer.replace(/[^\d,]/g, "").replace(",", "."), priceCurrency: "EUR" })),
+    offers: preise.pakete.map((p) => ({ "@type": "Offer", name: p.name, priceCurrency: "EUR", priceSpecification: { "@type": "UnitPriceSpecification", price: p.modell.proMitarbeiter, priceCurrency: "EUR", unitText: "Mitarbeiter und Monat", referenceQuantity: { "@type": "QuantitativeValue", value: 1, unitText: "Mitarbeiter und Monat" } }, url: new URL("/preise", seite.url).href })),
+    url: seite.url, screenshot: new URL("/og.png", seite.url).href,
     provider: { "@type": "Organization", name: marke.name } },
   { "@context": "https://schema.org", "@type": ["Organization", "LocalBusiness"], name: marke.name, url: seite.url, telephone: kontakt.telefon, email: kontakt.email,
     address: { "@type": "PostalAddress", addressLocality: kontakt.ort, addressCountry: "DE" }, areaServed: [kontakt.ort, "Nordrhein-Westfalen"], description: marke.satz, founder: { "@type": "Person", name: "Daniel Odman" } },
@@ -38,6 +39,7 @@ const tage = ["Mo", "Di", "Mi", "Do", "Fr"];
       <div>
         <span class="kicker">{produkt.name} · Dienstplan-App für Betriebe in Köln und NRW</span>
         <h1 id="h1">
+          <span class="sr-only">Dienstplan-App für Betriebe in Köln und NRW: </span>
           <span class="w"><span>Mia</span></span>
           <span class="w"><span>ist</span></span>
           <span class="w"><span class="grad">krank.</span></span>

@@ -2,7 +2,7 @@
 // Eigene Seite: Preise mit Mitarbeiter-Regler (von der Startseite ausgelagert).
 import Dunkel from "../layouts/Dunkel.astro";
 import { preise, steuerHinweis, kontakt, telHref } from "../config";
-const titel = "Preise der Dienstplan-App | Betriebsfreund";
+const titel = "Dienstplan-App Preise: ab 5 € pro Mitarbeiter | Betriebsfreund";
 const J = true;
 const vergleich = [
   { titel: "Die App: in beiden Paketen komplett", zeilen: [
@@ -31,7 +31,7 @@ const vergleich = [
     { l: "Neue Wünsche zuerst", sub: "Sie sagen mir, was fehlt", basis: false, premium: J },
   ] },
 ];
-const beschreibung = "Basis ab 5 € pro Mitarbeiter und Monat, Premium mit laufender Hilfe. Monatlich kündbar, Einrichtung durch mich.";
+const beschreibung = "Dienstplan-App aus Köln: Basis 5 € pro Mitarbeiter und Monat, Premium 9 € mit laufender Hilfe. Monatlich kündbar, ohne Mindestlaufzeit, persönliche Einrichtung.";
 ---
 <Dunkel titel={titel} beschreibung={beschreibung}>
   <section class="hero kurz" aria-labelledby="h1">

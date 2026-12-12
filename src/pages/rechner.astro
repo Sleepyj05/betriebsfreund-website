@@ -2,13 +2,16 @@
 // Eigene Seite: der Zeit-Rechner (von der Startseite ausgelagert).
 import Dunkel from "../layouts/Dunkel.astro";
 import { rechner as std, preise, kontakt, telHref } from "../config";
-const titel = "Was kostet Zettelwirtschaft? Rechner | Betriebsfreund";
+const titel = "Dienstplan-Kostenrechner: Was kostet Zettelwirtschaft? | Betriebsfreund";
 const beschreibung = "Stellen Sie Mitarbeiter, Ausfälle und Stundensatz ein und sehen Sie, was Anrufe, Umplanen und Nachfragen Ihren Betrieb im Monat kosten.";
 ---
 <Dunkel titel={titel} beschreibung={beschreibung}>
   <section class="hero kurz" aria-labelledby="h1">
     <div class="orb a"></div><div class="gitter"></div>
     <div class="wrap">
+      <span class="kicker">Kostenrechner</span>
+      <h1 id="h1" style="font-size:clamp(2.2rem,6vw,3.8rem)">Was kostet Zettelwirtschaft?</h1>
+      <p class="lead">Mitarbeiter, Ausfälle und Stundensatz einstellen. Sie sehen, was Anrufe, Umplanen und Nachfragen Ihren Betrieb im Monat kosten.</p>
       <div class="rechner reveal">
         <div class="regler">
           <div><label for="r-ma">Mitarbeiter <output id="o-ma">{std.standardMitarbeiter}</output></label><input id="r-ma" type="range" min="3" max="50" value={std.standardMitarbeiter} /></div>

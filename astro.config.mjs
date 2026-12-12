@@ -8,5 +8,10 @@ export default defineConfig({
   trailingSlash: "never",
   build: { format: "file" }, // /demo statt /demo/index.html → saubere URLs auch ohne Weiterleitung
   compressHTML: true,
-  integrations: [sitemap({ filter: (u) => !u.includes("/danke") })],
+  integrations: [sitemap({
+      filter: (u) => !/\/(danke|demo|404)$/.test(u.replace(/\/$/, "")),
+      lastmod: new Date(),
+      changefreq: "monthly",
+      serialize(item) { item.priority = item.url === "https://betriebsfreund.de/" ? 1 : /dienstplan-koeln|preise|funktionen/.test(item.url) ? 0.9 : 0.7; return item; },
+    })],
 });
