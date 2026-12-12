@@ -850,3 +850,18 @@ body.dm-sh-an { overflow: hidden; }
 @media (min-width: 860px) { .menue-knopf, .kopf nav.menue { display: none !important; } }
 @media (max-width: 859px) { .kopf .leiste { gap: 10px; padding-right: 8px; } .kopf .leiste .btn.klein { padding: 0 12px; font-size: .86rem; } }
 @media (max-width: 380px) { .logo { font-size: .95rem; } .kopf .leiste .btn.klein { padding: 0 10px; font-size: .8rem; } }
+
+/* Kopf am Handy: Knopf-Text passt komplett in den Knopf */
+@media (max-width: 859px) {
+  .kopf .leiste .btn.klein { flex: none; white-space: nowrap; padding: 0 16px; font-size: .88rem; }
+  .kopf .leiste { padding-left: 14px; gap: 8px; }
+  .kopf .leiste .logo { min-width: 0; font-size: .95rem; gap: 8px; }
+  .kopf .leiste .logo .logo-zeichen { width: 30px; height: 30px; }
+}
+@media (max-width: 380px) {
+  .kopf .leiste .logo { font-size: .86rem; gap: 6px; }
+  .kopf .leiste .logo .logo-zeichen { width: 26px; height: 26px; }
+  .kopf .leiste .btn.klein { padding: 0 13px; font-size: .82rem; }
+}
+
+@media (max-width: 419px) { .kopf .leiste .btn.klein .kopf-lang { display: none; } .kopf .leiste .btn.klein { padding: 0 18px; font-size: .92rem; } }
