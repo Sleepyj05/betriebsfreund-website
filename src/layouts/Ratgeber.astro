@@ -1,0 +1,102 @@
+---
+// Vorlage für Ratgeber-Seiten (SEO). Texte kommen aus src/ratgeber.ts.
+import Dunkel from "./Dunkel.astro";
+import WaIcon from "../components/WaIcon.astro";
+import type { Ratgeber } from "../ratgeber";
+import { ratgeber as alle } from "../ratgeber";
+import { ziele } from "../ziele";
+import { marke, seite, kontakt, whatsappHref, telHref } from "../config";
+
+interface Props { r: Ratgeber }
+const { r } = Astro.props;
+const url = new URL(`/${r.slug}`, seite.url).href;
+const weitere = alle.filter((x) => x.slug !== r.slug);
+const schema = [
+  { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [
+    { "@type": "ListItem", position: 1, name: marke.name, item: seite.url },
+    { "@type": "ListItem", position: 2, name: "Dienstplan erstellen", item: new URL("/dienstplan-erstellen", seite.url).href },
+    { "@type": "ListItem", position: 3, name: r.brotkrumen, item: url },
+  ] },
+  { "@context": "https://schema.org", "@type": "Article", headline: r.h1, description: r.beschreibung, inLanguage: "de", mainEntityOfPage: url, datePublished: r.stand, dateModified: r.stand,
+    author: { "@type": "Person", name: kontakt.vorname + " Odman", url: seite.url }, publisher: { "@type": "Organization", name: marke.name, url: seite.url } },
+  { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: r.fragen.map((x) => ({ "@type": "Question", name: x.f, acceptedAnswer: { "@type": "Answer", text: x.a } })) },
+];
+---
+<Dunkel titel={r.titel} beschreibung={r.beschreibung}>
+  <section class="hero" aria-labelledby="h1">
+    <div class="orb a"></div><div class="gitter"></div>
+    <div class="wrap">
+      <div>
+        <span class="kicker">{r.kicker}</span>
+        <h1 id="h1" style="font-size:clamp(2.1rem,5.6vw,3.6rem)">{r.h1}</h1>
+        <p class="lead">{r.lead}</p>
+        <p class="hinweis">Stand Dezember 2026 · Überblick, keine Rechtsberatung</p>
+      </div>
+    </div>
+  </section>
+
+  <article class="sektion ratgeber">
+    <div class="wrap">
+      {r.abschnitte.map((a) => (
+        <>
+          <h2>{a.h2}</h2>
+          {a.text && a.text.map((t) => <p set:html={t} />)}
+          {a.beispiel && (
+            <div class="rechenbox">
+              <strong>{a.beispiel.titel}</strong>
+              <ul>{a.beispiel.zeilen.map((z) => <li set:html={z} />)}</ul>
+            </div>
+          )}
+          {a.liste && <ul>{a.liste.map((z) => <li set:html={z} />)}</ul>}
+        </>
+      ))}
+
+      <h2>Fragen</h2>
+      <div class="faq">
+        {r.fragen.map((x) => <details><summary>{x.f}</summary><p>{x.a}</p></details>)}
+      </div>
+
+      <h2>Quellen</h2>
+      <ul>
+        {r.quellen.map((q) => <li><a href={q.url} rel="noopener" target="_blank">{q.t}</a></li>)}
+      </ul>
+
+      <h2>Weiterlesen</h2>
+      <ul>
+        <li><a href="/dienstplan-erstellen">Dienstplan erstellen: Regeln, Ablauf, Fehler</a></li>
+        {weitere.map((o) => <li><a href={`/${o.slug}`}>{o.h1}</a></li>)}
+        <li><a href="/dienstplan-koeln">Dienstplan für Betriebe in Köln und NRW, persönlich eingerichtet</a></li>
+        {ziele.filter((o) => o.slug !== "dienstplan-koeln").map((o) => <li><a href={`/${o.slug}`}>{o.h1}</a></li>)}
+        <li><a href="/preise">Preise der Dienstplan-App</a></li>
+      </ul>
+    </div>
+  </article>
+
+  <section class="sektion band-dunkel" id="kontakt" aria-labelledby="k-t">
+    <div class="wrap kontakt">
+      <div class="direkt">
+        <span class="kicker">Kontakt</span>
+        <h2 id="k-t">Lassen Sie uns <span class="grad">sprechen.</span></h2>
+        <p class="lead">Ich zeige Ihnen in 5 Minuten, wie die App {r.kurz} im Plan beachtet. Ich rufe Sie {kontakt.antwortFrist} zurück.</p>
+        <a class="btn" data-magnet href={whatsappHref} rel="noopener"><WaIcon />WhatsApp schreiben</a>
+        <a class="btn leer" href={telHref}>{kontakt.telefon}</a>
+        <a class="btn leer" href="/kontakt">Rückruf per Formular anfordern</a>
+      </div>
+    </div>
+  </section>
+  <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+</Dunkel>
+
+<style>
+  .ratgeber .wrap { max-width: 820px; }
+  .ratgeber h2 { font-size: clamp(1.5rem, 3.4vw, 2.1rem); margin: 44px 0 14px; }
+  .ratgeber h2:first-child { margin-top: 0; }
+  .ratgeber p, .ratgeber li { color: var(--leise); font-size: 1.05rem; line-height: 1.65; }
+  .ratgeber li { margin-bottom: 10px; }
+  .ratgeber strong { color: var(--text); }
+  .ratgeber ul, .ratgeber ol { padding-left: 1.2em; }
+  .ratgeber a { color: var(--gruen); }
+  .rechenbox { margin: 16px 0; padding: 18px 20px; border-radius: 20px; background: rgba(30, 77, 64, .07); border: 1px solid var(--linie); }
+  .rechenbox > strong { display: block; margin-bottom: 8px; }
+  .rechenbox ul { margin: 0; }
+</style>

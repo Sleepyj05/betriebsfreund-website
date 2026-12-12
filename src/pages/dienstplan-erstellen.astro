@@ -3,6 +3,7 @@
 import Dunkel from "../layouts/Dunkel.astro";
 import WaIcon from "../components/WaIcon.astro";
 import { ziele } from "../ziele";
+import { ratgeber } from "../ratgeber";
 import { marke, seite, kontakt, whatsappHref, telHref } from "../config";
 
 const titel = "Dienstplan erstellen: Regeln, Ablauf, Fehler | Betriebsfreund";
@@ -75,6 +76,11 @@ const schema = [
       <div class="faq">
         {fragen.map((x) => <details><summary>{x.f}</summary><p>{x.a}</p></details>)}
       </div>
+
+      <h2>Genauer nachlesen</h2>
+      <ul>
+        {ratgeber.map((o) => <li><a href={`/${o.slug}`}>{o.h1}</a></li>)}
+      </ul>
 
       <h2>Dienstplan für Ihre Branche</h2>
       <ul>

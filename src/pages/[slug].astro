@@ -1,11 +1,17 @@
 ---
-// Erzeugt die Branchenseiten aus src/ziele.ts (z. B. /dienstplan-gastronomie-koeln).
+// Erzeugt Branchenseiten (src/ziele.ts) und Ratgeberseiten (src/ratgeber.ts) unter /<slug>.
 import Ziel from "../layouts/Ziel.astro";
+import Ratgeber from "../layouts/Ratgeber.astro";
 import { ziele } from "../ziele";
+import { ratgeber } from "../ratgeber";
 
 export function getStaticPaths() {
-  return ziele.map((z) => ({ params: { slug: z.slug }, props: { z } }));
+  return [
+    ...ziele.map((z) => ({ params: { slug: z.slug }, props: { z, r: null } })),
+    ...ratgeber.map((r) => ({ params: { slug: r.slug }, props: { z: null, r } })),
+  ];
 }
-const { z } = Astro.props;
+const { z, r } = Astro.props;
 ---
-<Ziel z={z} />
+{z && <Ziel z={z} />}
+{r && <Ratgeber r={r} />}

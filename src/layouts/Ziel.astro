@@ -4,6 +4,7 @@ import Dunkel from "./Dunkel.astro";
 import WaIcon from "../components/WaIcon.astro";
 import type { Ziel } from "../ziele";
 import { ziele } from "../ziele";
+import { ratgeber } from "../ratgeber";
 import { marke, seite, kontakt, whatsappHref, telHref } from "../config";
 
 interface Props { z: Ziel }
@@ -73,7 +74,7 @@ const andere = ziele.filter((x) => x.slug !== z.slug);
       <div class="faq">
         {z.fragen.map((x) => <details class="reveal"><summary>{x.f}</summary><p>{x.a}</p></details>)}
       </div>
-      <p class="fussnote">Mehr: <a href="/dienstplan-erstellen">Dienstplan erstellen: Regeln, Ablauf, Fehler</a>{andere.map((o) => <> · <a href={`/${o.slug}`}>{o.brotkrumen}</a></>)}</p>
+      <p class="fussnote">Mehr: <a href="/dienstplan-erstellen">Dienstplan erstellen: Regeln, Ablauf, Fehler</a>{z.slug !== "dienstplan-koeln" && <> · <a href="/dienstplan-koeln">Dienstplan Köln und NRW</a></>}{andere.filter((o) => o.slug !== "dienstplan-koeln").map((o) => <> · <a href={`/${o.slug}`}>{o.brotkrumen}</a></>)}{ratgeber.map((o) => <> · <a href={`/${o.slug}`}>{o.brotkrumen}</a></>)}</p>
     </div>
   </section>
 
