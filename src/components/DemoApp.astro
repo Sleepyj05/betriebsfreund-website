@@ -270,7 +270,7 @@
   }
 
   /* ---------------- Aktionen ---------------- */
-  const toast = (t: string) => { const el = document.createElement("div"); el.className = "dm-toast"; el.textContent = t; $("dm").append(el); setTimeout(() => el.remove(), 5200); };
+  const toast = (t: string) => { const el = document.createElement("div"); el.className = "dm-toast"; el.textContent = t; $("dm").append(el); setTimeout(() => el.remove(), 8000); };
   const neuZeichnen = () => { renderOwner(); handy(); };
   const sagVonMia = () => { document.querySelector(".dm-tab[data-ansicht=inhaber]")?.classList.add("hinweis"); };
 
@@ -399,7 +399,7 @@
     if (d.senden === "tausch") {
       const tg = Number((document.getElementById("t-tag") as HTMLSelectElement).value), zu_ = (document.querySelector("input[name=t-zu]:checked") as HTMLInputElement | null)?.value;
       if (!zu_) return toast("Bitte einen Kollegen wählen.");
-      S.anfragen.push({ id: ++S.nid, typ: "tausch", p: "mia", tag: tg, zu: zu_, status: "offen" }); sagVonMia(); toast(`${LEUTE[zu_].n} ist einverstanden. Jetzt entscheidet der Chef.`); zu(); return neuZeichnen();
+      S.anfragen.push({ id: ++S.nid, typ: "tausch", p: "mia", tag: tg, zu: zu_, status: "offen" }); sagVonMia(); toast(`${LEUTE[zu_].n} stimmt zu. Der Chef entscheidet.`); zu(); return neuZeichnen();
     }
   });
   neuZeichnen();
