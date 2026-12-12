@@ -54,7 +54,7 @@
     let nid = 10;
     for (const m of meldungen) for (let t = m.von; t <= m.bis; t++) { const c = plan[m.p][t]; if (c) { c.krank = true; slots.push({ id: nid++, tag: t, b: c.b, k: c.k, grund: "krank", von: m.p }); } }
     slots.push({ id: nid++, tag: 5, b: "S", k: "S", grund: "bedarf" });
-    return { plan, meldungen, slots, anfragen: [] as Anfrage[], nid, urlaubRest: 14, krankVorher: 2, ki: null as null | { slot: number; p: string; grund: string }[], kiLaeuft: false, gefragt: {} as Record<string, "gefragt" | "abgesagt">, tab: "plan", ma: "start", auswahl: null as null | { art: "slot" | "zelle" | "leer"; slot?: number; p?: string; tag?: number }, filter: "alle" };
+    return { plan, meldungen, slots, anfragen: [] as Anfrage[], nid, urlaubRest: 14, krankVorher: 2, ki: null as null | { slot: number; p: string; grund: string }[], kiLaeuft: false, gefragt: {} as Record<string, "gefragt" | "abgesagt">, tab: "plan", ber: "S", eigen: false, ma: "start", auswahl: null as null | { art: "slot" | "zelle" | "leer"; slot?: number; p?: string; tag?: number }, filter: "alle" };
   };
   let S = neu();
 
@@ -135,7 +135,7 @@
   function planAnsicht() {
     const kr = S.slots.filter((x) => x.grund === "krank").length;
     const warn = S.slots.length ? `<p class="dm-warn">${S.slots.length} Schicht${S.slots.length > 1 ? "en sind" : " ist"} noch offen${kr && kr < S.slots.length ? ` (${kr} durch Krankheit, ${S.slots.length - kr} durch Urlaub oder Bedarf)` : kr ? " (durch Krankheit)" : ""}.</p>` : `<p class="dm-ok">Alles besetzt. Alle Regeln eingehalten.</p>`;
-    return warn + tabelle() + detail();
+    return warn + tabelle() + (mobil() ? `<p class="dm-leise dm-tipp">Tippen Sie auf eine Schicht oder eine leere Stelle, um sie zu verlegen, zu ändern oder neu einzuteilen.</p>` : detail());
   }
   function anfrAnsicht() {
     const liste = [...S.anfragen].sort((a, b) => Number(b.status === "offen") - Number(a.status === "offen") || b.id - a.id);
@@ -178,7 +178,57 @@
   function renderOwner() {
     nav();
     $("dm-inhalt").innerHTML = S.tab === "plan" ? planAnsicht() : S.tab === "anfr" ? anfrAnsicht() : S.tab === "krank" ? krankAnsicht() : kiAnsicht();
+    renderSheet();
   }
+
+  /* ---------------- Handy: Bottom-Sheet für Schichten (nur unter 760 px) ---------------- */
+  const mobil = () => window.matchMedia("(max-width: 759px)").matches;
+  const t24 = (m: number) => String(Math.floor(m / 60)).padStart(2, "0") + ":" + String(m % 60).padStart(2, "0");
+  let sheetOffen = false;
+  function sheetInhalt(): string {
+    const a = S.auswahl; if (!a) return "";
+    const x = `<button type="button" class="sh-x" data-sheet-zu="1" aria-label="Schließen">×</button>`;
+    if (a.art === "slot") return `<div class="sh-kopf"><span></span>${x}</div>${detail()}`;
+    const p = a.p!, tg = a.tag!, c = S.plan[p][tg], q = LEUTE[p];
+    const kopf = (sub: string) => `<div class="sh-kopf"><div><h3 id="dm-sh-t">${q.n}, ${TAGE[tg]} ${DAT[tg]}</h3><p class="dm-leise">${sub}</p></div>${x}</div>`;
+    if (c?.krank) return kopf("krank gemeldet") + `<p class="dm-leise">Die Krankmeldung und den Ersatz finden Sie unter „Krankheitsausfälle“.</p><div class="dm-akt"><button type="button" class="btn klein" data-tab="krank">Zu den Krankheitsausfällen</button></div>`;
+    const ber = c ? c.b : S.ber;
+    const aktuell = c ? (c.von != null ? "X" : c.k) : "";
+    const pruef = (k: string, z?: [number, number]) => { S.plan[p][tg] = null; const r = kann(p, tg, k, ber, z); S.plan[p][tg] = c; return r; };
+    const opt = (art: "F" | "S" | "X") => {
+      if (art === "X") {
+        const cur = aktuell === "X";
+        return `<button type="button" class="sh-o${cur ? " akt" : ""}" data-eigen="1" aria-expanded="${S.eigen}"><span>${cur ? `Eigene Zeit ${zt(c!)}` : c ? "Zeiten bearbeiten" : "Eigene Zeit festlegen"}<small>Beginn und Ende frei wählen</small></span><em>${cur ? "✓ aktuell · ändern" : "Festlegen"}</em></button>`;
+      }
+      const name = art === "F" ? "Früh" : "Spät", zeit = ZEIT[art];
+      if (aktuell === art) return `<button type="button" class="sh-o akt" disabled aria-current="true"><span>${name} ${zeit}</span><em>✓ aktuell</em></button>`;
+      const r = pruef(art);
+      if (!r.ok) return `<button type="button" class="sh-o aus" disabled><span>${name} ${zeit}<small>${r.grund}</small></span><em>nicht möglich</em></button>`;
+      return `<button type="button" class="sh-o" data-setze="${art}"><span>${c ? `Auf ${name} verlegen` : `${name} einteilen`}<small>${zeit}</small></span><em>${c ? "Verlegen" : "Einteilen"}</em></button>`;
+    };
+    const von = c ? zeiten(c)[0] : 480, bis = c ? zeiten(c)[1] : 960;
+    return kopf(c ? `${c.von != null ? "" : (c.k === "F" ? "Früh " : "Spät ")}${zt(c)} · ${bereichKurz(c.b)}` : "Noch keine Schicht. Was soll eingeteilt werden?")
+      + (!c && q.kueche ? `<div class="sh-ber" role="group" aria-label="Bereich"><button type="button" data-ber="S" aria-pressed="${S.ber === "S"}">Service</button><button type="button" data-ber="K" aria-pressed="${S.ber === "K"}">Küche</button></div>` : "")
+      + `<div class="sh-liste">${opt("F")}${opt("S")}${opt("X")}</div>`
+      + (S.eigen ? `<div class="sh-eigen"><label>Von<input id="dm-von" type="time" value="${t24(von)}" step="900"></label><label>Bis<input id="dm-bis" type="time" value="${t24(bis)}" step="900"></label><button type="button" class="btn klein" data-setze="X">Übernehmen</button></div>` : "")
+      + (c ? `<div class="sh-sek"><button type="button" class="dm-link" data-krank="${p}:${tg}">${q.n} krank eintragen</button><button type="button" class="dm-link" data-leeren="${p}:${tg}">Schicht streichen</button></div>` : "")
+      + `<p class="dm-leise sh-hinweis">Die App prüft Ruhezeit und Qualifikation, bevor etwas geändert wird.</p>`;
+  }
+  function renderSheet() {
+    let el = document.getElementById("dm-sheet");
+    if (!el) {
+      document.body.insertAdjacentHTML("beforeend", `<div class="dm-sheet" id="dm-sheet" hidden data-lenis-prevent><button type="button" class="dm-sh-bg" data-sheet-zu="1" aria-label="Schließen" tabindex="-1"></button><div class="dm-sh-box" role="dialog" aria-modal="true" aria-labelledby="dm-sh-t"><div class="dm-sh-griff" aria-hidden="true"></div><div id="dm-sh-in"></div></div></div>`);
+      el = document.getElementById("dm-sheet")!;
+    }
+    const zeigen = mobil() && !!S.auswahl && S.tab === "plan";
+    if (zeigen) { $("dm-sh-in").innerHTML = sheetInhalt(); }
+    el.hidden = !zeigen;
+    document.body.classList.toggle("dm-sh-an", zeigen);
+    if (zeigen && !sheetOffen) (el.querySelector(".sh-x") as HTMLElement | null)?.focus({ preventScroll: true });
+    sheetOffen = zeigen;
+  }
+  window.matchMedia("(max-width: 759px)").addEventListener("change", () => renderOwner());
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && sheetOffen) { S.auswahl = null; S.eigen = false; renderOwner(); } });
 
   /* ---------------- Mitarbeiterin (Mia) ---------------- */
   function krankTage() { return S.krankVorher + S.meldungen.filter((m) => m.p === "mia").reduce((s, m) => s + (m.bis - m.von + 1), 0); }
@@ -266,12 +316,34 @@
 
   document.addEventListener("click", (e) => {
     const t = (e.target as HTMLElement).closest("button, a") as HTMLElement | null;
-    if (!t || !t.closest("#dm")) return;
+    if (!t || !t.closest("#dm, #dm-sheet")) return;
     const d = t.dataset;
     if (d.ansicht) { $("dm").dataset.ansicht = d.ansicht; document.querySelectorAll(".dm-tab").forEach((b) => b.setAttribute("aria-selected", String((b as HTMLElement).dataset.ansicht === d.ansicht))); t.classList.remove("hinweis"); return; }
     if (d.tab) { S.tab = d.tab; S.auswahl = null; return renderOwner(); }
-    if (d.zelle) { const [p, tg] = d.zelle.split(":"); S.auswahl = { art: "zelle", p, tag: Number(tg) }; return renderOwner(); }
-    if (d.leer) { const [p, tg] = d.leer.split(":"); S.auswahl = { art: "leer", p, tag: Number(tg) }; return renderOwner(); }
+    if (d.zelle) { const [p, tg] = d.zelle.split(":"); S.auswahl = { art: "zelle", p, tag: Number(tg) }; S.eigen = false; return renderOwner(); }
+    if (d.leer) { const [p, tg] = d.leer.split(":"); S.auswahl = { art: "leer", p, tag: Number(tg) }; S.eigen = false; return renderOwner(); }
+    if (d.sheetZu) { S.auswahl = null; S.eigen = false; return renderOwner(); }
+    if (d.ber) { S.ber = d.ber; return renderOwner(); }
+    if (d.eigen) { S.eigen = !S.eigen; return renderOwner(); }
+    if (d.setze) {
+      const a = S.auswahl; if (!a || a.art === "slot") return;
+      const p = a.p!, tg = a.tag!, alt = S.plan[p][tg], ber = alt ? alt.b : S.ber;
+      let k = d.setze, z: [number, number] = STD[k];
+      if (k === "X") {
+        const m = (id: string) => { const v = (document.getElementById(id) as HTMLInputElement).value.split(":"); return Number(v[0]) * 60 + Number(v[1] || 0); };
+        const von = m("dm-von"), bis = m("dm-bis");
+        if (!(bis > von)) return toast("Das Ende muss nach dem Beginn liegen.");
+        if (bis - von > 600) return toast("Mehr als 10 Stunden am Stück: bitte kürzer wählen.");
+        z = [von, bis]; k = von < 720 ? "F" : "S";
+      }
+      S.plan[p][tg] = null;
+      const r = kann(p, tg, k, ber, z);
+      if (!r.ok) { S.plan[p][tg] = alt; return toast(`${LEUTE[p].n}: ${r.grund}.`); }
+      S.plan[p][tg] = d.setze === "X" ? { b: ber, k, von: z[0], bis: z[1], neu: true } : { b: ber, k, neu: true };
+      S.auswahl = null; S.eigen = false;
+      toast(alt ? `${LEUTE[p].n}: ${TAGE[tg]} jetzt ${hm(z[0])}–${hm(z[1])}.` : `Schicht für ${LEUTE[p].n} angelegt (${hm(z[0])}–${hm(z[1])}).`);
+      return neuZeichnen();
+    }
     if (d.anlegen) {
       const [art, p, tgs] = d.anlegen.split(":"); const tg = Number(tgs);
       const ber = ((document.getElementById("dm-ber") as HTMLSelectElement | null)?.value) || "S";
