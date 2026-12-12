@@ -834,3 +834,19 @@ body.dm-sh-an { overflow: hidden; }
 
 .dm-toast { border-radius: 20px; line-height: 1.35; }
 @media (max-width: 759px) { .dm-toast { width: max-content; max-width: 86%; padding: 12px 18px; font-size: .95rem; } }
+
+/* Handy-Menü (unter 860 px): Knopf im Kopf, Liste klappt darunter auf */
+.menue-knopf { flex: none; width: 42px; height: 42px; border-radius: 50%; border: 1px solid var(--linie); background: #fff; display: grid; place-content: center; gap: 4px; cursor: pointer; padding: 0; }
+.menue-knopf span { display: block; width: 18px; height: 2px; border-radius: 2px; background: var(--gruen); transition: transform .25s, opacity .2s; }
+.menue-knopf[aria-expanded="true"] span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+.menue-knopf[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+.menue-knopf[aria-expanded="true"] span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+.kopf nav.menue { gap: 0; color: var(--text); font-size: 1rem; pointer-events: auto; width: min(var(--max), 100% - 28px); margin: 8px auto 0; padding: 8px; border-radius: 28px; background: rgba(255, 253, 248, .96); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border: 1px solid var(--linie); box-shadow: 0 24px 50px -20px rgba(30, 77, 64, .35); display: grid; animation: menueAuf .25s ease-out; }
+.kopf nav.menue[hidden] { display: none; }
+.kopf nav.menue a { padding: 15px 16px; border-radius: 18px; font-weight: 700; font-size: 1.05rem; text-decoration: none; color: var(--text); }
+.kopf nav.menue a:active { background: rgba(30, 77, 64, .08); }
+.kopf nav.menue .menue-cta { margin-top: 4px; background: var(--gruen); color: #fff; text-align: center; }
+@keyframes menueAuf { from { opacity: 0; transform: translateY(-8px); } }
+@media (min-width: 860px) { .menue-knopf, .kopf nav.menue { display: none !important; } }
+@media (max-width: 859px) { .kopf .leiste { gap: 10px; padding-right: 8px; } .kopf .leiste .btn.klein { padding: 0 12px; font-size: .86rem; } }
+@media (max-width: 380px) { .logo { font-size: .95rem; } .kopf .leiste .btn.klein { padding: 0 10px; font-size: .8rem; } }

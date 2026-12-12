@@ -67,7 +67,17 @@ const krümel = startseite ? null : {
           <a href="/#demo">Demo</a><a href="/funktionen">Funktionen</a><a href="/rechner">Rechner</a><a href="/preise">Preise</a><a href="/fragen">Fragen</a>
         </nav>
         <a class="btn klein" data-magnet href="/kontakt">Demo anfragen</a>
+        <button type="button" class="menue-knopf" id="menue-knopf" aria-label="Menü öffnen" aria-expanded="false" aria-controls="menue"><span></span><span></span><span></span></button>
       </div>
+      <nav class="menue" id="menue" aria-label="Menü" hidden>
+        <a href="/#demo">Demo ausprobieren</a>
+        <a href="/funktionen">Funktionen</a>
+        <a href="/rechner">Kostenrechner</a>
+        <a href="/preise">Preise</a>
+        <a href="/fragen">Fragen</a>
+        <a href="/dienstplan-koeln">Dienstplan Köln</a>
+        <a href="/kontakt" class="menue-cta">Demo anfragen</a>
+      </nav>
     </header>
     <main id="inhalt"><slot /></main>
     <section class="vertrauen" aria-label="Das spricht für Betriebsfreund">
@@ -119,6 +129,17 @@ const krümel = startseite ? null : {
       import { animate, inView, scroll, stagger } from "motion";
 
       const reduziert = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      // Handy-Menü
+      const mk = document.getElementById("menue-knopf"), mm = document.getElementById("menue");
+      if (mk && mm) {
+        const zu = () => { mm.hidden = true; mk.setAttribute("aria-expanded", "false"); mk.setAttribute("aria-label", "Menü öffnen"); document.documentElement.classList.remove("menue-offen"); };
+        mk.addEventListener("click", () => { const auf = mm.hidden; mm.hidden = !auf; mk.setAttribute("aria-expanded", String(auf)); mk.setAttribute("aria-label", auf ? "Menü schließen" : "Menü öffnen"); document.documentElement.classList.toggle("menue-offen", auf); });
+        mm.addEventListener("click", (e) => { if ((e.target as HTMLElement).closest("a")) zu(); });
+        document.addEventListener("keydown", (e) => { if (e.key === "Escape") zu(); });
+        document.addEventListener("click", (e) => { if (!mm.hidden && !(e.target as HTMLElement).closest(".kopf")) zu(); });
+        matchMedia("(min-width: 860px)").addEventListener("change", zu);
+      }
 
       // Weiches Scrollen
       if (!reduziert) {
