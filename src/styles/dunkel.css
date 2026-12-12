@@ -801,3 +801,20 @@ body.dm-sh-an { overflow: hidden; }
   #freigeben { flex-wrap: nowrap; white-space: nowrap; gap: 8px; padding: 0 14px; font-size: .96rem; }
   #freigeben .tipp-lab { font-size: .66rem; padding: 3px 8px; }
 }
+
+/* Handy (Besucher kommen meist per QR-Code): Hero-Bühne einen Ticken kleiner, Lesefortschritt oben deutlich sichtbar */
+@media (max-width: 759px) {
+  #fortschritt { height: 5px; }
+  body::after { content: ""; position: fixed; inset: 0 0 auto 0; height: 5px; background: rgba(30, 77, 64, .14); z-index: 59; pointer-events: none; }
+  .buehne { min-height: 410px; }
+  .buehne .handy { width: min(178px, 46vw); padding: 9px; border-radius: 36px; }
+  .buehne .handy .schirm { padding: 16px 11px; gap: 8px; border-radius: 28px; }
+  .buehne .handy .titel { font-size: .78rem; margin-bottom: 2px; }
+  .buehne .zeile { padding: 8px 9px; gap: 7px; font-size: .76rem; border-radius: 12px; }
+  .buehne .zeile .ava { width: 22px; height: 22px; font-size: .66rem; }
+  .buehne .zeile .zeit { white-space: nowrap; font-size: .7rem; }
+  .buehne .toast { left: 12px; right: 12px; bottom: 18px; padding: 9px 11px; font-size: .74rem; border-radius: 13px; }
+  .person { width: min(210px, 54vw); }
+  .ki { font-size: .68rem; padding: 4px 10px; }
+  .chip { font-size: .74rem; padding: 6px 11px; }
+}
