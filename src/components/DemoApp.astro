@@ -270,7 +270,7 @@
   }
 
   /* ---------------- Aktionen ---------------- */
-  const toast = (t: string) => { const el = document.createElement("div"); el.className = "dm-toast"; el.textContent = t; $("dm").append(el); setTimeout(() => el.remove(), 2600); };
+  const toast = (t: string) => { const el = document.createElement("div"); el.className = "dm-toast"; el.textContent = t; $("dm").append(el); setTimeout(() => el.remove(), 5200); };
   const neuZeichnen = () => { renderOwner(); handy(); };
   const sagVonMia = () => { document.querySelector(".dm-tab[data-ansicht=inhaber]")?.classList.add("hinweis"); };
 
@@ -377,7 +377,7 @@
     if (d.filter) { S.filter = d.filter; return renderOwner(); }
     if (d.weiter) { const m = S.meldungen.find((x) => x.id === Number(d.weiter)); if (m) { const i = SCHRITT.indexOf(m.status); m.status = SCHRITT[Math.min(i + 1, 4)]; } return neuZeichnen(); }
     if (d.zumplan) { S.tab = "plan"; return renderOwner(); }
-    if (d.anruf) { toast("In der echten App startet jetzt der Anruf."); return; }
+    if (d.anruf) { toast("Hier würde der Anruf starten."); return; }
     if (d.kiStart) return kiStart();
     if (d.kiNein) { S.ki = null; return renderOwner(); }
     if (d.kiJa) { kiUebernehmen(); return neuZeichnen(); }
@@ -385,11 +385,11 @@
     // Mitarbeiterin
     if (d.m) return d.m === "urlaub" ? mUrlaub() : d.m === "krank" ? mKrank() : mTausch();
     if (d.zu) return zu();
-    if (d.fakeAnruf) return toast("In der echten App startet jetzt der Anruf.");
+    if (d.fakeAnruf) return toast("Hier würde der Anruf starten.");
     if (d.senden === "urlaub") {
       const v = Number((document.getElementById("u-von") as HTMLSelectElement).value), b = Number((document.getElementById("u-bis") as HTMLSelectElement).value);
       if (b < v) return toast("Das Ende liegt vor dem Beginn.");
-      S.anfragen.push({ id: ++S.nid, typ: "urlaub", p: "mia", von: v, bis: b, status: "offen" }); sagVonMia(); toast("Urlaub beantragt. Der Chef sieht es sofort."); zu(); return neuZeichnen();
+      S.anfragen.push({ id: ++S.nid, typ: "urlaub", p: "mia", von: v, bis: b, status: "offen" }); sagVonMia(); toast("Urlaub beantragt. ✓"); zu(); return neuZeichnen();
     }
     if (d.senden === "krank") {
       const v = Number((document.getElementById("k-von") as HTMLSelectElement).value), b = Number((document.getElementById("k-bis") as HTMLSelectElement).value);
@@ -399,7 +399,7 @@
     if (d.senden === "tausch") {
       const tg = Number((document.getElementById("t-tag") as HTMLSelectElement).value), zu_ = (document.querySelector("input[name=t-zu]:checked") as HTMLInputElement | null)?.value;
       if (!zu_) return toast("Bitte einen Kollegen wählen.");
-      S.anfragen.push({ id: ++S.nid, typ: "tausch", p: "mia", tag: tg, zu: zu_, status: "offen" }); sagVonMia(); toast(`${LEUTE[zu_].n} hat zugestimmt. Jetzt entscheidet der Chef.`); zu(); return neuZeichnen();
+      S.anfragen.push({ id: ++S.nid, typ: "tausch", p: "mia", tag: tg, zu: zu_, status: "offen" }); sagVonMia(); toast(`${LEUTE[zu_].n} ist einverstanden. Jetzt entscheidet der Chef.`); zu(); return neuZeichnen();
     }
   });
   neuZeichnen();
