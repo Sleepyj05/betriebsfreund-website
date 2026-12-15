@@ -1,7 +1,8 @@
 ---
 // Eigene Seite: häufige Fragen (von der Startseite ausgelagert).
 import Dunkel from "../layouts/Dunkel.astro";
-import { fragen } from "../fragen";
+import { fragen as basisFragen, googleFragen } from "../fragen";
+const fragen = [...basisFragen, ...googleFragen];
 import { kontakt, telHref } from "../config";
 const titel = "Häufige Fragen zur Dienstplan-App | Betriebsfreund";
 const beschreibung = "Kurze Antworten zu Datenschutz, Start, Preis und Kündigung der Dienstplan-App von Betriebsfreund.";
