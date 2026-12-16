@@ -3,10 +3,10 @@
 import Logo from "./Logo.astro";
 import Szene from "./Szene.astro";
 import { marke, kontakt } from "../config";
+import { SPRACHEN, nurDeutsch, sprachPfad, seitenPfad } from "../i18n/sprachen";
 const jahr = new Date().getFullYear();
-const pfad = Astro.url.pathname.replace(/index\.html$/, "").replace(/\.html$/, "").replace(/\/$/, "") || "/";
-const ohneEn = ["/datenschutz", "/agb", "/impressum"].includes(pfad) || pfad.startsWith("/google");
-const enHref = pfad === "/" ? "/en/" : "/en" + pfad;
+const pfad = seitenPfad(Astro.url);
+const nurDe = nurDeutsch(pfad);
 ---
 <footer class="fuss dunkel">
   <Szene art="strasse" ton="dunkel" />
@@ -20,7 +20,7 @@ const enHref = pfad === "/" ? "/en/" : "/en" + pfad;
       <a href="/datenschutz">Datenschutz</a>
       <a href="/agb">AGB</a>
       <a href="/kontakt">Kontakt</a>
-      {!ohneEn && <a href={enHref} hreflang="en" lang="en" data-sprache>English</a>}
+            {!nurDe && SPRACHEN.map((s) => <a href={sprachPfad(s.c, pfad)} hreflang={s.c} lang={s.c} data-sprache={s.c}>{s.name}</a>)}
     </nav>
   </div>
   <div class="wrap fuss-unten">

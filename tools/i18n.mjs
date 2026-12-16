@@ -1,10 +1,10 @@
-// Englische Version: erzeugt nach "astro build" aus dist/*.html die Seiten unter dist/en/.
-// Texte stehen in src/i18n/en.json (Schlüssel = deutscher Text, Wert = englischer Text, übersetzt mit DeepL).
+// Fremdsprachige Versionen: erzeugt nach "astro build" aus dist/*.html die Seiten unter dist/en/, dist/ru/, dist/tr/.
+// Texte stehen in src/i18n/<code>.json (Schlüssel = deutscher Text, Wert = Übersetzung, erstellt mit DeepL).
 // Was nicht im Wörterbuch steht, bleibt deutsch und wird gemeldet.
 //
 // Aufruf:
-//   node tools/en.mjs            -> dist/en/ erzeugen (im Build)
-//   node tools/en.mjs extract X  -> alle deutschen Texte (noch ohne Übersetzung) nach X (JSON-Liste) schreiben
+//   node tools/i18n.mjs            -> dist/<code>/ erzeugen (im Build)
+//   node tools/i18n.mjs extract X  -> alle deutschen Texte nach X (JSON-Liste) schreiben
 import { readFileSync, writeFileSync, readdirSync, mkdirSync, existsSync, copyFileSync } from "node:fs";
 import { join } from "node:path";
 
@@ -220,7 +220,7 @@ function seiten() {
 }
 
 const pfadZu = (datei) => (datei === "index.html" ? "/" : "/" + datei.replace(/\.html$/, ""));
-const aufEn = (pfad) => (pfad === "/" ? "/en/" : "/en" + pfad);
+const aufSpr = (code, pfad) => (pfad === "/" ? `/${code}/` : `/${code}` + pfad);
 
 function exportiere(ziel) {
   const alle = new Set();
@@ -233,35 +233,50 @@ function exportiere(ziel) {
 }
 
 if (process.argv[2] === "extract") {
-  exportiere(process.argv[3] || "/tmp/en/units.json");
+  exportiere(process.argv[3] || "/tmp/i18n/units.json");
   process.exit(0);
 }
 
+
 // ---------- Bau ----------
-const woerterbuch = JSON.parse(readFileSync("src/i18n/en.json", "utf8"));
-const fehlend = new Map();
-const kaputt = [];
-const hole = (de, ort) => {
-  const en = woerterbuch[de];
-  if (en === undefined) { fehlend.set(de, ort); return null; }
-  return en;
-};
+// Jede Sprache wird nur gebaut, wenn ihr Wörterbuch vorhanden ist.
+const SPRACHEN = [
+  { c: "en", locale: "en_US", cb: "EN", name: "English" },
+  { c: "ru", locale: "ru_RU", cb: "RU", name: "Русский" },
+  { c: "tr", locale: "tr_TR", cb: "TR", name: "Türkçe" },
+].filter((s) => existsSync(`src/i18n/${s.c}.json`));
+
+// Texte, die in jeder Sprache gleich bleiben (Sprachnamen und Kürzel der Sprachwahl).
+const FEST = { English: "English", Русский: "Русский", Türkçe: "Türkçe", Deutsch: "Deutsch", DE: "DE", EN: "EN", RU: "RU", TR: "TR", "<x1/> <x2>DE</x2>": "<x1/> <x2>DE</x2>" };
 
 const seitenListe = seiten();
 const uebersetzt = new Set(seitenListe.map(pfadZu));
+const fehlend = new Map();
+const kaputt = [];
 
-function linkAufEn(href) {
+let AKT = null; // aktuelle Sprache: { c, locale, cb, name, wb, js }
+
+const hole = (de, ort) => {
+  const t = AKT.wb[de];
+  if (t !== undefined) return t;
+  if (FEST[de] !== undefined) return FEST[de];
+  fehlend.set(`${AKT.c}\u0000${de}`, ort);
+  return null;
+};
+
+function linkAufSpr(href) {
   if (!href || !href.startsWith("/") || href.startsWith("//")) return href;
   const m = /^([^?#]*)(.*)$/.exec(href);
   let p = m[1].replace(/\.html$/, "").replace(/\/index$/, "/") || "/";
   if (p.length > 1) p = p.replace(/\/$/, "");
-  if (uebersetzt.has(p) || p === "/") return aufEn(p) + m[2];
+  if (uebersetzt.has(p) || p === "/") return aufSpr(AKT.c, p) + m[2];
   return href;
 }
 
 function bauSeite(datei) {
   const html = readFileSync(join(DIST, datei), "utf8");
   const pfad = pfadZu(datei);
+  const ziel = aufSpr(AKT.c, pfad);
   const tokens = tokenisiere(html);
 
   // 1. Attribute
@@ -269,135 +284,151 @@ function bauSeite(datei) {
     if (tok.k !== "auf") continue;
     for (const [n, w] of attrTexte(tok)) {
       if (!hatBuchstaben(w)) continue;
-      const en = hole(norm(w), datei);
-      if (en !== null) tok.raw = setzeAttr(tok.raw, n, en);
+      const t = hole(norm(w), datei);
+      if (t !== null) tok.raw = setzeAttr(tok.raw, n, t);
     }
   }
 
   // 2. Läufe aus Text und Inline-Tags
-  const ersetzt = new Map(); // tokenindex -> neuer Rohtext
+  const ersetzt = new Map();
   for (const idxs of laeufe(tokens)) {
     const u = bauSchluessel(tokens, idxs);
     if (!u) continue;
-    const en = hole(u.schluessel, datei);
-    if (en === null) continue;
-    if (tagsEinesTexts(en) !== tagsEinesTexts(u.schluessel)) { kaputt.push(`${datei}: Tags passen nicht: ${u.schluessel.slice(0, 70)}`); continue; }
+    const t = hole(u.schluessel, datei);
+    if (t === null) continue;
+    if (tagsEinesTexts(t) !== tagsEinesTexts(u.schluessel)) { kaputt.push(`${AKT.c}/${datei}: Tags passen nicht: ${u.schluessel.slice(0, 70)}`); continue; }
     const raws = new Map(u.platz.filter((p) => !p.zu).map((p) => [p.n, tokens[p.idx].raw]));
     const zus = new Map(u.platz.filter((p) => p.zu).map((p) => [p.n, tokens[p.idx].raw]));
-    const teile = en.split(/(<\/?x\d+\/?>)/);
-    const ausgabe = teile
-      .map((t) => {
-        const mm = /^<(\/?)x(\d+)(\/?)>$/.exec(t);
-        if (!mm) return kodiereText(t);
+    const ausgabe = t
+      .split(/(<\/?x\d+\/?>)/)
+      .map((x) => {
+        const mm = /^<(\/?)x(\d+)(\/?)>$/.exec(x);
+        if (!mm) return kodiereText(x);
         return mm[1] ? zus.get(+mm[2]) : raws.get(+mm[2]);
       })
       .join("");
-    // Erster und letzter Token des gekürzten Laufs: alles dazwischen ersetzen
-    const ersterIdx = u.idxs[u.von];
-    const letzterIdx = u.idxs[u.bis - 1];
     for (let q = u.von; q < u.bis; q++) ersetzt.set(u.idxs[q], q === u.von ? u.lead + ausgabe + u.trail : "");
-    void ersterIdx; void letzterIdx;
   }
 
   // 3. JSON-LD
-  for (let i = 0; i < tokens.length; i++) {
-    const tok = tokens[i];
+  for (const tok of tokens) {
     if (tok.k !== "roh" || !/ld\+json/.test(tok.raw)) continue;
     const m = /^(<script[^>]*>)([\s\S]*)(<\/script>)$/i.exec(tok.raw);
     try {
       const j = walkLd(JSON.parse(m[2]), (s) => {
         if (!(hatBuchstaben(s) && /\s/.test(s))) return s;
-        const en = hole(norm(s), datei + " (JSON-LD)");
-        return en ?? s;
+        return hole(norm(s), datei + " (JSON-LD)") ?? s;
       });
-      const text = JSON.stringify(j, (k, v) => (typeof v === "string" ? v.replace(/https:\/\/betriebsfreund\.de(\/[^"\s]*)?/g, (all, p) => (p === undefined || p === "/" ? SITE + "/en/" : uebersetzt.has(p.replace(/\.html$/, "")) ? SITE + aufEn(p.replace(/\.html$/, "")) : all)) : v));
+      const text = JSON.stringify(j, (k, v) =>
+        typeof v === "string"
+          ? v.replace(/https:\/\/betriebsfreund\.de(\/[^"\s]*)?/g, (all, p) => (p === undefined || p === "/" ? SITE + aufSpr(AKT.c, "/") : uebersetzt.has(p.replace(/\.html$/, "")) ? SITE + aufSpr(AKT.c, p.replace(/\.html$/, "")) : all))
+          : v
+      );
       tok.raw = m[1] + text.replace(/</g, "\\u003c") + m[3];
-    } catch (e) { kaputt.push(`${datei}: JSON-LD`); }
+    } catch (e) { kaputt.push(`${AKT.c}/${datei}: JSON-LD`); }
   }
 
-  // 4. Zusammensetzen mit Anpassungen an Kopf und Links
-  let aus = tokens.map((t, i) => (ersetzt.has(i) ? ersetzt.get(i) : t.raw));
-  let seite = aus.join("");
-  seite = seite.replace(/^(<!DOCTYPE html>\s*<html[^>]*?) lang="de"/i, '$1 lang="en"');
-  seite = seite.replace(/(<meta property="og:locale" content=")de_DE(")/, "$1en_US$2");
-  seite = seite.replace(/(<link rel="canonical" href=")[^"]*(")/, `$1${SITE}${aufEn(pfad)}$2`);
-  seite = seite.replace(/(<meta property="og:url" content=")[^"]*(")/, `$1${SITE}${aufEn(pfad)}$2`);
-  seite = seite.replace(/(<script id="Cookiebot")/, '$1 data-culture="EN"');
+  // 4. Kopf, Links, Sprachwahl
+  let seite = tokens.map((t, i) => (ersetzt.has(i) ? ersetzt.get(i) : t.raw)).join("");
+  seite = seite.replace(/^(<!DOCTYPE html>\s*<html[^>]*?) lang="de"/i, `$1 lang="${AKT.c}"`);
+  seite = seite.replace(/(<meta property="og:locale" content=")de_DE(")/, `$1${AKT.locale}$2`);
+  seite = seite.replace(/(<link rel="canonical" href=")[^"]*(")/, `$1${SITE}${ziel}$2`);
+  seite = seite.replace(/(<meta property="og:url" content=")[^"]*(")/, `$1${SITE}${ziel}$2`);
+  seite = seite.replace(/(<script id="Cookiebot")/, `$1 data-culture="${AKT.cb}"`);
   seite = seite.replace(/<a\b[^>]*>/g, (tag) => {
     const a = attrs(tag).href;
     if (!a) return tag;
-    const neu = linkAufEn(dekodiere(a.wert));
+    const neu = linkAufSpr(dekodiere(a.wert));
     return neu === dekodiere(a.wert) ? tag : setzeAttr(tag, "href", neu);
   });
   seite = seite.replace(/<form\b[^>]*>/g, (tag) => {
     const a = attrs(tag).action;
     if (!a) return tag;
-    const neu = linkAufEn(dekodiere(a.wert));
+    const neu = linkAufSpr(dekodiere(a.wert));
     return neu === dekodiere(a.wert) ? tag : setzeAttr(tag, "action", neu);
   });
-  // Assistent-Daten (JSON im Attribut): Fragen und Antworten übersetzen
-  seite = seite.replace(/data-bot="([^"]*)"/, (m, wert) => {
-    try {
-      const json = JSON.parse(wert.replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&"));
-      const t = (x) => (typeof x === "string" && JS.exact[x] != null ? JS.exact[x] : x);
-      for (const th of json.themen || []) {
-        th.f = t(th.f);
-        th.a = (th.a || []).map(t);
-        (th.links || []).forEach((l) => { l.t = t(l.t); });
-      }
-      json.frist = t(json.frist);
-      const roh = JSON.stringify(json).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-      return `data-bot="${roh}"`;
-    } catch { return m; }
-  });
-  seite = seite.replace("</body>", '<script src="/en-runtime.js" defer></script></body>');
-  // Sprachwahl im Kopf: aktive Sprache und Ziele auf der englischen Seite
+
+  // Assistent-Daten (JSON im Attribut)
+  if (AKT.js) {
+    seite = seite.replace(/data-bot="([^"]*)"/, (m, wert) => {
+      try {
+        const json = JSON.parse(wert.replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&"));
+        const t = (x) => (typeof x === "string" && AKT.js.exact[x] != null ? AKT.js.exact[x] : x);
+        for (const th of json.themen || []) {
+          th.f = t(th.f);
+          th.a = (th.a || []).map(t);
+          (th.links || []).forEach((l) => { l.t = t(l.t); });
+        }
+        json.frist = t(json.frist);
+        const roh = JSON.stringify(json).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+        return `data-bot="${roh}"`;
+      } catch { return m; }
+    });
+    seite = seite.replace("</body>", `<script src="/${AKT.c}-runtime.js" defer></script></body>`);
+  }
+
+  // Sprachwahl im Kopf: immer Deutsch und die aktuelle Sprache
   seite = seite.replace(/(<div class="sprache" data-sprachwahl[^>]*>)([\s\S]*?)(<\/div>)/g, (m, auf, inner, zu) => {
     const svg = (inner.match(/<svg[\s\S]*?<\/svg>/) || [""])[0];
-    return auf.replace(/aria-label="[^"]*"/, 'aria-label="Language"') + svg + `<a href="${pfad}" lang="de" hreflang="de" title="Deutsch">DE</a><a href="${aufEn(pfad)}" lang="en" hreflang="en" aria-current="true" title="English">EN</a>` + zu;
+    const label = hole("Sprache", "Sprachwahl") ?? "Sprache";
+    return (
+      auf.replace(/aria-label="[^"]*"/, `aria-label="${kodiereAttr(label)}"`) +
+      svg +
+      `<a href="${pfad}" lang="de" hreflang="de" title="Deutsch">DE</a>` +
+      `<a href="${ziel}" lang="${AKT.c}" hreflang="${AKT.c}" aria-current="true" title="${kodiereAttr(AKT.name)}">${AKT.c.toUpperCase()}</a>` +
+      zu
+    );
   });
-  // Sprachumschalter: zeigt auf die deutsche Seite
-  seite = seite.replace(/<a\b[^>]*data-sprache[^>]*>[\s\S]*?<\/a>/g, (tag) => {
-    const a = attrs(tag.match(/^<a\b[^>]*>/)[0]);
-    void a;
-    return tag.replace(/href="[^"]*"/, `href="${pfad}"`).replace(/hreflang="[^"]*"/, 'hreflang="de"').replace(/(?<![a-z])lang="[^"]*"/, 'lang="de"').replace(/>[^<]*<\/a>$/, ">Deutsch</a>");
+
+  // Sprachliste in der Fußzeile: die eigene Sprache wird zum Rückweg nach Deutsch
+  seite = seite.replace(/<a\b[^>]*data-sprache="([a-z]{2})"[^>]*>[\s\S]*?<\/a>/g, (tag, code) => {
+    if (code !== AKT.c) return tag;
+    return tag
+      .replace(/href="[^"]*"/, `href="${pfad}"`)
+      .replace(/hreflang="[^"]*"/, 'hreflang="de"')
+      .replace(/ lang="[^"]*"/, ' lang="de"')
+      .replace(/>[^<]*<\/a>$/, ">Deutsch</a>");
   });
   return seite;
 }
 
 function hreflangs(pfad) {
   const de = SITE + (pfad === "/" ? "/" : pfad);
-  const en = SITE + aufEn(pfad);
-  return `<link rel="alternate" hreflang="de" href="${de}"><link rel="alternate" hreflang="en" href="${en}"><link rel="alternate" hreflang="x-default" href="${de}">`;
+  let out = `<link rel="alternate" hreflang="de" href="${de}">`;
+  for (const s of SPRACHEN) out += `<link rel="alternate" hreflang="${s.c}" href="${SITE}${aufSpr(s.c, pfad)}">`;
+  return out + `<link rel="alternate" hreflang="x-default" href="${de}">`;
 }
 
-const JS = existsSync("src/i18n/en-js.json") ? JSON.parse(readFileSync("src/i18n/en-js.json", "utf8")) : { exact: {}, pattern: {}, tage: {} };
-if (existsSync("tools/en-runtime.js")) writeFileSync(join(DIST, "en-runtime.js"), readFileSync("tools/en-runtime.js", "utf8").replace("__DICT__", JSON.stringify(JS)));
-if (!existsSync("src/i18n/en.json")) { console.error("src/i18n/en.json fehlt"); process.exit(1); }
-mkdirSync(join(DIST, "en"), { recursive: true });
+if (!SPRACHEN.length) { console.log("Keine Wörterbücher in src/i18n gefunden, nichts zu tun."); process.exit(0); }
+
+// Gegenstücke in die deutschen Seiten
 for (const datei of seitenListe) {
-  const pfad = pfadZu(datei);
-  const en = bauSeite(datei).replace("</head>", hreflangs(pfad) + "</head>");
-  writeFileSync(join(DIST, "en", datei), en);
-  // deutsche Seite bekommt die Gegenstücke ebenfalls
-  const dePfad = join(DIST, datei);
-  const de = readFileSync(dePfad, "utf8");
-  if (!de.includes('hreflang="en"')) writeFileSync(dePfad, de.replace("</head>", hreflangs(pfad) + "</head>"));
+  const p = join(DIST, datei);
+  const de = readFileSync(p, "utf8");
+  if (!de.includes('rel="alternate"')) writeFileSync(p, de.replace("</head>", hreflangs(pfadZu(datei)) + "</head>"));
+}
+
+for (const s of SPRACHEN) {
+  AKT = { ...s, wb: JSON.parse(readFileSync(`src/i18n/${s.c}.json`, "utf8")), js: existsSync(`src/i18n/${s.c}-js.json`) ? JSON.parse(readFileSync(`src/i18n/${s.c}-js.json`, "utf8")) : null };
+  mkdirSync(join(DIST, s.c), { recursive: true });
+  if (AKT.js) writeFileSync(join(DIST, `${s.c}-runtime.js`), readFileSync("tools/runtime.js", "utf8").replace("__DICT__", JSON.stringify(AKT.js)));
+  for (const datei of seitenListe) writeFileSync(join(DIST, s.c, datei), bauSeite(datei).replace("</head>", hreflangs(pfadZu(datei)) + "</head>"));
 }
 
 // Sitemap ergänzen
 const smPfad = join(DIST, "sitemap-0.xml");
 if (existsSync(smPfad)) {
   let sm = readFileSync(smPfad, "utf8");
-  const neue = seitenListe
-    .filter((d) => !/danke|404/.test(d))
-    .map((d) => `<url><loc>${SITE}${aufEn(pfadZu(d))}</loc></url>`)
-    .join("");
-  if (!sm.includes("/en/")) sm = sm.replace("</urlset>", neue + "</urlset>");
+  for (const s of SPRACHEN) {
+    if (sm.includes(`/${s.c}/`)) continue;
+    const neue = seitenListe.filter((d) => !/danke|404/.test(d)).map((d) => `<url><loc>${SITE}${aufSpr(s.c, pfadZu(d))}</loc></url>`).join("");
+    sm = sm.replace("</urlset>", neue + "</urlset>");
+  }
   writeFileSync(smPfad, sm);
 }
 
-console.log(`Englisch: ${seitenListe.length} Seiten erzeugt, ${fehlend.size} Texte ohne Übersetzung, ${kaputt.length} Fehler`);
-if (fehlend.size) { for (const [k, v] of [...fehlend].slice(0, 15)) console.warn(`  fehlt (${v}): ${k.slice(0, 90)}`); }
-kaputt.slice(0, 15).forEach((x) => console.warn("  " + x));
-if (process.env.EN_STRENG && (fehlend.size || kaputt.length)) process.exit(1);
+const je = SPRACHEN.map((s) => s.c.toUpperCase()).join(", ");
+console.log(`Sprachen ${je}: je ${seitenListe.length} Seiten, ${fehlend.size} Texte ohne Übersetzung, ${kaputt.length} Fehler`);
+if (fehlend.size) for (const [k, v] of [...fehlend].slice(0, 20)) console.warn(`  fehlt [${k.split("\u0000")[0]}] (${v}): ${k.split("\u0000")[1].slice(0, 80)}`);
+kaputt.slice(0, 20).forEach((x) => console.warn("  " + x));
+if (process.env.I18N_STRENG && (fehlend.size || kaputt.length)) process.exit(1);

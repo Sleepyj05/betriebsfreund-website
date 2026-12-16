@@ -237,5 +237,6 @@
 "Fr": "Fri",
 "Sa": "Sat",
 "So": "Sun"
-}
+},
+"datum": "us"
 }

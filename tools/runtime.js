@@ -1,8 +1,8 @@
-/* Übersetzt auf den englischen Seiten Texte, die per JavaScript entstehen (Demo, Assistent, Wörter-Hero).
+/* Übersetzt auf den fremdsprachigen Seiten Texte, die per JavaScript entstehen (Demo, Assistent, Wörter-Hero).
    Wörterbuch (von DeepL übersetzt) wird beim Build eingesetzt. */
 (function () {
   var D = __DICT__;
-  var exact = D.exact, tage = D.tage, pats = [];
+  var exact = D.exact, tage = D.tage || {}, pats = [];
   Object.keys(D.pattern).forEach(function (k) {
     var re = "^" + k.replace(/[.*+?^$()|[\]\\]/g, "\\$&").replace(/\{(\d+)\}/g, "(.+?)") + "$";
     var idx = []; k.replace(/\{(\d+)\}/g, function (m, n) { idx.push(+n); return m; });
@@ -29,7 +29,8 @@
     return f !== n ? f : null;
   }
   function fallback(s) {
-    return s.replace(TAG, function (x) { return tage[x] || x; }).replace(DATE, "$2/$1");
+    s = s.replace(TAG, function (x) { return tage[x] || x; });
+    return D.datum === "us" ? s.replace(DATE, "$2/$1") : s;
   }
   var skip = { SCRIPT: 1, STYLE: 1, TEXTAREA: 1, NOSCRIPT: 1 };
   function doText(node) {
