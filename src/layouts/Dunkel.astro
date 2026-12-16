@@ -1,5 +1,6 @@
 ---
 import WaIcon from "../components/WaIcon.astro";
+import Sprache from "../components/Sprache.astro";
 import Assistent from "../components/Assistent.astro";
 import Intro from "../components/Intro.astro";
 // Dunkles Grundgerüst für die neue Startseite: SEO, selbst gehostete Schrift, Animationen (Motion + Lenis).
@@ -67,6 +68,7 @@ const krümel = startseite ? null : {
           <a href="/#demo">Demo</a><a href="/funktionen">Funktionen</a><a href="/rechner">Rechner</a><a href="/preise">Preise</a><a href="/fragen">Fragen</a>
         </nav>
         <a class="btn klein" data-magnet href="/kontakt" aria-label="Demo anfragen"><span>Demo<span class="kopf-lang"> anfragen</span></span></a>
+        <Sprache />
         <button type="button" class="menue-knopf" id="menue-knopf" aria-label="Menü öffnen" aria-expanded="false" aria-controls="menue"><span></span><span></span><span></span></button>
       </div>
       <nav class="menue" id="menue" aria-label="Menü" hidden>
@@ -107,7 +109,7 @@ const krümel = startseite ? null : {
         </nav>
         <nav aria-label="Rechtliches" class="fuss-recht">
           <h2>Rechtliches</h2>
-          <ul><li><a href="/impressum">Impressum</a></li><li><a href="/datenschutz">Datenschutz</a></li><li><a href="/agb">AGB</a></li></ul>
+          <ul><li><a href="/impressum">Impressum</a></li><li><a href="/datenschutz">Datenschutz</a></li><li><a href="/agb">AGB</a></li>{!["/datenschutz","/agb","/impressum"].includes(sauber.replace(/\/$/,"")) && <li><a href={sauber === "/" ? "/en/" : "/en" + sauber.replace(/\/$/,"")} hreflang="en" lang="en" data-sprache>English</a></li>}</ul>
         </nav>
       </div>
       <div class="wrap fuss-unten"><p>© {new Date().getFullYear()} {marke.name} · {kontakt.ort}</p></div>
