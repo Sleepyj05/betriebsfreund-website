@@ -335,6 +335,11 @@ function bauSeite(datei) {
     const neu = linkAufEn(dekodiere(a.wert));
     return neu === dekodiere(a.wert) ? tag : setzeAttr(tag, "action", neu);
   });
+  // Sprachwahl im Kopf: aktive Sprache und Ziele auf der englischen Seite
+  seite = seite.replace(/(<div class="sprache" data-sprachwahl[^>]*>)([\s\S]*?)(<\/div>)/g, (m, auf, inner, zu) => {
+    const svg = (inner.match(/<svg[\s\S]*?<\/svg>/) || [""])[0];
+    return auf.replace(/aria-label="[^"]*"/, 'aria-label="Language"') + svg + `<a href="${pfad}" lang="de" hreflang="de" title="Deutsch">DE</a><a href="${aufEn(pfad)}" lang="en" hreflang="en" aria-current="true" title="English">EN</a>` + zu;
+  });
   // Sprachumschalter: zeigt auf die deutsche Seite
   seite = seite.replace(/<a\b[^>]*data-sprache[^>]*>[\s\S]*?<\/a>/g, (tag) => {
     const a = attrs(tag.match(/^<a\b[^>]*>/)[0]);

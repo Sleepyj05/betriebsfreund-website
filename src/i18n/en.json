@@ -693,5 +693,10 @@
 "Urlaub im Dienstplan planen: Anspruch, Antrag, Engpass": "Planning vacation time on a shift schedule: eligibility, request, shortage",
 "Urlaub im Dienstplan": "Vacation in the shift schedule",
 "Genau so einfach ist es.": "It’s really that simple.",
-"English": "English"
+"English": "English",
+"DE": "DE",
+"EN": "EN",
+"Sprache": "Language",
+"Deutsch": "Deutsch",
+"<x1/> <x2>DE</x2>": "<x1/> <x2>DE</x2>"
 }
