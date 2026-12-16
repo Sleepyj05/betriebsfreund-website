@@ -335,6 +335,22 @@ function bauSeite(datei) {
     const neu = linkAufEn(dekodiere(a.wert));
     return neu === dekodiere(a.wert) ? tag : setzeAttr(tag, "action", neu);
   });
+  // Assistent-Daten (JSON im Attribut): Fragen und Antworten übersetzen
+  seite = seite.replace(/data-bot="([^"]*)"/, (m, wert) => {
+    try {
+      const json = JSON.parse(wert.replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&"));
+      const t = (x) => (typeof x === "string" && JS.exact[x] != null ? JS.exact[x] : x);
+      for (const th of json.themen || []) {
+        th.f = t(th.f);
+        th.a = (th.a || []).map(t);
+        (th.links || []).forEach((l) => { l.t = t(l.t); });
+      }
+      json.frist = t(json.frist);
+      const roh = JSON.stringify(json).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+      return `data-bot="${roh}"`;
+    } catch { return m; }
+  });
+  seite = seite.replace("</body>", '<script src="/en-runtime.js" defer></script></body>');
   // Sprachwahl im Kopf: aktive Sprache und Ziele auf der englischen Seite
   seite = seite.replace(/(<div class="sprache" data-sprachwahl[^>]*>)([\s\S]*?)(<\/div>)/g, (m, auf, inner, zu) => {
     const svg = (inner.match(/<svg[\s\S]*?<\/svg>/) || [""])[0];
@@ -355,6 +371,8 @@ function hreflangs(pfad) {
   return `<link rel="alternate" hreflang="de" href="${de}"><link rel="alternate" hreflang="en" href="${en}"><link rel="alternate" hreflang="x-default" href="${de}">`;
 }
 
+const JS = existsSync("src/i18n/en-js.json") ? JSON.parse(readFileSync("src/i18n/en-js.json", "utf8")) : { exact: {}, pattern: {}, tage: {} };
+if (existsSync("tools/en-runtime.js")) writeFileSync(join(DIST, "en-runtime.js"), readFileSync("tools/en-runtime.js", "utf8").replace("__DICT__", JSON.stringify(JS)));
 if (!existsSync("src/i18n/en.json")) { console.error("src/i18n/en.json fehlt"); process.exit(1); }
 mkdirSync(join(DIST, "en"), { recursive: true });
 for (const datei of seitenListe) {
