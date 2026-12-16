@@ -1,6 +1,7 @@
 ---
 import WaIcon from "../components/WaIcon.astro";
 import Sprache from "../components/Sprache.astro";
+import { SPRACHEN, nurDeutsch, sprachPfad } from "../i18n/sprachen";
 import Assistent from "../components/Assistent.astro";
 import Intro from "../components/Intro.astro";
 // Dunkles Grundgerüst für die neue Startseite: SEO, selbst gehostete Schrift, Animationen (Motion + Lenis).
@@ -109,7 +110,7 @@ const krümel = startseite ? null : {
         </nav>
         <nav aria-label="Rechtliches" class="fuss-recht">
           <h2>Rechtliches</h2>
-          <ul><li><a href="/impressum">Impressum</a></li><li><a href="/datenschutz">Datenschutz</a></li><li><a href="/agb">AGB</a></li>{!["/datenschutz","/agb","/impressum"].includes(sauber.replace(/\/$/,"")) && <li><a href={sauber === "/" ? "/en/" : "/en" + sauber.replace(/\/$/,"")} hreflang="en" lang="en" data-sprache>English</a></li>}</ul>
+          <ul><li><a href="/impressum">Impressum</a></li><li><a href="/datenschutz">Datenschutz</a></li><li><a href="/agb">AGB</a></li>{!nurDeutsch(sauber) && SPRACHEN.map((sp) => <li><a href={sprachPfad(sp.c, sauber)} hreflang={sp.c} lang={sp.c} data-sprache={sp.c}>{sp.name}</a></li>)}</ul>
         </nav>
       </div>
       <div class="wrap fuss-unten"><p>© {new Date().getFullYear()} {marke.name} · {kontakt.ort}</p></div>
