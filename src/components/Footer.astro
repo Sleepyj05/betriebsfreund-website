@@ -19,6 +19,7 @@ const nurDe = nurDeutsch(pfad);
       <a href="/impressum">Impressum</a>
       <a href="/datenschutz">Datenschutz</a>
       <a href="/agb">AGB</a>
+      <a href="/ratgeber">Ratgeber</a>
       <a href="/ueber-uns">Über uns</a>
       <a href="/kontakt">Kontakt</a>
             {!nurDe && SPRACHEN.map((s) => <a href={sprachPfad(s.c, pfad)} hreflang={s.c} lang={s.c} data-sprache={s.c}>{s.name}</a>)}
