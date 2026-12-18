@@ -1,7 +1,7 @@
 ---
 // Eigene Seite: Preise mit Mitarbeiter-Regler (von der Startseite ausgelagert).
 import Dunkel from "../layouts/Dunkel.astro";
-import { preise, steuerHinweis, kontakt, telHref } from "../config";
+import { preise, steuerHinweis, kontakt, telHref, produkt } from "../config";
 const titel = "Dienstplan-App Preise: ab 5 € pro Mitarbeiter | Betriebsfreund";
 const J = true;
 const vergleich = [
@@ -31,9 +31,22 @@ const vergleich = [
     { l: "Neue Wünsche zuerst", sub: "Sie sagen mir, was fehlt", basis: false, premium: J },
   ] },
 ];
+// Statische Preisübersicht (reiner HTML-Text, ohne JavaScript lesbar): Werte kommen aus src/config.ts.
+const n10 = 10;
+const eur = (n: number) => n.toLocaleString("de-DE", { minimumFractionDigits: Number.isInteger(n) ? 0 : 2, maximumFractionDigits: 2 }) + " €";
+const eurFein = (n: number) => n.toLocaleString("de-DE", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " €";
+const zeilen = preise.pakete.map((p) => {
+  const reg = p.modell.grund + p.modell.proMitarbeiter * n10;
+  return { name: p.name, proMa: eur(p.modell.proMitarbeiter), normal: eur(reg), angebot: eurFein(reg * p.modell.angebotFaktor) };
+});
+const standText = new Date(preise.stand + "T12:00:00+01:00").toLocaleDateString("de-DE", { day: "numeric", month: "long", year: "numeric", timeZone: "Europe/Berlin" });
+const angebotBis = new Date(preise.gruender.bis).toLocaleDateString("de-DE", { day: "numeric", month: "long", year: "numeric", timeZone: "Europe/Berlin" });
+const schema = [{ "@context": "https://schema.org", "@type": "SoftwareApplication", name: produkt.name, applicationCategory: "BusinessApplication", operatingSystem: "Web",
+  offers: preise.pakete.map((p) => ({ "@type": "Offer", name: p.name, priceCurrency: "EUR", priceSpecification: { "@type": "UnitPriceSpecification", price: p.modell.proMitarbeiter, priceCurrency: "EUR", unitText: "Mitarbeiter und Monat", referenceQuantity: { "@type": "QuantitativeValue", value: 1, unitCode: "MON" } } })) }];
 const beschreibung = "Dienstplan-App aus Köln: Basis 5 € pro Mitarbeiter und Monat, Premium 9 € mit laufender Hilfe. Monatlich kündbar, ohne Mindestlaufzeit, persönliche Einrichtung.";
 ---
 <Dunkel titel={titel} beschreibung={beschreibung}>
+  <script type="application/ld+json" set:html={JSON.stringify(schema)} />
   <section class="hero kurz" aria-labelledby="h1">
     <div class="orb a"></div><div class="gitter"></div>
     <div class="wrap">
@@ -79,6 +92,20 @@ const beschreibung = "Dienstplan-App aus Köln: Basis 5 € pro Mitarbeiter und 
       </div>
       <div class="pt-mehr reveal" id="p-mehr"><b id="p-df"></b><span id="p-dt"></span></div>
       <p class="fussnote reveal">{preise.zusatz}. {steuerHinweis[preise.steuer]}</p>
+    </div>
+  </section>
+  <section class="sektion" aria-labelledby="ueberblick-t">
+    <div class="wrap">
+      <h2 id="ueberblick-t" class="reveal">Preise im Überblick</h2>
+      <p class="lead reveal">Basis kostet {zeilen[0].proMa} pro Mitarbeiter und Monat, Premium {zeilen[1].proMa}. Beide Pakete sind monatlich kündbar, ohne Mindestlaufzeit. Stand: <time datetime={preise.stand}>{standText}</time>.</p>
+      <div class="tabelle-scroll reveal" style="overflow-x:auto">
+        <table class="p-tab" style="width:100%;border-collapse:collapse;min-width:520px">
+          <caption style="text-align:left;padding:0 0 10px;color:var(--leise)">Beispiel für {n10} Mitarbeiter, Preise pro Monat</caption>
+          <thead><tr><th scope="col" style="text-align:left;padding:10px">Paket</th><th scope="col" style="text-align:left;padding:10px">Pro Mitarbeiter</th><th scope="col" style="text-align:left;padding:10px">Normalpreis bei {n10} Mitarbeitern</th><th scope="col" style="text-align:left;padding:10px">Angebot bis {angebotBis}</th></tr></thead>
+          <tbody>{zeilen.map((z) => <tr style="border-top:1px solid var(--linie)"><th scope="row" style="text-align:left;padding:10px">{z.name}</th><td style="padding:10px">{z.proMa}</td><td style="padding:10px">{z.normal}</td><td style="padding:10px">{z.angebot}</td></tr>)}</tbody>
+        </table>
+      </div>
+      <p class="fussnote reveal">Keine Grundgebühr, kein Aufpreis pro Funktion. {steuerHinweis[preise.steuer]} Das Angebot gilt bis {angebotBis}, danach zählt der Normalpreis.</p>
     </div>
   </section>
   <section class="sektion" aria-label="Nächster Schritt">

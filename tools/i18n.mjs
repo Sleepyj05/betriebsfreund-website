@@ -429,6 +429,7 @@ if (existsSync(smPfad)) {
 
 const je = SPRACHEN.map((s) => s.c.toUpperCase()).join(", ");
 console.log(`Sprachen ${je}: je ${seitenListe.length} Seiten, ${fehlend.size} Texte ohne Übersetzung, ${kaputt.length} Fehler`);
+if (process.env.I18N_FEHLT) writeFileSync(process.env.I18N_FEHLT, JSON.stringify([...new Set([...fehlend.keys()].map((k) => k.split("\u0000")[1]))], null, 1)); // alle fehlenden deutschen Texte (für DeepL)
 if (fehlend.size) for (const [k, v] of [...fehlend].slice(0, 20)) console.warn(`  fehlt [${k.split("\u0000")[0]}] (${v}): ${k.split("\u0000")[1].slice(0, 80)}`);
 kaputt.slice(0, 20).forEach((x) => console.warn("  " + x));
 if (process.env.I18N_STRENG && (fehlend.size || kaputt.length)) process.exit(1);

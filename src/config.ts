@@ -52,6 +52,8 @@ export const kontakt = {
 export const demoUrl = ""; // bewusst leer: kein öffentlicher Link zur echten App auf der Website (Demo nur auf Anfrage)
 
 export const preise = {
+  /** Stand der Preisangaben (ISO-Datum). Bei jeder Preisänderung hier anpassen. Steht sichtbar auf der Preisseite. */
+  stand: "2026-12-19",
   /** Aktion für ALLE Pakete. Nach "bis" blendet sich das Angebot automatisch aus (echter Countdown, kein Neustart). */
   gruender: {
     zeitraum: "Dezember",

@@ -1,0 +1,54 @@
+---
+// Eigene Seite: wer hinter Betriebsfreund steckt. Nur Angaben, die auch im Impressum, in der Config oder auf den anderen Seiten stehen.
+import Dunkel from "../layouts/Dunkel.astro";
+import { marke, produkt, kontakt, telHref, whatsappHref, mailHref, seite } from "../config";
+const titel = "Über uns: Wer steckt hinter Betriebsfreund? | Betriebsfreund";
+const beschreibung = "Betriebsfreund ist die Dienstplan-App von Daniel Odman aus Köln. Wer dahintersteckt, was die App kann, was nicht, und wie Sie ihn erreichen.";
+const schema = [
+  { "@context": "https://schema.org", "@type": "AboutPage", name: "Über Betriebsfreund", url: new URL("/ueber-uns", seite.url).href,
+    mainEntity: { "@type": ["Organization", "LocalBusiness"], name: marke.name, url: seite.url, telephone: kontakt.telefon, email: kontakt.email,
+      address: { "@type": "PostalAddress", streetAddress: kontakt.anschrift.split(", ")[0], postalCode: "50765", addressLocality: kontakt.ort, addressCountry: "DE" },
+      areaServed: [kontakt.ort, "Nordrhein-Westfalen"], description: marke.satz,
+      founder: { "@type": "Person", name: `${kontakt.vorname} Odman`, jobTitle: "Gründer und Inhaber", address: { "@type": "PostalAddress", addressLocality: kontakt.ort, addressCountry: "DE" } } } },
+];
+---
+<Dunkel titel={titel} beschreibung={beschreibung}>
+  <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+  <section class="hero kurz" aria-labelledby="h1">
+    <div class="orb a"></div><div class="gitter"></div>
+    <div class="wrap">
+      <span class="kicker">Über uns</span>
+      <h1 id="h1" style="font-size:clamp(2.2rem,6vw,3.8rem)">Wer steckt hinter <span class="grad">{marke.name}?</span></h1>
+      <p class="lead">Hinter {marke.name} steckt {kontakt.vorname} Odman, Gründer und Inhaber aus {kontakt.ort}. Sie sprechen mit dem, der die App gebaut hat.</p>
+    </div>
+  </section>
+  <section class="sektion" style="padding-top:0">
+    <div class="wrap" style="max-width:760px">
+      <h2 class="reveal">Was {marke.name} ist</h2>
+      <p class="reveal">{marke.satz}</p>
+      <p class="reveal">{produkt.name} ist für Betriebe mit Schichten gebaut: Gastronomie, Einzelhandel, Friseure, Bäckereien und ähnliche Betriebe in Köln, der Umgebung und ganz NRW. Das Team sieht den Plan am Handy, meldet sich ohne Diagnose krank, beantragt Urlaub und tauscht Schichten. Sie geben mit einem Tipp frei.</p>
+
+      <h2 class="reveal">So arbeite ich</h2>
+      <ul class="reveal">
+        <li>Ich richte die App persönlich für Ihren Betrieb ein, meist noch am selben Tag.</li>
+        <li>Sie erreichen mich per Telefon, WhatsApp oder Video, auf Wunsch komme ich vor Ort in {kontakt.ort} und Umgebung.</li>
+        <li>Die Daten liegen auf Servern in Frankfurt am Main, einen Auftragsverarbeitungsvertrag bekommen Sie dazu.</li>
+        <li>Monatlich kündbar, keine Mindestlaufzeit. Plan und Teamdaten lassen sich als Tabelle exportieren.</li>
+      </ul>
+
+      <h2 class="reveal">Was die App nicht kann</h2>
+      <ul class="reveal">
+        <li>Keine Anbindung an Kasse, Lohn oder DATEV. Der Export ist eine Tabelle.</li>
+        <li>Kein Terminbuch für Kundentermine. {produkt.name} plant Ihr Team, nicht Ihre Kunden.</li>
+        <li>Die Warnungen zu Ruhezeit, Pausen und Minijob-Grenze sind ein Hinweis und keine Rechtsberatung.</li>
+      </ul>
+
+      <h2 class="reveal">Angaben zum Anbieter</h2>
+      <p class="reveal">{marke.name}, Inhaber {kontakt.vorname} Odman (Einzelunternehmen), {kontakt.anschrift}. Als Kleinunternehmer nach § 19 UStG wird keine Umsatzsteuer berechnet. Alle Pflichtangaben stehen im <a href="/impressum">Impressum</a>.</p>
+
+      <h2 class="reveal">Kontakt</h2>
+      <p class="reveal">Telefon: <a href={telHref}>{kontakt.telefon}</a><br />E-Mail: <a href={mailHref}>{kontakt.email}</a><br />Ich antworte {kontakt.antwortFrist}.</p>
+      <p class="reveal" style="display:flex;flex-wrap:wrap;gap:12px;align-items:center"><a class="btn" href="/kontakt">Demo anfragen</a><a class="btn leer" href={whatsappHref}>WhatsApp schreiben</a></p>
+    </div>
+  </section>
+</Dunkel>
