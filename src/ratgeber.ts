@@ -123,4 +123,52 @@ export const ratgeber: Ratgeber[] = [
     ],
     quellen: [{ t: "Bundesurlaubsgesetz (BUrlG)", url: "https://www.gesetze-im-internet.de/burlg/" }],
   },
+  {
+    slug: "krankmeldung-dienstplan",
+    titel: "Krankmeldung im Betrieb: Was gilt, was Sie verlangen dürfen | Betriebsfreund",
+    beschreibung: "Krankmeldung im Betrieb: unverzügliche Mitteilung, Attest nach drei Kalendertagen, früher verlangbar, eAU-Abruf bei der Krankenkasse (§ 5 EntgFG). Stand Dezember 2026.",
+    kicker: "Ratgeber Krankmeldung",
+    h1: "Krankmeldung im Betrieb: Was gilt und was Sie verlangen dürfen",
+    lead: "Wer krank ist, muss es dem Arbeitgeber unverzüglich sagen und die voraussichtliche Dauer nennen (§ 5 Abs. 1 EntgFG). Hier steht, was das für Ihren Dienstplan heißt, was Sie verlangen dürfen und was sich 2027 ändern könnte.",
+    kurz: "Ersatz bei Krankheit",
+    brotkrumen: "Krankmeldung im Betrieb",
+    stand: "2026-12-19",
+    abschnitte: [
+      { h2: "Die Regel in drei Sätzen", text: [
+        "Der Mitarbeiter muss <strong>unverzüglich</strong> mitteilen, dass er arbeitsunfähig ist und wie lange es voraussichtlich dauert. Das steht in § 5 Abs. 1 Satz 1 des Entgeltfortzahlungsgesetzes (EntgFG).",
+        "Dauert die Krankheit <strong>länger als drei Kalendertage</strong>, muss spätestens am folgenden Arbeitstag eine ärztliche Bescheinigung vorliegen. Sie dürfen die Bescheinigung auch früher verlangen, zum Beispiel schon ab dem ersten Tag.",
+        "Dauert die Krankheit länger als bescheinigt, ist eine neue Bescheinigung fällig.",
+        "Es ist ein Überblick, keine Rechtsberatung. Arbeitsvertrag und Tarifvertrag können zusätzliche Regeln enthalten." ] },
+      { h2: "Was der Mitarbeiter nennen muss und was nicht", text: [
+        "Das Gesetz verlangt zwei Angaben: dass er arbeitsunfähig ist und die voraussichtliche Dauer. Von einer Diagnose steht dort nichts, Sie brauchen sie für den Dienstplan auch nicht.",
+        "Die Meldung kann auch eine andere Person übernehmen, etwa ein Angehöriger. Wichtig ist, dass Sie sie schnell erreicht. Eine feste Form schreibt das Gesetz nicht vor. Legen Sie deshalb im Betrieb einen Weg fest, den alle kennen." ] },
+      { h2: "Früh genug erfahren: Beispiel Frühschicht", beispiel: { titel: "Beispiel: Frühschicht ab 06:00 Uhr", zeilen: [
+        "Meldet sich der Mitarbeiter um 05:30 Uhr, haben Sie 30 Minuten, um Ersatz zu finden.",
+        "Meldet er sich am Vorabend, bleibt Zeit für eine Anfrage an Kollegen, die frei sind.",
+        "Beim Ersatz prüfen Sie wieder die <strong>Ruhezeit von 11 Stunden</strong>: Wer bis 23:00 Uhr gearbeitet hat, kann frühestens um 10:00 Uhr wieder anfangen." ] },
+        text: ["Eine Frist wie „bis 6 Uhr“ ist keine gesetzliche Vorgabe, sondern Ihre Betriebsregel. Das Gesetz sagt nur „unverzüglich“, also ohne schuldhaftes Zögern."] },
+      { h2: "Die elektronische Bescheinigung (eAU)", text: [
+        "Bei gesetzlich Krankenversicherten stellt der Arzt die Bescheinigung elektronisch aus und schickt sie an die Krankenkasse. Sie als Arbeitgeber rufen die Daten dort ab, statt einen Zettel zu bekommen.",
+        "Die Meldepflicht des Mitarbeiters bleibt trotzdem bestehen. Sie müssen ja erst einmal wissen, dass und wie lange er fehlt, um den Abruf zu machen.",
+        "Rufen Sie nicht am selben Tag ab: Die Daten kommen zeitversetzt bei der Krankenkasse an, ein zu früher Abruf liefert noch kein Ergebnis." ] },
+      { h2: "Was sich 2027 ändern könnte", text: [
+        "CDU, CSU und SPD haben sich im Juli 2026 darauf verständigt, die Attestpflicht auf den ersten Krankheitstag vorzuziehen und die telefonische Krankschreibung abzuschaffen.",
+        "<strong>Stand Dezember 2026: Das ist kein beschlossenes Gesetz.</strong> Die Bundesregierung hat bislang keinen verbindlichen Starttermin bestätigt, auch den 1. Januar 2027 nicht. Bis zu einem Beschluss gilt die Regel oben.",
+        "Schauen Sie vor einer Änderung Ihrer Betriebsregeln in den aktuellen Gesetzestext." ] },
+      { h2: "Wie die App dabei hilft", text: [
+        "Bei Betriebsfreund melden sich Mitarbeiter in der App krank, ohne eine Diagnose zu nennen. Sie sehen die Meldung sofort und die App schlägt Kollegen vor, die frei sind, passend qualifiziert sind und genug Ruhezeit haben. Die Meldung ersetzt nicht die Bescheinigung, wenn Sie eine verlangen, und die Verantwortung für den Plan bleibt beim Arbeitgeber."] },
+    ],
+    fragen: [
+      { f: "Ab wann braucht ein Mitarbeiter ein Attest?", a: "Nach dem Gesetz, wenn die Krankheit länger als drei Kalendertage dauert, dann spätestens am folgenden Arbeitstag (§ 5 Abs. 1 EntgFG). Der Arbeitgeber darf das Attest auch früher verlangen, zum Beispiel schon am ersten Tag." },
+      { f: "Muss der Mitarbeiter die Diagnose nennen?", a: "Nein. Das Gesetz verlangt nur die Mitteilung der Arbeitsunfähigkeit und ihrer voraussichtlichen Dauer." },
+      { f: "Wie melde ich mich krank, wenn es eine eAU gibt?", a: "Der Mitarbeiter muss sich trotzdem selbst beim Arbeitgeber melden. Die elektronische Bescheinigung ersetzt nur den Zettel, nicht die Mitteilung." },
+      { f: "Kommt die Attestpflicht ab dem ersten Tag 2027?", a: "Sie ist politisch angekündigt, nach den Quellen von Ende Oktober 2026 aber weder beschlossen noch mit einem bestätigten Starttermin versehen. Maßgeblich ist, was im Bundesgesetzblatt steht." },
+    ],
+    quellen: [
+      { t: "§ 5 Entgeltfortzahlungsgesetz (EntgFG)", url: "https://www.gesetze-im-internet.de/entgfg/__5.html" },
+      { t: "IHK Gera: Arbeitsunfähigkeit richtig beurteilen (eAU-Abruf)", url: "https://www.ihk.de/gera/recht-und-steuern/fokust-krank-im-arbeitsverhaeltnis/krankschreibung-und-teilkrankschreibung-7210130" },
+      { t: "AOK: eAU, die elektronische AU-Bescheinigung (Arbeitgeber)", url: "https://www.aok.de/fk/sozialversicherung/entgeltfortzahlung-und-ausgleichsverfahren/eau-die-elektronische-au-bescheinigung/" },
+      { t: "Stuttgarter Zeitung: Krankmeldung ab dem 1. Tag, Stand der Reform", url: "https://www.stuttgarter-zeitung.de/wirtschaft/krankmeldung-ab-dem-1-tag-gilt-die-neue-pflicht-ab-dem-01012027-79637680.html" },
+    ],
+  },
 ];
