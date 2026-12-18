@@ -2,5 +2,23 @@ User-agent: *
 Allow: /
 Disallow: /danke
 
+# Such- und Abruf-Bots von KI-Assistenten ausdrücklich erlaubt (Training ist hier nicht eingeschränkt).
+User-agent: OAI-SearchBot
+Allow: /
+User-agent: ChatGPT-User
+Allow: /
+User-agent: Claude-SearchBot
+Allow: /
+User-agent: Claude-User
+Allow: /
+User-agent: PerplexityBot
+Allow: /
+User-agent: Perplexity-User
+Allow: /
+User-agent: Googlebot
+Allow: /
+User-agent: Bingbot
+Allow: /
+
 # Adresse beim Domain-Wechsel anpassen
 Sitemap: https://betriebsfreund.de/sitemap-index.xml
