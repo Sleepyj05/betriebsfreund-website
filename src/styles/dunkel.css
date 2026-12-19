@@ -870,3 +870,6 @@ body.dm-sh-an { overflow: hidden; }
 /* Demo: Regelprüfung */
 .dm-liste li.rg.ok { border-left: 4px solid var(--gruen); } .dm-liste li.rg.warn { border-left: 4px solid var(--warn); }
 .rg-reg { display: grid; gap: 8px; font-weight: 600; margin: 10px 0; } .rg-reg input[type=range] { width: 100%; accent-color: var(--gruen); min-height: 28px; }
+.dm-h { margin: 14px 0 0; font-size: 1rem; } .dm-ok { margin: 8px 0; padding: 10px 14px; border-radius: 14px; background: #E1F2E8; color: var(--gruen); font-weight: 700; }
+.kal { min-width: 520px; } .kz { display: block; padding: 8px 2px; border-radius: 10px; font-size: .74rem; font-weight: 700; } .kz.frei { color: #B8B2A4; } .kz.frueh { background: #D8EFE1; } .kz.spaet { background: #DDE6FB; } .kz.weg { background: #ECE8DE; color: #6b6657; }
+.dh-modal .kal { min-width: 0; border-spacing: 2px; } .dh-modal .kal .kz { font-size: .6rem; padding: 6px 0; } .dh-modal .kal th { font-size: .62rem; }

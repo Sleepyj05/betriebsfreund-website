@@ -27,8 +27,8 @@
   const TAGE = ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"];
   const DAT = ["30.11.", "01.12.", "02.12.", "03.12.", "04.12.", "05.12.", "06.12."];
   const LEUTE: Record<string, { n: string; soll: number; kueche: boolean }> = {
-    mara: { n: "Mara", soll: 32, kueche: false }, mia: { n: "Mia", soll: 24, kueche: true }, lea: { n: "Lea", soll: 24, kueche: false },
-    sara: { n: "Sara", soll: 32, kueche: false }, tim: { n: "Tim", soll: 40, kueche: true }, jonas: { n: "Jonas", soll: 32, kueche: true },
+    mara: { n: "Mara", soll: 40, kueche: false }, mia: { n: "Mia", soll: 40, kueche: true }, lea: { n: "Lea", soll: 40, kueche: false },
+    sara: { n: "Sara", soll: 40, kueche: false }, tim: { n: "Tim", soll: 40, kueche: true }, jonas: { n: "Jonas", soll: 40, kueche: true },
   };
   const IDS = Object.keys(LEUTE);
   const ZEIT: Record<string, string> = { F: "06–14", S: "14–22" };
@@ -89,7 +89,7 @@
   }
   function nav() {
     const z = zaehler();
-    const t = [["plan", "Wochenplan", z.plan, "offen"], ["anfr", "Anfragen", z.anfr, "neu"], ["krank", "Krankheitsausfälle", z.krank, ""], ["ki", "KI-Vorschlag", 0, ""], ["regeln", "Regelprüfung", 0, ""], ["team", "Team und Export", 0, ""]] as const;
+    const t = [["plan", "Wochenplan", z.plan, "offen"], ["anfr", "Anfragen", z.anfr, "neu"], ["krank", "Krankheitsausfälle", z.krank, ""], ["ki", "KI-Vorschlag", 0, ""], ["heute", "Heute", 0, ""], ["kal", "Teamkalender", 0, ""], ["regeln", "Regelprüfung", 0, ""], ["team", "Team und Export", 0, ""]] as const;
     $("dm-nav").innerHTML = t.map(([id, n, c]) => `<button type="button" class="dm-nb" data-tab="${id}" aria-pressed="${S.tab === id}">${n}${c ? `<i>${c}</i>` : ""}</button>`).join("");
   }
   function tabelle() {
@@ -175,6 +175,42 @@
     const hatEntwurf = Object.values(S.plan).some((r) => r.some((c) => c?.entwurf));
     return `<div class="dm-ki">${hatEntwurf ? `<p class="dm-ok">Entwurf im Wochenplan. Erst mit den Personen sprechen, dann veröffentlichen:</p><div class="dm-akt"><button type="button" class="btn" data-publish="1">Nach Rücksprache veröffentlichen</button></div>` : n ? `<p>Es sind <b>${n}</b> Schichten offen. Die KI schlägt vor, wen Sie fragen können, und hält dabei Ruhezeiten, Qualifikation und Stunden ein.</p><div class="dm-akt"><button type="button" class="btn" data-ki-start="1">KI-Vorschlag erstellen</button></div>` : `<p class="dm-ok">Nichts offen. Es gibt nichts vorzuschlagen.</p>`}</div>`;
   }
+  /* ---- Heute und Teamkalender ---- */
+  let heuteTag = 0, kalChef = true;
+  const status = (c: Zelle) => (!c ? "frei" : c.krank ? "krank" : c.urlaub ? "urlaub" : "dienst");
+  function heuteAnsicht() {
+    const t = heuteTag, tage = TAGE.map((n, i) => `<button type="button" class="dm-nb" data-heute="${i}" aria-pressed="${i === t}">${n} ${DAT[i]}</button>`).join("");
+    const grp = (k: string) => IDS.filter((p) => { const c = S.plan[p][t]; return arbeitet(c) && c!.k === k; });
+    const zeile = (p: string) => { const c = S.plan[p][t]!; return `<li><span><b>${LEUTE[p].n}</b><small>${bereichKurz(c.b)}</small></span><span class="dm-chip genehmigt">${zt(c)}</span></li>`; };
+    const weg = IDS.filter((p) => status(S.plan[p][t]) === "krank" || status(S.plan[p][t]) === "urlaub");
+    const frei = IDS.filter((p) => status(S.plan[p][t]) === "frei");
+    const offen = S.slots.filter((x) => x.tag === t).length;
+    return `<p class="dm-leise">Der Blick am Morgen: Wer ist heute da, wer fehlt, was ist noch offen?</p>
+      <div class="dm-nav">${tage}</div>
+      ${offen ? `<p class="dm-warn klein">${offen} Schicht${offen > 1 ? "en" : ""} an diesem Tag noch ohne Besetzung. Unter „Krankheitsausfälle“ finden Sie Ersatz.</p>` : `<p class="dm-ok">Alle Schichten an diesem Tag sind besetzt.</p>`}
+      <h4 class="dm-h">Frühschicht</h4><ul class="dm-liste">${grp("F").map(zeile).join("") || "<li><small>Niemand eingeteilt</small></li>"}</ul>
+      <h4 class="dm-h">Spätschicht</h4><ul class="dm-liste">${grp("S").map(zeile).join("") || "<li><small>Niemand eingeteilt</small></li>"}</ul>
+      ${weg.length ? `<h4 class="dm-h">Abwesend</h4><ul class="dm-liste">${weg.map((p) => `<li><span><b>${LEUTE[p].n}</b></span><span class="dm-chip wait">${status(S.plan[p][t]) === "krank" ? "krank" : "Urlaub"}</span></li>`).join("")}</ul>` : ""}
+      <p class="dm-leise">Frei: ${frei.length ? frei.map((p) => LEUTE[p].n).join(", ") : "niemand"}</p>`;
+  }
+  function kalTabelle(chef: boolean, kurz = false) {
+    const kopf = TAGE.map((n, i) => `<th scope="col">${n}<small>${DAT[i]}</small></th>`).join("");
+    const zeilen = IDS.map((p) => `<tr><th scope="row">${LEUTE[p].n}</th>${S.plan[p].map((c) => {
+      const st = status(c);
+      if (st === "frei") return `<td><span class="kz frei">–</span></td>`;
+      if (st === "dienst") return `<td><span class="kz ${c!.k === "F" ? "frueh" : "spaet"}">${kurz ? c!.k : c!.k === "F" ? "Früh" : "Spät"}</span></td>`;
+      return `<td><span class="kz weg">${chef ? (st === "krank" ? "krank" : "Urlaub") : kurz ? "abw." : "abwesend"}</span></td>`;
+    }).join("")}</tr>`).join("");
+    return `<div class="dm-tafel"><table class="dm-plan kal"><thead><tr><th></th>${kopf}</tr></thead><tbody>${zeilen}</tbody></table></div>`;
+  }
+  function kalAnsicht() {
+    return `<p class="dm-leise">Alle sehen, wer wann arbeitet. Warum jemand fehlt, sieht nur die Leitung. Für Kolleginnen und Kollegen steht dort nur „abwesend“. Schalten Sie um und vergleichen Sie.</p>
+      <div class="dm-nav"><button type="button" class="dm-nb" data-kal="chef" aria-pressed="${kalChef}">Ansicht Leitung</button><button type="button" class="dm-nb" data-kal="team" aria-pressed="${!kalChef}">Ansicht Kollegen</button></div>
+      ${kalTabelle(kalChef)}
+      <p class="dm-leise">Krankheitsgründe und Krankheitstage bleiben privat. Das schützt Ihr Team und Sie.</p>`;
+  }
+  function mTeam() { modal(`<h4>Teamkalender</h4><p class="dm-leise">So sehen Kollegen den Plan: Fehlende stehen nur als „abwesend“ da.</p><p class="dm-leise">F = Früh, S = Spät, abw. = abwesend</p>${kalTabelle(false, true)}<div class="dh-akt" style="grid-template-columns:1fr"><button type="button" data-zu="1">Schließen</button></div>`); }
+
   /* ---- Regelprüfung: rechnet live aus dem Plan (Ruhezeit 11 Std., Pausen nach § 4 ArbZG, Stunden gegen Soll, Minijob-Grenze) ---- */
   const MINDESTLOHN = 13.9, MINIJOB_GRENZE = 603;
   const eur = (n: number) => n.toLocaleString("de-DE", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " €";
@@ -238,7 +274,7 @@
   }
   function renderOwner() {
     nav();
-    $("dm-inhalt").innerHTML = S.tab === "plan" ? planAnsicht() : S.tab === "anfr" ? anfrAnsicht() : S.tab === "krank" ? krankAnsicht() : S.tab === "regeln" ? regelAnsicht() : S.tab === "team" ? teamAnsicht() : kiAnsicht();
+    $("dm-inhalt").innerHTML = S.tab === "plan" ? planAnsicht() : S.tab === "anfr" ? anfrAnsicht() : S.tab === "krank" ? krankAnsicht() : S.tab === "heute" ? heuteAnsicht() : S.tab === "kal" ? kalAnsicht() : S.tab === "regeln" ? regelAnsicht() : S.tab === "team" ? teamAnsicht() : kiAnsicht();
     renderSheet();
     if (S.tab === "regeln") minijobAus();
   }
@@ -305,6 +341,7 @@
       <div class="dh-kz"><div><small>Resturlaub</small><b>${S.urlaubRest}</b><span>${urlBeantragt ? `${urlBeantragt} beantragt` : "von 26 Tagen"}</span></div><div><small>Krankheitstage 2026</small><b>${krankTage()}</b><span>nur für dich sichtbar</span></div></div>
       <ul class="dh-woche">${woche}</ul>
       <div class="dh-akt"><button type="button" data-m="urlaub">Urlaub</button><button type="button" data-m="tausch">Tausch</button><button type="button" class="rot" data-m="krank">Krank melden</button></div>
+      <div class="dh-akt" style="grid-template-columns:1fr"><button type="button" data-m="team">Teamkalender ansehen</button></div>
       <div class="dh-modal" id="dh-modal" hidden></div>`;
   }
   const optTage = (von = 0) => TAGE.map((t, i) => `<option value="${i}"${i === von ? " selected" : ""}>${t} ${DAT[i]}</option>`).join("");
@@ -440,6 +477,8 @@
     if (d.weiter) { const m = S.meldungen.find((x) => x.id === Number(d.weiter)); if (m) { const i = SCHRITT.indexOf(m.status); m.status = SCHRITT[Math.min(i + 1, 4)]; } return neuZeichnen(); }
     if (d.zumplan) { S.tab = "plan"; return renderOwner(); }
     if (d.anruf) { toast("Hier würde der Anruf starten."); return; }
+    if (d.heute) { heuteTag = Number(d.heute); return renderOwner(); }
+    if (d.kal) { kalChef = d.kal === "chef"; return renderOwner(); }
     if (d.link) { toast(`Hier würde der Einladungslink für ${LEUTE[d.link].n} kopiert. Sie schicken ihn per WhatsApp, die Person legt ihr Konto an.`); return; }
     if (d.csv) return csvLaden();
     if (d.kiStart) return kiStart();
@@ -447,6 +486,7 @@
     if (d.kiJa) { kiUebernehmen(); return neuZeichnen(); }
     if (d.publish) { for (const r of Object.values(S.plan)) for (const c of r) if (c?.entwurf) { c.entwurf = false; c.neu = true; } toast("Veröffentlicht. Das Team ist benachrichtigt."); S.tab = "plan"; return neuZeichnen(); }
     // Mitarbeiterin
+    if (d.m === "team") return mTeam();
     if (d.m) return d.m === "urlaub" ? mUrlaub() : d.m === "krank" ? mKrank() : mTausch();
     if (d.zu) return zu();
     if (d.fakeAnruf) return toast("Hier würde der Anruf starten.");
