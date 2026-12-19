@@ -20,7 +20,7 @@
       <p class="dm-hinweis">Hier meldet sich „Mia“. Probieren Sie Urlaub, Krank und Tausch aus und wechseln Sie zum Inhaber.</p>
     </section>
   </div>
-  <p class="dm-note">Alle Namen und Daten sind erfunden. Der Ablauf entspricht der echten App.</p>
+  <p class="dm-note">Alle Namen und Daten sind erfunden. Der Ablauf entspricht der echten App. Probieren Sie auch „Regelprüfung“ und „Team und Export“ aus.</p>
 </div>
 
 <script>
@@ -89,7 +89,7 @@
   }
   function nav() {
     const z = zaehler();
-    const t = [["plan", "Wochenplan", z.plan, "offen"], ["anfr", "Anfragen", z.anfr, "neu"], ["krank", "Krankheitsausfälle", z.krank, ""], ["ki", "KI-Vorschlag", 0, ""]] as const;
+    const t = [["plan", "Wochenplan", z.plan, "offen"], ["anfr", "Anfragen", z.anfr, "neu"], ["krank", "Krankheitsausfälle", z.krank, ""], ["ki", "KI-Vorschlag", 0, ""], ["regeln", "Regelprüfung", 0, ""], ["team", "Team und Export", 0, ""]] as const;
     $("dm-nav").innerHTML = t.map(([id, n, c]) => `<button type="button" class="dm-nb" data-tab="${id}" aria-pressed="${S.tab === id}">${n}${c ? `<i>${c}</i>` : ""}</button>`).join("");
   }
   function tabelle() {
@@ -175,10 +175,72 @@
     const hatEntwurf = Object.values(S.plan).some((r) => r.some((c) => c?.entwurf));
     return `<div class="dm-ki">${hatEntwurf ? `<p class="dm-ok">Entwurf im Wochenplan. Erst mit den Personen sprechen, dann veröffentlichen:</p><div class="dm-akt"><button type="button" class="btn" data-publish="1">Nach Rücksprache veröffentlichen</button></div>` : n ? `<p>Es sind <b>${n}</b> Schichten offen. Die KI schlägt vor, wen Sie fragen können, und hält dabei Ruhezeiten, Qualifikation und Stunden ein.</p><div class="dm-akt"><button type="button" class="btn" data-ki-start="1">KI-Vorschlag erstellen</button></div>` : `<p class="dm-ok">Nichts offen. Es gibt nichts vorzuschlagen.</p>`}</div>`;
   }
+  /* ---- Regelprüfung: rechnet live aus dem Plan (Ruhezeit 11 Std., Pausen nach § 4 ArbZG, Stunden gegen Soll, Minijob-Grenze) ---- */
+  const MINDESTLOHN = 13.9, MINIJOB_GRENZE = 603;
+  const eur = (n: number) => n.toLocaleString("de-DE", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " €";
+  function regelAnsicht() {
+    let kleinste: { min: number; p: string; tag: number } | null = null, paare = 0, verstoesse: string[] = [];
+    for (const p of IDS) for (let t = 0; t < 6; t++) {
+      const a = S.plan[p][t], b = S.plan[p][t + 1];
+      if (!arbeitet(a) || !arbeitet(b)) continue;
+      paare++;
+      const ruhe = 1440 - zeiten(a!)[1] + zeiten(b!)[0];
+      if (!kleinste || ruhe < kleinste.min) kleinste = { min: ruhe, p, tag: t };
+      if (ruhe < 660) verstoesse.push(`${LEUTE[p].n}: ${TAGE[t]} auf ${TAGE[t + 1]} nur ${zahl(Math.round((ruhe / 60) * 10) / 10)} Std. Ruhezeit`);
+    }
+    let pausen = 0, pausen45 = 0;
+    for (const p of IDS) for (const c of S.plan[p]) if (arbeitet(c)) { const [a, b] = zeiten(c!); if (b - a > 540) pausen45++; else if (b - a > 360) pausen++; }
+    const ueber = IDS.filter((p) => stunden(p) > LEUTE[p].soll);
+    const ruheZeile = verstoesse.length
+      ? `<li class="rg warn"><span><b>Ruhezeit</b>${verstoesse.map((v) => `<small>${esc(v)}</small>`).join("")}</span><span class="dm-chip wait">Warnung</span></li>`
+      : `<li class="rg ok"><span><b>Ruhezeit mindestens 11 Std.</b><small>${paare} Schichtfolgen geprüft${kleinste ? `, kürzeste Ruhezeit ${zahl(Math.round((kleinste.min / 60) * 10) / 10)} Std. (${LEUTE[kleinste.p].n}, ${TAGE[kleinste.tag]} auf ${TAGE[kleinste.tag + 1]})` : ""}</small></span><span class="dm-chip genehmigt">in Ordnung</span></li>`;
+    const pauseZeile = `<li class="rg ok"><span><b>Pausen nach Arbeitszeitgesetz</b><small>${pausen + pausen45} Schichten brauchen eine Pause: ${pausen} mit 30 Min. (mehr als 6 Std.)${pausen45 ? `, ${pausen45} mit 45 Min. (mehr als 9 Std.)` : ""}</small></span><span class="dm-chip genehmigt">Hinweis</span></li>`;
+    const sollZeile = ueber.length
+      ? `<li class="rg warn"><span><b>Stunden über Soll</b>${ueber.map((p) => `<small>${LEUTE[p].n}: ${zahl(stunden(p))} von ${LEUTE[p].soll} Std. geplant</small>`).join("")}</span><span class="dm-chip wait">Hinweis</span></li>`
+      : `<li class="rg ok"><span><b>Stunden im Soll</b><small>Alle liegen im Plan innerhalb ihrer Sollstunden.</small></span><span class="dm-chip genehmigt">in Ordnung</span></li>`;
+    return `<p class="dm-leise">Die App prüft den Plan laufend und warnt, bevor es Ärger gibt. Die Werte hier rechnen live aus dem Wochenplan. Ändern Sie dort etwas, ändert sich die Prüfung.</p>
+      <ul class="dm-liste">${ruheZeile}${pauseZeile}${sollZeile}</ul>
+      <div class="dm-detail" style="margin-top:14px"><h3>Minijob-Grenze</h3>
+        <p class="dm-leise">Beispiel mit Mindestlohn ${eur(MINDESTLOHN)} und Minijob-Grenze ${eur(MINIJOB_GRENZE)} im Monat (2026). Verschieben Sie die Stunden, die für einen Minijobber im Monat geplant sind.</p>
+        <label class="rg-reg">Geplante Stunden im Monat: <b id="mj-std">40</b><input id="mj-reg" type="range" min="10" max="60" step="1" value="40" aria-label="Geplante Stunden im Monat" /></label>
+        <div id="mj-out"></div></div>`;
+  }
+  function minijobAus() {
+    const r = document.getElementById("mj-reg") as HTMLInputElement | null; if (!r) return;
+    const h = Number(r.value), v = h * MINDESTLOHN;
+    $("mj-std").textContent = String(h);
+    $("mj-out").innerHTML = v > MINIJOB_GRENZE
+      ? `<p class="dm-warn klein">Warnung: Mit ${h} Std. ergibt sich ${eur(v)}. Das liegt über der Minijob-Grenze von ${eur(MINIJOB_GRENZE)}. Planen Sie ${zahl(Math.round((MINIJOB_GRENZE / MINDESTLOHN) * 10) / 10)} Std. oder weniger.</p>`
+      : `<p class="dm-ok">Mit ${h} Std. ergibt sich ${eur(v)}. Das liegt unter der Grenze von ${eur(MINIJOB_GRENZE)}. Bis zur Grenze bleiben ${zahl(Math.floor(((MINIJOB_GRENZE - v) / MINDESTLOHN) * 10) / 10)} Std.</p>`;
+  }
+
+  /* ---- Team und Export ---- */
+  function teamAnsicht() {
+    return `<p class="dm-leise">Neue Mitarbeiter laden Sie mit einem Link ein. Wer ihn öffnet, legt sein Konto an und sieht sofort den Plan. Der Plan lässt sich als Tabelle für Lohnbüro und Steuerberater exportieren.</p>
+      <ul class="dm-liste">${IDS.map((p) => `<li><span><b>${LEUTE[p].n}</b><small>${LEUTE[p].kueche ? "Küche und Service" : "Service"} · Soll ${LEUTE[p].soll} Std. pro Woche</small></span><button type="button" class="btn leer klein" data-link="${p}">Einladungslink kopieren</button></li>`).join("")}</ul>
+      <div class="dm-detail" style="margin-top:14px"><h3>Plan exportieren</h3>
+        <p class="dm-leise">Eine Tabelle (CSV) mit Semikolon und Dezimalkomma, die Excel direkt richtig öffnet.</p>
+        <div class="dm-akt"><button type="button" class="btn klein" data-csv="1">Wochenplan als Tabelle laden</button></div></div>`;
+  }
+  function csvLaden() {
+    const q = (v: string | number) => { let t = String(v); if (/^[=+\-@]/.test(t)) t = "'" + t; return /[;"\r\n]/.test(t) ? `"${t.replace(/"/g, '""')}"` : t; };
+    const zeilen: (string | number)[][] = [["Name", "Datum", "Tag", "Beginn", "Ende", "Bereich", "Stunden", "Status"]];
+    for (const p of IDS) S.plan[p].forEach((c, t) => {
+      if (!c) return;
+      if (c.krank || c.urlaub) { zeilen.push([LEUTE[p].n, DAT[t] + "2026", TAGE[t], "", "", "", "", c.krank ? "krank" : "Urlaub"]); return; }
+      const [a, b] = zeiten(c);
+      zeilen.push([LEUTE[p].n, DAT[t] + "2026", TAGE[t], hm(a).padEnd(2, "0").includes(":") ? hm(a) : hm(a) + ":00", hm(b).includes(":") ? hm(b) : hm(b) + ":00", bereichKurz(c.b), zahl((b - a) / 60), "Schicht"]);
+    });
+    const text = "\uFEFF" + zeilen.map((r) => r.map(q).join(";")).join("\r\n") + "\r\n";
+    const url = URL.createObjectURL(new Blob([text], { type: "text/csv;charset=utf-8" }));
+    const a = document.createElement("a"); a.href = url; a.download = "dienstplan-demo-kw49.csv"; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 4000);
+    toast("Tabelle geladen. In der echten App steht dort Ihr Plan.");
+  }
   function renderOwner() {
     nav();
-    $("dm-inhalt").innerHTML = S.tab === "plan" ? planAnsicht() : S.tab === "anfr" ? anfrAnsicht() : S.tab === "krank" ? krankAnsicht() : kiAnsicht();
+    $("dm-inhalt").innerHTML = S.tab === "plan" ? planAnsicht() : S.tab === "anfr" ? anfrAnsicht() : S.tab === "krank" ? krankAnsicht() : S.tab === "regeln" ? regelAnsicht() : S.tab === "team" ? teamAnsicht() : kiAnsicht();
     renderSheet();
+    if (S.tab === "regeln") minijobAus();
   }
 
   /* ---------------- Handy: Bottom-Sheet für Schichten (nur unter 760 px) ---------------- */
@@ -378,6 +440,8 @@
     if (d.weiter) { const m = S.meldungen.find((x) => x.id === Number(d.weiter)); if (m) { const i = SCHRITT.indexOf(m.status); m.status = SCHRITT[Math.min(i + 1, 4)]; } return neuZeichnen(); }
     if (d.zumplan) { S.tab = "plan"; return renderOwner(); }
     if (d.anruf) { toast("Hier würde der Anruf starten."); return; }
+    if (d.link) { toast(`Hier würde der Einladungslink für ${LEUTE[d.link].n} kopiert. Sie schicken ihn per WhatsApp, die Person legt ihr Konto an.`); return; }
+    if (d.csv) return csvLaden();
     if (d.kiStart) return kiStart();
     if (d.kiNein) { S.ki = null; return renderOwner(); }
     if (d.kiJa) { kiUebernehmen(); return neuZeichnen(); }
@@ -402,5 +466,6 @@
       S.anfragen.push({ id: ++S.nid, typ: "tausch", p: "mia", tag: tg, zu: zu_, status: "offen" }); sagVonMia(); toast(`${LEUTE[zu_].n} stimmt zu. Der Chef entscheidet.`); zu(); return neuZeichnen();
     }
   });
+  document.addEventListener("input", (e) => { if ((e.target as HTMLElement).id === "mj-reg") minijobAus(); });
   neuZeichnen();
 </script>

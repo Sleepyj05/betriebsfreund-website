@@ -866,3 +866,7 @@ body.dm-sh-an { overflow: hidden; }
 }
 
 @media (max-width: 419px) { .kopf .leiste .btn.klein .kopf-lang { display: none; } .kopf .leiste .btn.klein { padding: 0 18px; font-size: .92rem; } }
+
+/* Demo: Regelprüfung */
+.dm-liste li.rg.ok { border-left: 4px solid var(--gruen); } .dm-liste li.rg.warn { border-left: 4px solid var(--warn); }
+.rg-reg { display: grid; gap: 8px; font-weight: 600; margin: 10px 0; } .rg-reg input[type=range] { width: 100%; accent-color: var(--gruen); min-height: 28px; }
