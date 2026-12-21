@@ -1,0 +1,50 @@
+---
+// Kleine Seite zu KI-Optimierung für Betriebe. Bewusst sachlich: keine Preise, keine Ergebnisversprechen, nur was angeboten wird.
+import Dunkel from "../layouts/Dunkel.astro";
+import { marke, kontakt, telHref, mailHref, seite } from "../config";
+const titel = "KI-Optimierung für Betriebe | Betriebsfreund";
+const beschreibung = "Neben der Dienstplan-App: Beratung und Einrichtung zum Einsatz von KI im Betrieb. Abläufe prüfen, Büroaufgaben automatisieren, Team einweisen. Preis auf Anfrage.";
+const schema = [
+  { "@context": "https://schema.org", "@type": "Service", name: "KI-Optimierung für Betriebe", serviceType: "Beratung und Einrichtung zum Einsatz von KI im Betrieb",
+    url: new URL("/ki-optimierung", seite.url).href, provider: { "@type": "Organization", name: marke.name, url: seite.url },
+    areaServed: [kontakt.ort, "Nordrhein-Westfalen"], description: beschreibung },
+];
+---
+<Dunkel titel={titel} beschreibung={beschreibung}>
+  <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+  <section class="hero kurz" aria-labelledby="h1">
+    <div class="orb a"></div><div class="gitter"></div>
+    <div class="wrap">
+      <span class="kicker">Neben der Dienstplan-App</span>
+      <h1 id="h1" style="font-size:clamp(2.2rem,6vw,3.8rem)">KI-Optimierung <span class="grad">für Betriebe</span></h1>
+      <p class="lead">Ich helfe Betrieben, KI im Alltag sinnvoll einzusetzen: persönlich, verständlich und passend zu Ihrem Betrieb.</p>
+    </div>
+  </section>
+  <section class="sektion" style="padding-top:0">
+    <div class="wrap" style="max-width:760px">
+      <h2 class="reveal">Was das bedeutet</h2>
+      <p class="reveal">Viele Betriebe verlieren Zeit mit Aufgaben, die sich vereinfachen lassen: Texte schreiben, Anfragen beantworten, Listen und Auswertungen pflegen. Ich schaue mit Ihnen an, wo KI dabei helfen kann, und richte die passenden Werkzeuge ein.</p>
+
+      <h2 class="reveal">Was ich anbiete</h2>
+      <ul class="reveal">
+        <li>Abläufe im Betrieb ansehen und finden, wo KI Zeit spart</li>
+        <li>Wiederkehrende Büroaufgaben automatisieren, zum Beispiel Texte, Antworten und Auswertungen</li>
+        <li>Einfache KI-Werkzeuge einrichten und das Team einweisen</li>
+        <li>Datenschutz von Anfang an mitdenken</li>
+      </ul>
+
+      <h2 class="reveal">So läuft es ab</h2>
+      <ul class="reveal">
+        <li>Sie melden sich, wir sprechen kurz über Ihren Betrieb.</li>
+        <li>Sie bekommen ein Angebot mit Leistung und Preis.</li>
+        <li>Nach Ihrer Zusage setze ich es um und weise Ihr Team ein.</li>
+      </ul>
+
+      <h2 class="reveal">Preis</h2>
+      <p class="reveal">Auf Anfrage. Der Preis hängt davon ab, was Ihr Betrieb braucht, und steht im Angebot. Die <a href="/preise">Dienstplan-App</a> ist davon unabhängig und hat feste Preise.</p>
+
+      <h2 class="reveal">Kontakt</h2>
+      <p class="reveal">Telefon: <a href={telHref}>{kontakt.telefon}</a><br />E-Mail: <a href={mailHref}>{kontakt.email}</a><br />Ich antworte {kontakt.antwortFrist}.</p>
+    </div>
+  </section>
+</Dunkel>
