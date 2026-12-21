@@ -111,7 +111,7 @@ const krümel = startseite ? null : {
         </nav>
         <nav aria-label="Rechtliches" class="fuss-recht">
           <h2>Rechtliches</h2>
-          <ul><li><a href="/impressum">Impressum</a></li><li><a href="/datenschutz">Datenschutz</a></li><li><a href="/agb">AGB</a></li><li><a href="/ratgeber">Ratgeber</a></li><li><a href="/ueber-uns">Über uns</a></li>{!nurDeutsch(sauber) && SPRACHEN.map((sp) => <li><a href={sprachPfad(sp.c, sauber)} hreflang={sp.c} lang={sp.c} data-sprache={sp.c}>{sp.name}</a></li>)}</ul>
+          <ul><li><a href="/impressum">Impressum</a></li><li><a href="/datenschutz">Datenschutz</a></li><li><a href="/agb">AGB</a></li><li><a href="/ratgeber">Ratgeber</a></li><li><a href="/ki-optimierung">KI-Optimierung</a></li><li><a href="/ueber-uns">Über uns</a></li>{!nurDeutsch(sauber) && SPRACHEN.map((sp) => <li><a href={sprachPfad(sp.c, sauber)} hreflang={sp.c} lang={sp.c} data-sprache={sp.c}>{sp.name}</a></li>)}</ul>
         </nav>
       </div>
       <div class="wrap fuss-unten"><p>© {new Date().getFullYear()} {marke.name} · {kontakt.ort}</p></div>
