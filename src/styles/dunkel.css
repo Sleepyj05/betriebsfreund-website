@@ -505,6 +505,13 @@ tr.offenzeile th { color: var(--warn); }
   .dm-plan thead th:first-child, .dm-plan tbody th { position: sticky; left: 0; z-index: 2; background: #fff; box-shadow: 8px 0 8px -8px rgba(30, 77, 64, .25); }
   .chip.c3 { top: 13%; left: 6%; }
 }
+/* Handy: Logo-Schrift darf nie unter dem Demo-Knopf verschwinden */
+@media (max-width: 520px) {
+  .kopf .leiste { gap: 8px; padding: 8px 10px 8px 14px; }
+  .kopf .leiste .logo { flex: none; white-space: nowrap; font-size: 1.02rem; gap: 8px; margin-right: auto; }
+  .kopf .leiste .logo .logo-zeichen { width: 30px; height: 30px; }
+  .kopf .leiste .btn.klein { padding: 0 14px; min-height: 40px; }
+}
 @media (max-width: 380px) {
   .kopf .leiste { gap: 8px; padding-left: 14px; }
   .logo { font-size: 1rem; gap: 8px; }

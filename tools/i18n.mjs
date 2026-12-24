@@ -367,17 +367,15 @@ function bauSeite(datei) {
     seite = seite.replace("</body>", `<script src="/${AKT.c}-runtime.js" defer></script></body>`);
   }
 
-  // Sprachwahl im Kopf: immer Deutsch und die aktuelle Sprache
+  // Sprachwahl im Kopf: Aufklappmenü mit Deutsch und allen gebauten Sprachen; die aktuelle ist markiert
   seite = seite.replace(/(<div class="sprache" data-sprachwahl[^>]*>)([\s\S]*?)(<\/div>)/g, (m, auf, inner, zu) => {
-    const svg = (inner.match(/<svg[\s\S]*?<\/svg>/) || [""])[0];
     const label = hole("Sprache", "Sprachwahl") ?? "Sprache";
-    return (
-      auf.replace(/aria-label="[^"]*"/, `aria-label="${kodiereAttr(label)}"`) +
-      svg +
-      `<a href="${pfad}" lang="de" hreflang="de" title="Deutsch">DE</a>` +
-      `<a href="${ziel}" lang="${AKT.c}" hreflang="${AKT.c}" aria-current="true" title="${kodiereAttr(AKT.name)}">${AKT.c.toUpperCase()}</a>` +
-      zu
-    );
+    let neu = inner.replace(/<span class="sprache-code">[^<]*<\/span>/, `<span class="sprache-code">${AKT.c.toUpperCase()}</span>`);
+    const liste =
+      `<a href="${pfad}" lang="de" hreflang="de">Deutsch</a>` +
+      SPRACHEN.map((s) => `<a href="${aufSpr(s.c, pfad)}" lang="${s.c}" hreflang="${s.c}"${s.c === AKT.c ? ' aria-current="true"' : ""}>${s.name}</a>`).join("");
+    neu = neu.replace(/(<span class="sprache-liste">)[\s\S]*?(<\/span>)(?![\s\S]*<\/span>)/, `$1${liste}$2`);
+    return auf.replace(/aria-label="[^"]*"/, `aria-label="${kodiereAttr(label)}"`) + neu + zu;
   });
 
   // Sprachliste in der Fußzeile: die eigene Sprache wird zum Rückweg nach Deutsch
