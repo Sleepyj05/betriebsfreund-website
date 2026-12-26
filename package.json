@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build && node tools/i18n.mjs && node tools/csp.mjs",
-    "preview": "astro preview"
+    "preview": "astro preview",
+    "indexnow": "node tools/indexnow.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.6",
