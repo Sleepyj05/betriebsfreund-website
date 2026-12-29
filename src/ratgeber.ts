@@ -9,7 +9,7 @@ export interface Ratgeber {
 export const ratgeber: Ratgeber[] = [
   {
     slug: "ruhezeit-dienstplan",
-    titel: "Ruhezeit im Dienstplan: 11 Stunden richtig planen | Betriebsfreund",
+    titel: "Ruhezeit im Dienstplan: 11 Stunden, Ausnahme Gastronomie | Betriebsfreund",
     beschreibung: "Ruhezeit im Dienstplan: 11 Stunden zwischen zwei Schichten (§ 5 ArbZG), Beispielrechnung Früh nach Spät, Ausnahme Gastronomie und typische Fehler.",
     kicker: "Ratgeber Arbeitszeit",
     h1: "Ruhezeit im Dienstplan: 11 Stunden zwischen zwei Schichten",
@@ -26,9 +26,12 @@ export const ratgeber: Ratgeber[] = [
         "Frühschicht um 06:00 Uhr direkt danach: nur 7 Stunden Pause. <strong>Das verstößt gegen die Ruhezeit.</strong>",
         "Spätschicht endet um 22:00 Uhr: frühester Start ist 09:00 Uhr.",
         "Frühschicht um 06:00 Uhr: Am Vorabend muss die Arbeit spätestens um 19:00 Uhr enden." ] },
-        text: ["Rechnen Sie immer vom tatsächlichen Schichtende, nicht vom geplanten. Wer regelmäßig länger bleibt, verschiebt den frühesten Start am nächsten Tag."] },
+        text: ["Rechnen Sie immer vom tatsächlichen Schichtende, nicht vom geplanten. Wer regelmäßig länger bleibt, verschiebt den frühesten Start am nächsten Tag.",
+        "Bei geteilten Diensten (Mittag und Abend) zählt die Lücke dazwischen nach der gängigen Auslegung nicht als Ruhezeit. Gerechnet wird ab dem Ende des letzten Teildienstes."] },
       { h2: "Ausnahme in Gaststätten und Hotels", text: [
-        "In Gaststätten und Beherbergungsbetrieben darf die Ruhezeit um bis zu eine Stunde auf 10 Stunden verkürzt werden. Jede Verkürzung muss innerhalb eines Kalendermonats oder von vier Wochen durch eine andere Ruhezeit von mindestens 12 Stunden ausgeglichen werden (§ 5 Abs. 2 ArbZG)."] },
+        "In Gaststätten und Beherbergungsbetrieben darf die Ruhezeit um bis zu eine Stunde auf 10 Stunden verkürzt werden. Jede Verkürzung muss innerhalb eines Kalendermonats oder von vier Wochen durch eine andere Ruhezeit von mindestens 12 Stunden ausgeglichen werden (§ 5 Abs. 2 ArbZG).",
+        "Beispiel: Endet die Spätschicht um 23:00 Uhr, wäre der Start sonst frühestens um 10:00 Uhr erlaubt. Mit der Ausnahme geht es um 09:00 Uhr, aber nur, wenn dieselbe Person danach innerhalb des Ausgleichszeitraums einmal mindestens 12 Stunden Ruhezeit bekommt.",
+        "Die Verkürzung ist eine Ausnahme mit Ausgleichspflicht und keine neue Regelzeit. Ob Ihr Betrieb darunter fällt, klären Sie im Zweifel mit Ihrer Kammer oder einem Rechtsanwalt. Tarifverträge können weitere Abweichungen vorsehen (§ 7 ArbZG)."] },
       { h2: "Die häufigsten Fehler", liste: [
         "<strong>Spät auf früh (Clopening):</strong> Der Vorabend und der Morgen werden getrennt geplant, die Lücke dazwischen prüft niemand.",
         "<strong>Schichttausch ohne Prüfung:</strong> Zwei Kollegen tauschen privat, danach passt die Ruhezeit bei einem von beiden nicht mehr.",
@@ -40,49 +43,53 @@ export const ratgeber: Ratgeber[] = [
     ],
     fragen: [
       { f: "Wie lang muss die Ruhezeit zwischen zwei Schichten sein?", a: "Mindestens 11 Stunden ununterbrochen (§ 5 Abs. 1 ArbZG). In Gaststätten und Beherbergungsbetrieben kann sie unter den gesetzlichen Bedingungen um bis zu eine Stunde verkürzt werden, wenn sie innerhalb eines Kalendermonats oder von vier Wochen durch mindestens 12 Stunden ausgeglichen wird." },
+      { f: "Gilt in der Gastronomie 10 oder 11 Stunden Ruhezeit?", a: "Grundsätzlich 11 Stunden. In Gaststätten und Beherbergungsbetrieben darf sie um bis zu eine Stunde auf 10 Stunden verkürzt werden, wenn jede Verkürzung innerhalb eines Kalendermonats oder von vier Wochen durch eine andere Ruhezeit von mindestens 12 Stunden ausgeglichen wird (§ 5 Abs. 2 ArbZG)." },
       { f: "Gilt die Ruhezeit auch für Minijobber und Aushilfen?", a: "Ja. Das Arbeitszeitgesetz gilt für Arbeitnehmer, dazu zählen auch Minijobber und Aushilfen." },
       { f: "Darf ein Mitarbeiter auf die Ruhezeit verzichten?", a: "Nach meinem Kenntnisstand nicht durch bloße Zustimmung. Abweichungen sind nur in den im Gesetz oder in Tarifverträgen vorgesehenen Fällen möglich. Im Zweifel fragen Sie Ihre Kammer oder einen Rechtsanwalt." },
     ],
-    quellen: [{ t: "§ 5 Arbeitszeitgesetz (ArbZG)", url: "https://www.gesetze-im-internet.de/arbzg/__5.html" }],
+    quellen: [{ t: "§ 5 Arbeitszeitgesetz (ArbZG)", url: "https://www.gesetze-im-internet.de/arbzg/__5.html" }, { t: "Hamburg: Ruhezeit nach dem Arbeitszeitgesetz", url: "https://www.hamburg.de/politik-und-verwaltung/behoerden/bjv/themen/verbraucherschutz/arbeitsschutz/themen/arbeitszeit/ruhezeit-87190" }],
   },
   {
     slug: "minijob-dienstplan",
-    titel: "Minijob im Dienstplan 2026: 603 Euro, wie viele Stunden? | Betriebsfreund",
-    beschreibung: "Minijob 2026: Verdienstgrenze 603 Euro im Monat bei 13,90 Euro Mindestlohn, das sind rund 43 Stunden. Rechenbeispiel, Fehler beim Planen und Ausblick 2027.",
+    titel: "Minijob im Dienstplan 2027: 633 Euro, wie viele Stunden? | Betriebsfreund",
+    beschreibung: "Minijob ab 1. Januar 2027: Verdienstgrenze 633 Euro im Monat bei 14,60 Euro Mindestlohn, das sind rund 43 Stunden. Rechenbeispiel, Planungsfehler und die Werte für 2026.",
     kicker: "Ratgeber Minijob",
-    h1: "Minijob im Dienstplan: 603 Euro im Monat, wie viele Stunden sind das?",
-    lead: "2026 liegt die Minijob-Grenze bei 603 Euro im Monat (7.236 Euro im Jahr). Bei 13,90 Euro Mindestlohn sind das rund 43 Stunden im Monat. So planen Sie, ohne die Grenze zu reißen.",
+    h1: "Minijob im Dienstplan: 633 Euro im Monat, wie viele Stunden sind das?",
+    lead: "Ab dem 1. Januar 2027 liegt die Minijob-Grenze bei 633 Euro im Monat (7.596 Euro im Jahr). Bei 14,60 Euro Mindestlohn sind das rund 43 Stunden im Monat. Bis Ende 2026 gelten noch 603 Euro. So planen Sie, ohne die Grenze zu reißen.",
     kurz: "Minijob",
     brotkrumen: "Minijob im Dienstplan",
-    stand: "2026-12-12",
+    stand: "2026-12-29",
     abschnitte: [
       { h2: "Die Zahlen 2026 und 2027", liste: [
-        "<strong>2026:</strong> Mindestlohn 13,90 Euro, Minijob-Grenze 603 Euro im Monat, 7.236 Euro im Jahr.",
-        "<strong>2027:</strong> Mindestlohn 14,60 Euro, Minijob-Grenze 633 Euro im Monat.",
-        "Die Grenze ist seit Oktober 2022 an den Mindestlohn gekoppelt und steigt mit ihm automatisch." ],
+        "<strong>Bis 31.12.2026:</strong> Mindestlohn 13,90 Euro, Minijob-Grenze 603 Euro im Monat, 7.236 Euro im Jahr.",
+        "<strong>Ab 1.1.2027:</strong> Mindestlohn 14,60 Euro, Minijob-Grenze 633 Euro im Monat, 7.596 Euro im Jahr.",
+        "Die Grenze ist seit Oktober 2022 an den Mindestlohn gekoppelt. Sie ist so berechnet, dass bei Mindestlohn zehn Wochenstunden möglich sind, und steigt mit dem Mindestlohn automatisch." ],
         text: ["Stand Dezember 2026. Prüfen Sie den aktuellen Wert bei der Minijob-Zentrale, bevor Sie Stunden verplanen."] },
-      { h2: "Wie viele Stunden darf ein Minijobber arbeiten?", beispiel: { titel: "Rechnung für 2026", zeilen: [
-        "603 € ÷ 13,90 € = <strong>43,4 Stunden</strong> im Monat, das sind etwa 10 Stunden pro Woche.",
-        "Bei 2027 (633 € ÷ 14,60 €) sind es ebenfalls rund 43 Stunden.",
-        "Zahlen Sie mehr als den Mindestlohn, sinken die erlaubten Stunden entsprechend." ] } },
+      { h2: "Wie viele Stunden darf ein Minijobber arbeiten?", beispiel: { titel: "Rechnung für 2027", zeilen: [
+        "633 € ÷ 14,60 € = <strong>43,4 Stunden</strong> im Monat, das sind etwa 10 Stunden pro Woche.",
+        "Zum Vergleich 2026: 603 € ÷ 13,90 € = ebenfalls 43,4 Stunden. Die erlaubte Stundenzahl bleibt also fast gleich, nur der Betrag steigt.",
+        "Zahlen Sie mehr als den Mindestlohn, sinken die erlaubten Stunden entsprechend: Bei 15 Euro Stundenlohn sind es rund 42 Stunden." ] },
+        text: ["Wichtig: Wer bisher weniger als 14,60 Euro pro Stunde bekommt, hat ab Januar 2027 grundsätzlich Anspruch auf mindestens diesen Lohn. Für einzelne Gruppen, etwa Minderjährige ohne abgeschlossene Berufsausbildung, gelten Ausnahmen vom Mindestlohn."] },
       { h2: "Der Fehler im Plan: Monate mit fünf Wochenenden", text: [
-        "Ein Beispiel: Jemand arbeitet jeden Samstag und Sonntag je 5 Stunden. In einem Monat mit fünf Wochenenden sind das 10 Schichten, also 50 Stunden und 695 Euro bei Mindestlohn. Das liegt über 603 Euro.",
-        "Bei schwankenden Stunden zählt am Ende der Jahresverdienst von 7.236 Euro, trotzdem sollten Sie monatlich mitrechnen, sonst fällt es erst im Dezember auf." ] },
+        "Ein Beispiel: Jemand arbeitet jeden Samstag und Sonntag je 5 Stunden. In einem Monat mit fünf Wochenenden sind das 10 Schichten, also 50 Stunden und 730 Euro bei Mindestlohn 2027. Das liegt über 633 Euro.",
+        "Bei schwankenden Stunden zählt am Ende der Jahresverdienst von 7.596 Euro. Trotzdem sollten Sie monatlich mitrechnen, sonst fällt es erst im Dezember auf." ] },
       { h2: "Worauf Sie beim Planen achten", liste: [
         "<strong>Mehrere Minijobs</strong> werden zusammengerechnet. Hat jemand noch einen zweiten Minijob, gilt die Grenze für beide zusammen.",
         "<strong>Krankheitsvertretung:</strong> Ein gelegentliches, nicht vorhersehbares Überschreiten ist in engen Grenzen erlaubt. Planen Sie darauf aber nicht.",
         "<strong>Folge einer Überschreitung:</strong> Der Minijob kann seinen Status verlieren, dann ist die Beschäftigung sozialversicherungspflichtig.",
         "<strong>Mindestlohn zahlen:</strong> Auch Minijobber haben Anspruch darauf." ] },
       { h2: "Wie die App dabei hilft", text: [
-        "Betriebsfreund zählt die geplanten Stunden mit und warnt vor der Minijob-Grenze, bevor Sie die Schicht vergeben. Es ist ein Hinweis. Die Verantwortung bleibt beim Arbeitgeber."] },
+        "Betriebsfreund zählt die geplanten Stunden mit und warnt vor der Minijob-Grenze, bevor Sie die Schicht vergeben. In der Demo können Sie den Rechner für 2026 und 2027 selbst ausprobieren. Es ist ein Hinweis, die Verantwortung bleibt beim Arbeitgeber."] },
     ],
     fragen: [
-      { f: "Wie hoch ist die Minijob-Grenze 2026?", a: "603 Euro im Monat, das sind 7.236 Euro im Jahr. Grundlage ist der Mindestlohn von 13,90 Euro." },
-      { f: "Wie viele Stunden sind das im Monat?", a: "Bei Mindestlohn rund 43 Stunden (603 ÷ 13,90 = 43,4), also etwa 10 Stunden pro Woche." },
-      { f: "Was ändert sich 2027?", a: "Der Mindestlohn steigt auf 14,60 Euro, die Minijob-Grenze auf 633 Euro im Monat." },
+      { f: "Wie hoch ist die Minijob-Grenze 2027?", a: "633 Euro im Monat, das sind 7.596 Euro im Jahr. Grundlage ist der Mindestlohn von 14,60 Euro ab 1. Januar 2027." },
+      { f: "Wie hoch ist die Minijob-Grenze 2026?", a: "603 Euro im Monat bis zum 31. Dezember 2026, das sind 7.236 Euro im Jahr. Grundlage ist der Mindestlohn von 13,90 Euro." },
+      { f: "Wie viele Stunden sind das im Monat?", a: "Bei Mindestlohn rund 43 Stunden (633 ÷ 14,60 = 43,4), also etwa 10 Stunden pro Woche. Bei höherem Stundenlohn entsprechend weniger." },
       { f: "Was passiert, wenn ein Minijobber die Grenze überschreitet?", a: "Der Minijob-Status kann entfallen, die Beschäftigung wird dann sozialversicherungspflichtig. Einzelheiten und Ausnahmen für unvorhersehbare Überschreitungen erklärt die Minijob-Zentrale." },
     ],
     quellen: [
+      { t: "Bundesregierung: Fragen und Antworten zum Mindestlohn", url: "https://www.bundesregierung.de/breg-de/service/fragen-und-antworten/mindestlohn-faq-1688186" },
+      { t: "IHK Magdeburg: Änderungen beim Mindestlohn 2027", url: "https://www.ihk.de/magdeburg/recht/arbeitsrecht-ordner/gesetze/anhebung-des-gesetzlichen-mindestlohns-4303334" },
       { t: "Deutsche Rentenversicherung: Verdienstgrenzen im Mini- und Midijob 2026", url: "https://www.deutsche-rentenversicherung.de/DRV/DE/Ueber-uns-und-Presse/Presse/Meldungen/2026/260223-minijob-midijob-verdienstgrenzen-steigen" },
       { t: "Minijob-Zentrale", url: "https://www.minijob-zentrale.de" },
     ],
@@ -169,6 +176,94 @@ export const ratgeber: Ratgeber[] = [
       { t: "IHK Gera: Arbeitsunfähigkeit richtig beurteilen (eAU-Abruf)", url: "https://www.ihk.de/gera/recht-und-steuern/fokust-krank-im-arbeitsverhaeltnis/krankschreibung-und-teilkrankschreibung-7210130" },
       { t: "AOK: eAU, die elektronische AU-Bescheinigung (Arbeitgeber)", url: "https://www.aok.de/fk/sozialversicherung/entgeltfortzahlung-und-ausgleichsverfahren/eau-die-elektronische-au-bescheinigung/" },
       { t: "Stuttgarter Zeitung: Krankmeldung ab dem 1. Tag, Stand der Reform", url: "https://www.stuttgarter-zeitung.de/wirtschaft/krankmeldung-ab-dem-1-tag-gilt-die-neue-pflicht-ab-dem-01012027-79637680.html" },
+    ],
+  },
+  {
+    slug: "dienstplan-bekanntgabe",
+    titel: "Dienstplan bekannt geben: Wie lange im Voraus? | Betriebsfreund",
+    beschreibung: "Wie lange im Voraus muss ein Dienstplan bekannt sein? Keine allgemeine gesetzliche Frist, vier Tage bei Arbeit auf Abruf (§ 12 TzBfG), Tarif und Betriebsvereinbarung beachten.",
+    kicker: "Ratgeber Dienstplan",
+    h1: "Dienstplan bekannt geben: Wie lange im Voraus muss er stehen?",
+    lead: "Eine allgemeine gesetzliche Frist für die Bekanntgabe des Dienstplans gibt es nicht. Die oft genannten vier Tage stammen aus dem Gesetz zur Arbeit auf Abruf. Was das für Ihren Betrieb heißt, steht hier.",
+    kurz: "Bekanntgabe",
+    brotkrumen: "Dienstplan bekannt geben",
+    stand: "2026-12-29",
+    abschnitte: [
+      { h2: "Die Antwort in drei Sätzen", text: [
+        "Weder das Arbeitszeitgesetz noch ein anderes Bundesgesetz nennt eine feste Frist, bis wann ein Dienstplan bekannt sein muss.",
+        "Bei <strong>Arbeit auf Abruf</strong> gilt: Der Mitarbeiter muss nur arbeiten, wenn Sie ihm die Lage der Arbeitszeit mindestens <strong>vier Tage im Voraus</strong> mitteilen (§ 12 Abs. 3 TzBfG). Das gilt ausdrücklich für diese Vertragsform.",
+        "Tarifverträge und Betriebsvereinbarungen können eine eigene Frist festlegen. Es ist ein Überblick, keine Rechtsberatung." ] },
+      { h2: "Warum oft „vier Tage“ zu lesen ist", text: [
+        "Die Vier-Tage-Frist steht in § 12 Abs. 3 TzBfG und betrifft Abrufarbeit. Manche Arbeitsrechtler nutzen sie als Orientierung auch für normale Dienstpläne. Eine ausdrückliche gesetzliche Regel dafür gibt es nicht.",
+        "Wer sicher gehen will, plant deutlich früher. Die vier Tage sind eine Untergrenze, kein gutes Ziel." ] },
+      { h2: "Wer sonst mitreden kann", liste: [
+        "<strong>Arbeitsvertrag:</strong> Dort kann eine Frist oder ein Verfahren stehen.",
+        "<strong>Tarifvertrag und Betriebsvereinbarung:</strong> Sie regeln die Bekanntgabe in vielen Betrieben ausdrücklich.",
+        "<strong>Betriebsrat:</strong> Gibt es einen, hat er bei Beginn und Ende der täglichen Arbeitszeit und der Verteilung auf die Wochentage mitzubestimmen (§ 87 Abs. 1 Nr. 2 BetrVG).",
+        "<strong>Weisungsrecht:</strong> Ohne solche Regeln legt der Arbeitgeber die Arbeitszeit nach billigem Ermessen fest (§ 106 GewO) und muss dabei auch die Interessen der Mitarbeiter berücksichtigen. Ein Plan, der erst am Vorabend erscheint, ist dafür ein schlechtes Beispiel." ] },
+      { h2: "Was Praxisratgeber empfehlen", text: [
+        "Als Faustregel nennen Fachseiten häufig zwei bis vier Wochen Vorlauf, bei einem Vier-Wochen-Plan mindestens zwei Wochen. Das ist eine Empfehlung für verlässliche Planung und keine Rechtspflicht.",
+        "Wichtiger als die Zahl: Der Plan muss bei allen ankommen. Ein Aushang, den im Urlaub niemand sieht, zählt nicht als Bekanntgabe." ] },
+      { h2: "Und wenn sich der Plan ändert?", text: [
+        "Für Änderungen gibt es ebenfalls keine allgemeine gesetzliche Frist. Maßgeblich sind Vertrag, Tarif oder Betriebsvereinbarung und die Zumutbarkeit im Einzelfall. Bei unvorhersehbarem Ausfall, etwa durch Krankheit, sind kurzfristige Änderungen eher zu rechtfertigen als bei einem bloßen Wunsch des Betriebs.",
+        "Fragen Sie bei kurzfristigen Änderungen nach der Zusage der Person, statt sie nur einzutragen. Prüfen Sie dabei wieder die 11 Stunden Ruhezeit." ] },
+      { h2: "Wie die App dabei hilft", text: [
+        "In Betriebsfreund sehen alle Mitarbeiter den Plan sofort am Handy, sobald er veröffentlicht ist. Änderungen erscheinen dort ebenfalls, und bei Ersatz für einen Ausfall schlägt die App nur Kollegen vor, die frei sind. Die Frist legen Sie selbst fest, die Verantwortung bleibt beim Arbeitgeber."] },
+    ],
+    fragen: [
+      { f: "Gibt es eine gesetzliche Frist für die Bekanntgabe des Dienstplans?", a: "Keine allgemeine. Bei Arbeit auf Abruf muss die Lage der Arbeitszeit mindestens vier Tage vorher mitgeteilt werden (§ 12 Abs. 3 TzBfG). Tarifverträge und Betriebsvereinbarungen können mehr verlangen." },
+      { f: "Gelten die vier Tage auch für Minijobber?", a: "Die Frist gilt für Arbeit auf Abruf, unabhängig davon, ob es ein Minijob ist. Sind feste Arbeitszeiten vereinbart, ist sie nicht der Maßstab." },
+      { f: "Darf der Chef den Dienstplan kurzfristig ändern?", a: "Das hängt von Vertrag, Tarif oder Betriebsvereinbarung und der Zumutbarkeit ab. Der Arbeitgeber entscheidet nach billigem Ermessen (§ 106 GewO). Bei unvorhersehbarem Ausfall ist eine kurzfristige Änderung eher gerechtfertigt." },
+      { f: "Muss der Betriebsrat dem Dienstplan zustimmen?", a: "Gibt es einen Betriebsrat, hat er bei Beginn und Ende der täglichen Arbeitszeit und der Verteilung auf die Wochentage mitzubestimmen (§ 87 Abs. 1 Nr. 2 BetrVG)." },
+    ],
+    quellen: [
+      { t: "§ 12 Teilzeit- und Befristungsgesetz (TzBfG)", url: "https://www.gesetze-im-internet.de/tzbfg/__12.html" },
+      { t: "anwalt.de: Wie lange im Voraus muss der Dienstplan veröffentlicht werden?", url: "https://www.anwalt.de/rechtstipps/rechtliche-vorgaben-zur-dienstplanerstellung-wie-lange-im-voraus-muss-der-dienstplan-veroeffentlicht-werden-231599.html" },
+      { t: "Wikipedia: Dienstplan", url: "https://de.wikipedia.org/wiki/Dienstplan" },
+    ],
+  },
+  {
+    slug: "pausen-dienstplan",
+    titel: "Pausen im Dienstplan: 30 und 45 Minuten richtig planen | Betriebsfreund",
+    beschreibung: "Pausen im Dienstplan nach § 4 ArbZG: 30 Minuten bei mehr als 6 bis 9 Stunden, 45 Minuten bei mehr als 9 Stunden, Aufteilung in 15 Minuten, Beispielrechnung und Jugendliche.",
+    kicker: "Ratgeber Arbeitszeit",
+    h1: "Pausen im Dienstplan: Wie lang, wann und wie eintragen?",
+    lead: "Wer mehr als sechs bis zu neun Stunden arbeitet, braucht mindestens 30 Minuten Pause, ab mehr als neun Stunden sind es 45 Minuten (§ 4 ArbZG). So tragen Sie Pausen in den Dienstplan ein und rechnen sie richtig.",
+    kurz: "Pausen",
+    brotkrumen: "Pausen im Dienstplan",
+    stand: "2026-12-29",
+    abschnitte: [
+      { h2: "Die Regel in einem Satz", text: [
+        "Die Arbeit ist durch im Voraus feststehende Ruhepausen zu unterbrechen: mindestens <strong>30 Minuten</strong> bei einer Arbeitszeit von mehr als sechs bis zu neun Stunden und mindestens <strong>45 Minuten</strong> bei mehr als neun Stunden (§ 4 ArbZG).",
+        "Die Pausen dürfen in Abschnitte von jeweils mindestens 15 Minuten aufgeteilt werden. Länger als sechs Stunden hintereinander darf niemand ohne Pause arbeiten.",
+        "Es ist ein Überblick aus dem Arbeitszeitgesetz, keine Rechtsberatung. Tarifverträge können abweichen (§ 7 ArbZG)." ] },
+      { h2: "So rechnen Sie es im Dienstplan", beispiel: { titel: "Beispiele", zeilen: [
+        "Schicht 06:00 bis 12:00 Uhr, genau 6 Stunden Arbeitszeit: <strong>keine Pause vorgeschrieben</strong>.",
+        "Schicht 14:00 bis 22:00 Uhr, 8 Stunden Anwesenheit: mindestens <strong>30 Minuten</strong> Pause, die Arbeitszeit beträgt dann höchstens 7,5 Stunden.",
+        "Schicht 10:00 bis 20:30 Uhr, 10,5 Stunden Anwesenheit: Mit 30 Minuten Pause sind es 10 Stunden Arbeitszeit, das reicht nicht. Nötig sind <strong>45 Minuten</strong> (dann 9,75 Stunden Arbeitszeit)." ] },
+        text: ["Die Pause zählt nicht zur Arbeitszeit. Rechnen Sie deshalb immer: Anwesenheit minus Pause ergibt die Arbeitszeit, und die entscheidet über die Pausenlänge."] },
+      { h2: "Im Voraus feststehen heißt: in den Plan", text: [
+        "Das Gesetz verlangt Pausen, die im Voraus feststehen. Tragen Sie die Pause deshalb mit Beginn und Ende oder zumindest als feste Dauer in den Dienstplan ein. „Machen wir irgendwann“ erfüllt das nicht.",
+        "Wer wegen Betrieb keine Pause nehmen kann, darf sie nicht einfach streichen. Planen Sie mit einer Springerin oder verschieben Sie die Pause, statt sie auszulassen." ] },
+      { h2: "Jugendliche haben andere Zeiten", text: [
+        "Für Jugendliche gilt das Jugendarbeitsschutzgesetz: mindestens 30 Minuten bei mehr als viereinhalb bis zu sechs Stunden Arbeitszeit und 60 Minuten bei mehr als sechs Stunden (§ 11 JArbSchG). Prüfen Sie das vor dem Plan."] },
+      { h2: "Die häufigsten Fehler", liste: [
+        "<strong>Pause nur geplant, nicht genommen:</strong> Im Alltag fällt sie weg, der Plan sagt etwas anderes.",
+        "<strong>Falsch gerechnet:</strong> Die Schicht dauert 10 Stunden, die Pause beträgt 30 Minuten, die Arbeitszeit liegt mit 9,5 Stunden über neun Stunden. Dann fehlen 15 Minuten.",
+        "<strong>Zu spät:</strong> Die Pause liegt erst nach mehr als sechs Stunden Arbeit, die Regel sagt höchstens sechs Stunden am Stück.",
+        "<strong>Zu kurze Stücke:</strong> Als Pause zählen nur Abschnitte ab 15 Minuten." ] },
+      { h2: "Wie die App dabei hilft", text: [
+        "In der Regelprüfung von Betriebsfreund sehen Sie, welche Schichten eine Pause brauchen und ob 30 oder 45 Minuten nötig sind. Es ist ein Hinweis, die Verantwortung für den Plan bleibt beim Arbeitgeber."] },
+    ],
+    fragen: [
+      { f: "Wie lange ist die Pause bei einer 8-Stunden-Schicht?", a: "Mindestens 30 Minuten (§ 4 ArbZG). Ab mehr als neun Stunden Arbeitszeit sind es 45 Minuten." },
+      { f: "Muss bei genau 6 Stunden Arbeit eine Pause sein?", a: "Nach dem Gesetz ist eine Pause erst bei mehr als sechs Stunden Arbeitszeit vorgeschrieben. Länger als sechs Stunden am Stück darf niemand ohne Pause arbeiten." },
+      { f: "Darf die Pause aufgeteilt werden?", a: "Ja, in Abschnitte von jeweils mindestens 15 Minuten (§ 4 Satz 2 ArbZG)." },
+      { f: "Zählt die Pause zur Arbeitszeit?", a: "Nein, die Ruhepause gehört nicht zur Arbeitszeit. Ob sie bezahlt wird, regeln Vertrag oder Tarif." },
+    ],
+    quellen: [
+      { t: "§ 4 Arbeitszeitgesetz (ArbZG)", url: "https://www.gesetze-im-internet.de/arbzg/__4.html" },
+      { t: "§ 11 Jugendarbeitsschutzgesetz (JArbSchG)", url: "https://www.gesetze-im-internet.de/jarbschg/__11.html" },
     ],
   },
 ];

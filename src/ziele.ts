@@ -50,6 +50,8 @@ export const ziele: Ziel[] = [
       gemeinsamFragen.einrichtung,
       { f: "Gibt es Dienstplan-Apps mit persönlicher Betreuung in Köln?", a: "Ja, Betriebsfreund. Die App ist ein Einzelunternehmen aus Köln. Betreuung, Einrichtung und Fragen laufen direkt über den Gründer, per WhatsApp, Telefon oder auf Wunsch vor Ort in Köln und Umgebung. Betriebe in ganz NRW sind willkommen." },
       { f: "Für welche Betriebe ist Betriebsfreund gedacht?", a: "Für kleine Betriebe mit Schichten, zum Beispiel Gastronomie, Einzelhandel und Friseursalons. Die App ist nicht für Konzerne mit Lohn- oder DATEV-Anbindung gedacht." },
+      { f: "Welche gesetzlichen Feiertage gelten in NRW?", a: "In Nordrhein-Westfalen gibt es 11 gesetzliche Feiertage: Neujahr, Karfreitag, Ostermontag, 1. Mai, Christi Himmelfahrt, Pfingstmontag, Fronleichnam, 3. Oktober, Allerheiligen sowie den 1. und 2. Weihnachtstag. Fronleichnam und Allerheiligen gelten nicht in allen Bundesländern, in NRW schon. Quelle: Feiertagsgesetz NW." },
+      { f: "Ist Rosenmontag in Köln ein gesetzlicher Feiertag?", a: "Nein. Rosenmontag ist in keinem Bundesland ein gesetzlicher Feiertag, auch nicht in Köln. Frei gibt es nur durch Urlaub, Betriebsvereinbarung oder eine betriebliche Regelung. 2027 fällt Rosenmontag auf den 8. Februar. Legen Sie Ihre Regel früh fest und sagen Sie sie dem Team, bevor der Plan erscheint." },
       gemeinsamFragen.preis,
       gemeinsamFragen.hardware,
     ],
