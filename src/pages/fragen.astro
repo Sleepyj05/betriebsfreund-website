@@ -5,7 +5,7 @@ import { fragen as basisFragen, googleFragen } from "../fragen";
 const fragen = [...basisFragen, ...googleFragen];
 import { kontakt, telHref } from "../config";
 const titel = "Häufige Fragen zur Dienstplan-App | Betriebsfreund";
-const beschreibung = "Kurze Antworten zu Datenschutz, Start, Preis und Kündigung der Dienstplan-App von Betriebsfreund.";
+const beschreibung = "Antworten rund um Dienstplan, Arbeitszeitgesetz, Minijob 2027, Pausen, Ruhezeit und Datenschutz, dazu Start, Preis und Kündigung der App von Betriebsfreund.";
 const schema = [{ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: fragen.map((x) => ({ "@type": "Question", name: x.f, acceptedAnswer: { "@type": "Answer", text: x.a } })) }];
 ---
 <Dunkel titel={titel} beschreibung={beschreibung}>
