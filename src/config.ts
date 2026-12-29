@@ -53,14 +53,14 @@ export const demoUrl = ""; // bewusst leer: kein öffentlicher Link zur echten A
 
 export const preise = {
   /** Stand der Preisangaben (ISO-Datum). Bei jeder Preisänderung hier anpassen. Steht sichtbar auf der Preisseite. */
-  stand: "2026-12-19",
+  stand: "2026-12-29",
   /** Aktion für ALLE Pakete. Nach "bis" blendet sich das Angebot automatisch aus (echter Countdown, kein Neustart). */
   gruender: {
-    zeitraum: "Dezember",
-    etikett: "Angebot bis Dezember",
-    /** Ende des Angebots in deutscher Zeit. Dezember = Winterzeit = +01:00 */
-    bis: "2026-12-31T23:59:59+01:00",
-    kurzDatum: "31.12.",
+    zeitraum: "Januar",
+    etikett: "Angebot bis Januar",
+    /** Ende des Angebots in deutscher Zeit. Januar = Winterzeit = +01:00 */
+    bis: "2027-01-31T23:59:59+01:00",
+    kurzDatum: "31.1.",
   },
   /**
    * Die Pakete. Reihenfolge = Reihenfolge auf der Seite.
