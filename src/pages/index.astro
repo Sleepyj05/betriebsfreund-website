@@ -20,6 +20,7 @@ const ersparnisStd = Math.round(stundenBeispiel * kennzahlen.ersparnisAnteil);
 const ersparnisEuro = Math.round(stundenBeispiel * kennzahlen.ersparnisAnteil * std.stundensatz);
 
 const schema = [
+  { "@context": "https://schema.org", "@type": "WebSite", name: marke.name, alternateName: ["Betriebsfreund Dienstplan", "Betriebsfreund Dienstplan-App"], url: seite.url, inLanguage: "de" },
   { "@context": "https://schema.org", "@type": "SoftwareApplication", name: produkt.name, applicationCategory: "BusinessApplication", operatingSystem: "Web", inLanguage: "de",
     description: marke.satz,
     offers: preise.pakete.map((p) => ({ "@type": "Offer", name: p.name, priceCurrency: "EUR", priceSpecification: { "@type": "UnitPriceSpecification", price: p.modell.proMitarbeiter, priceCurrency: "EUR", unitText: "Mitarbeiter und Monat", referenceQuantity: { "@type": "QuantitativeValue", value: 1, unitText: "Mitarbeiter und Monat" } }, url: new URL("/preise", seite.url).href })),
