@@ -17,7 +17,7 @@ const alle = preise.pakete;
   data-bis={g.bis}>
   <div class:list={["wrap", { kompakt }]}>
     {!kompakt && <h2 id="preise-titel" class="reveal preis-h2">Klare Preise. Für Ihren <span class="mark">ganzen Betrieb.</span></h2>}
-    {!kompakt && <p class="lead reveal">Zwei Pakete, beide monatlich kündbar. Im Dezember mit Angebotspreis.</p>}
+    {!kompakt && <p class="lead reveal">Zwei Pakete, beide monatlich kündbar. Im Januar mit Angebotspreis.</p>}
 
     <div class="pakete">
       {alle.map((p, i) => (
@@ -29,7 +29,7 @@ const alle = preise.pakete;
           <div data-gruender hidden={!gruenderAktivBeimBau}>
             <p class="etikett">{g.etikett}</p>
             <p class="alt"><span class="sr-only">Statt </span><s>{p.regulaer}<span aria-hidden="true">*</span></s><span class="sr-only"> regulär</span></p>
-            <p class="gross"><span class="betrag" data-angebot>{p.gruender}</span> <span class="pro">im Dezember {p.bezug}</span></p>
+            <p class="gross"><span class="betrag" data-angebot>{p.gruender}</span> <span class="pro">im Januar {p.bezug}</span></p>
             <p class="danach"><span aria-hidden="true">*</span> Ab Januar <strong data-regulaer-preis>{p.regulaer}</strong> {p.bezug} · {preise.zusatz}</p>
           </div>
           <div data-regulaer-block hidden={gruenderAktivBeimBau}>
