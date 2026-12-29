@@ -3,6 +3,7 @@
 // einen Zustand. Was die Mitarbeiterin meldet, taucht sofort beim Inhaber auf. Alle Funktionen hier gibt es in der App (docs/FUNKTIONEN.md).
 ---
 <div class="dm" id="dm" data-ansicht="inhaber">
+  <section class="dm-tour" id="dm-tour" aria-label="Geführte Tour durch die Demo"></section>
   <div class="dm-tabs" role="tablist" aria-label="Ansicht wählen">
     <button class="dm-tab" role="tab" type="button" data-ansicht="inhaber" aria-selected="true">Ansicht Inhaber</button>
     <button class="dm-tab" role="tab" type="button" data-ansicht="mitarbeiter" aria-selected="false">Ansicht Mitarbeiterin</button>
@@ -20,7 +21,7 @@
       <p class="dm-hinweis">Hier meldet sich „Mia“. Probieren Sie Urlaub, Krank und Tausch aus und wechseln Sie zum Inhaber.</p>
     </section>
   </div>
-  <p class="dm-note">Alle Namen und Daten sind erfunden. Der Ablauf entspricht der echten App. Probieren Sie auch „Regelprüfung“ und „Team und Export“ aus.</p>
+  <p class="dm-note">Alle Namen und Daten sind erfunden und die Demo rechnet nur in Ihrem Browser. Es wird nichts gespeichert oder gesendet. Die Tour oben zeigt die Funktionen in der Reihenfolge, in der sie im Alltag vorkommen.</p>
 </div>
 
 <script>
@@ -57,6 +58,44 @@
     return { plan, meldungen, slots, anfragen: [] as Anfrage[], nid, urlaubRest: 14, krankVorher: 2, ki: null as null | { slot: number; p: string; grund: string }[], kiLaeuft: false, gefragt: {} as Record<string, "gefragt" | "abgesagt">, tab: "plan", ber: "S", eigen: false, ma: "start", auswahl: null as null | { art: "slot" | "zelle" | "leer"; slot?: number; p?: string; tag?: number }, filter: "alle" };
   };
   let S = neu();
+
+  /* ---------------- Geführte Tour: Missionen, die sich beim Ausprobieren selbst abhaken ---------------- */
+  type Mission = { id: string; titel: string; text: string; los: string };
+  const MISSIONEN: Mission[] = [
+    { id: "krank", titel: "Als Mia krank melden", text: "Ein Tipp, keine Diagnose. Die App erinnert sogar daran, zusätzlich anzurufen.", los: "Zeigen: Mia" },
+    { id: "ersatz", titel: "Als Chef Ersatz finden", text: "Offene Schicht antippen, „Anrufen und fragen“, nach der Zusage einteilen.", los: "Zeigen: Wochenplan" },
+    { id: "urlaub", titel: "Urlaub beantragen und genehmigen", text: "Erst als Mia beantragen, dann als Chef unter „Anfragen“ genehmigen.", los: "Zeigen: Mia" },
+    { id: "ki", titel: "KI-Vorschlag als Entwurf übernehmen", text: "Offene Schichten werden mit passenden Kollegen vorbelegt, veröffentlicht wird erst nach Rücksprache.", los: "Zeigen: KI-Vorschlag" },
+    { id: "ruhe", titel: "Die Ruhezeit-Prüfung austesten", text: "Teilen Sie jemanden früh ein, der am Vortag bis 22 Uhr gearbeitet hat. Die App lässt das nicht zu.", los: "Zeigen: passende Stelle" },
+    { id: "export", titel: "Den Plan als Tabelle laden", text: "Für Lohnbüro und Steuerberater: eine Datei, die Excel direkt richtig öffnet.", los: "Zeigen: Team und Export" },
+  ];
+  const erledigt = new Set<string>();
+  let tourOffen = true;
+  function ereignis(id: string) { if (erledigt.has(id)) return; erledigt.add(id); tourZeichnen(); const m = MISSIONEN.find((x) => x.id === id); if (m) toast(`Geschafft: ${m.titel}. ${erledigt.size} von ${MISSIONEN.length}.`); }
+  function tourZeichnen() {
+    const n = erledigt.size, fertig = n === MISSIONEN.length;
+    $("dm-tour").innerHTML = `<details class="dm-tour-in"${tourOffen ? " open" : ""}><summary><b>Tour: ${fertig ? "alles ausprobiert" : "Probieren Sie es in 6 Schritten aus"}</b><span class="dm-tour-z">${n} von ${MISSIONEN.length}</span><span class="dm-tour-bar" aria-hidden="true"><i style="width:${(n / MISSIONEN.length) * 100}%"></i></span></summary>
+      <ol class="dm-tour-l">${MISSIONEN.map((m) => `<li class="${erledigt.has(m.id) ? "ok" : ""}"><span class="dm-tour-h" aria-hidden="true">${erledigt.has(m.id) ? "✓" : ""}</span><span><b>${m.titel}</b><small>${m.text}</small></span>${erledigt.has(m.id) ? `<em>erledigt</em>` : `<button type="button" class="btn leer klein" data-los="${m.id}">${m.los}</button>`}</li>`).join("")}</ol>
+      ${fertig ? `<p class="dm-ok">So läuft der Alltag mit der App. Wenn Sie wollen, richte ich sie für Ihren Betrieb ein. <a href="/kontakt">Demo anfragen</a></p>` : ""}
+      <p class="dm-tour-f"><button type="button" class="dm-link" data-reset="1">Demo zurücksetzen</button></p></details>`;
+  }
+  function ansichtWechseln(a: string) { $("dm").dataset.ansicht = a; document.querySelectorAll(".dm-tab").forEach((b) => b.setAttribute("aria-selected", String((b as HTMLElement).dataset.ansicht === a))); document.querySelector(`.dm-tab[data-ansicht=${a}]`)?.classList.remove("hinweis"); }
+  function missionZeigen(id: string) {
+    const mitView = () => { ansichtWechseln("mitarbeiter"); handy(); $("dm").scrollIntoView({ behavior: "smooth", block: "start" }); };
+    const chefView = () => { ansichtWechseln("inhaber"); $("dm").scrollIntoView({ behavior: "smooth", block: "start" }); };
+    if (id === "krank") { mitView(); mKrank(); }
+    else if (id === "urlaub") { if (S.anfragen.some((a) => a.typ === "urlaub" && a.status === "offen")) { chefView(); S.tab = "anfr"; S.auswahl = null; renderOwner(); } else { mitView(); mUrlaub(); } }
+    else if (id === "ersatz") { chefView(); S.tab = "plan"; S.auswahl = S.slots[0] ? { art: "slot", slot: S.slots[0].id } : null; renderOwner(); }
+    else if (id === "ki") { chefView(); S.tab = "ki"; S.auswahl = null; renderOwner(); }
+    else if (id === "ruhe") {
+      chefView(); S.tab = "plan";
+      let ziel: { p: string; tag: number } | null = null;
+      for (const p of IDS) for (let t = 1; t < 7 && !ziel; t++) if (!S.plan[p][t] && arbeitet(S.plan[p][t - 1]) && kann(p, t, "F", "S").grund.includes("Ruhezeit")) ziel = { p, tag: t };
+      S.auswahl = ziel ? { art: "leer", p: ziel.p, tag: ziel.tag } : null; renderOwner();
+      toast(ziel ? `Wählen Sie „Früh 06–14“ für ${LEUTE[ziel.p].n} am ${TAGE[ziel.tag]}.` : "Im Moment gibt es keine passende Stelle. Setzen Sie die Demo zurück.");
+    }
+    else if (id === "export") { chefView(); S.tab = "team"; S.auswahl = null; renderOwner(); }
+  }
 
   const arbeitet = (c: Zelle) => !!c && !c.krank && !c.urlaub;
   const STD: Record<string, [number, number]> = { F: [360, 840], S: [840, 1320] };
@@ -212,7 +251,7 @@
   function mTeam() { modal(`<h4>Teamkalender</h4><p class="dm-leise">So sehen Kollegen den Plan: Fehlende stehen nur als „abwesend“ da.</p><p class="dm-leise">F = Früh, S = Spät, abw. = abwesend</p>${kalTabelle(false, true)}<div class="dh-akt" style="grid-template-columns:1fr"><button type="button" data-zu="1">Schließen</button></div>`); }
 
   /* ---- Regelprüfung: rechnet live aus dem Plan (Ruhezeit 11 Std., Pausen nach § 4 ArbZG, Stunden gegen Soll, Minijob-Grenze) ---- */
-  const MINDESTLOHN = 13.9, MINIJOB_GRENZE = 603;
+  let MINDESTLOHN = 13.9, MINIJOB_GRENZE = 603, MJ_JAHR = 2026;
   const eur = (n: number) => n.toLocaleString("de-DE", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " €";
   function regelAnsicht() {
     let kleinste: { min: number; p: string; tag: number } | null = null, paare = 0, verstoesse: string[] = [];
@@ -237,7 +276,7 @@
     return `<p class="dm-leise">Die App prüft den Plan laufend und warnt, bevor es Ärger gibt. Die Werte hier rechnen live aus dem Wochenplan. Ändern Sie dort etwas, ändert sich die Prüfung.</p>
       <ul class="dm-liste">${ruheZeile}${pauseZeile}${sollZeile}</ul>
       <div class="dm-detail" style="margin-top:14px"><h3>Minijob-Grenze</h3>
-        <p class="dm-leise">Beispiel mit Mindestlohn ${eur(MINDESTLOHN)} und Minijob-Grenze ${eur(MINIJOB_GRENZE)} im Monat (2026). Verschieben Sie die Stunden, die für einen Minijobber im Monat geplant sind.</p>
+        <p class="dm-leise">Beispiel mit Mindestlohn ${eur(MINDESTLOHN)} und Minijob-Grenze ${eur(MINIJOB_GRENZE)} im Monat (${MJ_JAHR}). Verschieben Sie die Stunden, die für einen Minijobber im Monat geplant sind.</p><div class="dm-nav" style="margin-bottom:8px"><button type="button" class="dm-nb" data-mjjahr="2026" aria-pressed="${MJ_JAHR === 2026}">bis Ende 2026</button><button type="button" class="dm-nb" data-mjjahr="2027" aria-pressed="${MJ_JAHR === 2027}">ab 1.1.2027</button></div>
         <label class="rg-reg">Geplante Stunden im Monat: <b id="mj-std">40</b><input id="mj-reg" type="range" min="10" max="60" step="1" value="40" aria-label="Geplante Stunden im Monat" /></label>
         <div id="mj-out"></div></div>`;
   }
@@ -270,7 +309,7 @@
     const text = "\uFEFF" + zeilen.map((r) => r.map(q).join(";")).join("\r\n") + "\r\n";
     const url = URL.createObjectURL(new Blob([text], { type: "text/csv;charset=utf-8" }));
     const a = document.createElement("a"); a.href = url; a.download = "dienstplan-demo-kw49.csv"; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 4000);
-    toast("Tabelle geladen. In der echten App steht dort Ihr Plan.");
+    toast("Tabelle geladen. In der echten App steht dort Ihr Plan."); ereignis("export");
   }
   function renderOwner() {
     nav();
@@ -376,7 +415,7 @@
   function krankEintragen(p: string, von: number, bis: number, ausMia = false) {
     S.meldungen.push({ id: ++S.nid, p, von, bis, status: "gemeldet" });
     for (let t = von; t <= bis; t++) { const c = S.plan[p][t]; if (c && arbeitet(c)) { c.krank = true; S.slots.push({ id: ++S.nid, tag: t, b: c.b, k: c.k, grund: "krank", von: p }); } }
-    if (ausMia) sagVonMia();
+    if (ausMia) { sagVonMia(); ereignis("krank"); }
   }
   function einsetzen(slotId: number, p: string) {
     const i = S.slots.findIndex((s) => s.id === slotId); if (i < 0) return;
@@ -385,7 +424,7 @@
     S.plan[p][s.tag] = { b: s.b, k: s.k, neu: true };
     if (s.von) { const o = S.plan[s.von][s.tag]; if (o) o.ersetzt = true; }
     S.slots.splice(i, 1); S.auswahl = null;
-    toast(`${LEUTE[p].n} hat zugesagt und ist eingeteilt. Plan aktualisiert.`);
+    toast(`${LEUTE[p].n} hat zugesagt und ist eingeteilt. Plan aktualisiert.`); if (s.grund === "krank") ereignis("ersatz");
   }
   function kiStart() {
     S.kiLaeuft = true; renderOwner();
@@ -410,7 +449,7 @@
       if (s.von) { const o = S.plan[s.von][s.tag]; if (o) o.ersetzt = true; }
       S.slots = S.slots.filter((x) => x.id !== s.id);
     }
-    S.ki = null; S.tab = "plan";
+    S.ki = null; S.tab = "plan"; ereignis("ki");
   }
 
   document.addEventListener("click", (e) => {
@@ -418,6 +457,9 @@
     if (!t || !t.closest("#dm, #dm-sheet")) return;
     const d = t.dataset;
     if (d.ansicht) { $("dm").dataset.ansicht = d.ansicht; document.querySelectorAll(".dm-tab").forEach((b) => b.setAttribute("aria-selected", String((b as HTMLElement).dataset.ansicht === d.ansicht))); t.classList.remove("hinweis"); return; }
+    if (d.mjjahr) { MJ_JAHR = Number(d.mjjahr); MINDESTLOHN = MJ_JAHR === 2027 ? 14.6 : 13.9; MINIJOB_GRENZE = MJ_JAHR === 2027 ? 633 : 603; return renderOwner(); }
+    if (d.los) return missionZeigen(d.los);
+    if (d.reset) { S = neu(); erledigt.clear(); ansichtWechseln("inhaber"); neuZeichnen(); tourZeichnen(); return; }
     if (d.tab) { S.tab = d.tab; S.auswahl = null; return renderOwner(); }
     if (d.zelle) { const [p, tg] = d.zelle.split(":"); S.auswahl = { art: "zelle", p, tag: Number(tg) }; S.eigen = false; return renderOwner(); }
     if (d.leer) { const [p, tg] = d.leer.split(":"); S.auswahl = { art: "leer", p, tag: Number(tg) }; S.eigen = false; return renderOwner(); }
@@ -437,7 +479,7 @@
       }
       S.plan[p][tg] = null;
       const r = kann(p, tg, k, ber, z);
-      if (!r.ok) { S.plan[p][tg] = alt; return toast(`${LEUTE[p].n}: ${r.grund}.`); }
+      if (!r.ok) { S.plan[p][tg] = alt; if (r.grund.includes("Ruhezeit")) ereignis("ruhe"); return toast(`${LEUTE[p].n}: ${r.grund}.`); }
       S.plan[p][tg] = d.setze === "X" ? { b: ber, k, von: z[0], bis: z[1], neu: true } : { b: ber, k, neu: true };
       S.auswahl = null; S.eigen = false;
       toast(alt ? `${LEUTE[p].n}: ${TAGE[tg]} jetzt ${hm(z[0])}–${hm(z[1])}.` : `Schicht für ${LEUTE[p].n} angelegt (${hm(z[0])}–${hm(z[1])}).`);
@@ -455,7 +497,7 @@
         z = [von, bis]; k = von < 720 ? "F" : "S";
       }
       const r = kann(p, tg, k, ber, z);
-      if (!r.ok) return toast(`${LEUTE[p].n}: ${r.grund}.`);
+      if (!r.ok) { if (r.grund.includes("Ruhezeit")) ereignis("ruhe"); return toast(`${LEUTE[p].n}: ${r.grund}.`); }
       S.plan[p][tg] = art === "X" ? { b: ber, k, von: z[0], bis: z[1], neu: true } : { b: ber, k, neu: true };
       S.auswahl = null; toast(`Schicht für ${LEUTE[p].n} angelegt (${hm(z[0])}–${hm(z[1])}).`); return neuZeichnen();
     }
@@ -469,7 +511,7 @@
       const a = S.anfragen.find((x) => x.id === Number(d.ja || d.nein)); if (!a) return;
       if (d.nein) { a.status = "abgelehnt"; toast("Abgelehnt. Mitarbeiter informiert."); return neuZeichnen(); }
       a.status = "genehmigt";
-      if (a.typ === "urlaub") { for (let tg = a.von!; tg <= a.bis!; tg++) { const c = S.plan[a.p][tg]; if (c && arbeitet(c)) S.slots.push({ id: ++S.nid, tag: tg, b: c.b, k: c.k, grund: "bedarf" }); S.plan[a.p][tg] = { b: "S", k: "F", urlaub: true }; } S.urlaubRest -= a.bis! - a.von! + 1; toast("Urlaub genehmigt. Schichten werden offen."); }
+      if (a.typ === "urlaub") { for (let tg = a.von!; tg <= a.bis!; tg++) { const c = S.plan[a.p][tg]; if (c && arbeitet(c)) S.slots.push({ id: ++S.nid, tag: tg, b: c.b, k: c.k, grund: "bedarf" }); S.plan[a.p][tg] = { b: "S", k: "F", urlaub: true }; } S.urlaubRest -= a.bis! - a.von! + 1; toast("Urlaub genehmigt. Schichten werden offen."); ereignis("urlaub"); }
       else { const c = S.plan[a.p][a.tag!]!; S.plan[a.p][a.tag!] = null; S.plan[a.zu!][a.tag!] = { b: c.b, k: c.k, neu: true }; toast("Tausch genehmigt. Beide informiert."); }
       return neuZeichnen();
     }
@@ -508,4 +550,6 @@
   });
   document.addEventListener("input", (e) => { if ((e.target as HTMLElement).id === "mj-reg") minijobAus(); });
   neuZeichnen();
+  tourZeichnen();
+  $("dm-tour").addEventListener("toggle", (e) => { tourOffen = (e.target as HTMLDetailsElement).open; }, true);
 </script>
