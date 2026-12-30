@@ -31,13 +31,18 @@ for (const f of dateien) {
 const COOKIEBOT_SKRIPT = "https://consent.cookiebot.com https://consentcdn.cookiebot.com";
 const COOKIEBOT_BILD = "https://imgsct.cookiebot.com https://consent.cookiebot.com https://consentcdn.cookiebot.com";
 
+// Microsoft Clarity (nur nach Einwilligung für Statistik geladen)
+const CLARITY_SKRIPT = "https://www.clarity.ms https://scripts.clarity.ms";
+const CLARITY_VERBINDUNG = "https://*.clarity.ms https://c.bing.com";
+const CLARITY_BILD = "https://*.clarity.ms https://c.bing.com";
+
 const csp = [
   "default-src 'self'",
-  `script-src 'self' ${[...hashes].sort().join(" ")} ${COOKIEBOT_SKRIPT}`.trim(),
+  `script-src 'self' ${[...hashes].sort().join(" ")} ${COOKIEBOT_SKRIPT} ${CLARITY_SKRIPT}`.trim(),
   "style-src 'self' 'unsafe-inline'",
-  `img-src 'self' data: ${COOKIEBOT_BILD}`,
+  `img-src 'self' data: ${COOKIEBOT_BILD} ${CLARITY_BILD}`,
   "font-src 'self'",
-  `connect-src 'self' ${COOKIEBOT_SKRIPT}`,
+  `connect-src 'self' ${COOKIEBOT_SKRIPT} ${CLARITY_VERBINDUNG}`,
   "form-action 'self'",
   "frame-ancestors 'none'",
   "base-uri 'self'",
