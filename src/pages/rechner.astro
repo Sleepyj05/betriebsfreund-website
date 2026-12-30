@@ -6,12 +6,13 @@ const titel = "Dienstplan-Kostenrechner: Was kostet Zettelwirtschaft? | Betriebs
 const beschreibung = "Stellen Sie Mitarbeiter, Ausfälle und Stundensatz ein und sehen Sie, was Anrufe, Umplanen und Nachfragen Ihren Betrieb im Monat kosten.";
 ---
 <Dunkel titel={titel} beschreibung={beschreibung}>
-  <section class="hero kurz" aria-labelledby="h1">
+  <section class="hero kurz rechner-seite" aria-labelledby="h1">
     <div class="orb a"></div><div class="gitter"></div>
     <div class="wrap">
       <span class="kicker">Kostenrechner</span>
       <h1 id="h1" style="font-size:clamp(2.2rem,6vw,3.8rem)">Was kostet Zettelwirtschaft?</h1>
-      <p class="lead">Mitarbeiter, Ausfälle und Stundensatz einstellen. Sie sehen, was Anrufe, Umplanen und Nachfragen Ihren Betrieb im Monat kosten.</p>
+      <h2 class="r-unter">Mitarbeiter, Ausfälle und Stundensatz einstellen</h2>
+      <p class="lead r-lead">Sie sehen sofort, was Anrufe, Umplanen und Nachfragen Ihren Betrieb im Monat kosten.</p>
       <div class="rechner reveal">
         <div class="regler">
           <div><label for="r-ma">Mitarbeiter <output id="o-ma">{std.standardMitarbeiter}</output></label><input id="r-ma" type="range" min="3" max="50" value={std.standardMitarbeiter} /></div>
@@ -26,6 +27,8 @@ const beschreibung = "Stellen Sie Mitarbeiter, Ausfälle und Stundensatz ein und
           <small>Grobe, vorsichtige Schätzung mit Mindestlohn als Untergrenze. Annahmen: {std.planMinProMitarbeiterWoche} Min. pro Mitarbeiter und Woche, {std.minProAusfall} Min. pro Ausfall.</small>
         </div>
       </div>
+      <p class="r-paket">Paket Basis für <span id="e-n2">10</span> Mitarbeiter: <b id="e-preis2">50 €</b> im Monat.</p>
+      <p class="r-annahme">Grobe, vorsichtige Schätzung mit Mindestlohn als Untergrenze. Annahmen: {std.planMinProMitarbeiterWoche} Min. pro Mitarbeiter und Woche, {std.minProAusfall} Min. pro Ausfall.</p>
     </div>
   </section>
   <section class="sektion" aria-label="Nächster Schritt">
@@ -49,7 +52,7 @@ const beschreibung = "Stellen Sie Mitarbeiter, Ausfälle und Stundensatz ein und
       $("#o-ma").textContent = ma.value; $("#o-au").textContent = au.value; $("#o-sa").textContent = String(sa.value).replace(".", ",");
       const std_ = (ma.value * std.planMinProMitarbeiterWoche / 60 + au.value * std.minProAusfall / 60) * std.wochenProMonat;
       const eur = std_ * sa.value;
-      $("#e-n").textContent = ma.value; $("#e-preis").textContent = eurGanz(regPreis("basis", Number(ma.value)));
+      $("#e-n").textContent = ma.value; $("#e-n2").textContent = ma.value; $("#e-preis2").textContent = eurGanz(regPreis("basis", Number(ma.value))); $("#e-preis").textContent = eurGanz(regPreis("basis", Number(ma.value)));
       if (reduziert) { anzeige = { std: std_, eur }; }
       else animate(anzeige, { std: std_, eur }, { duration: 0.6, ease: "easeOut", onUpdate: () => draw() });
       draw();
